@@ -416,7 +416,7 @@
           <p class="hero-question">Have we been healing trauma from the middle of the sentence?</p>
           <p class="lead">Sacred Sovereign Rising is a human restoration movement exploring the three core masculine wounds, their feminine mirrors, and the path back to inner union.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#origin-map">Take the 7-minute assessment</a>
+            <a class="btn btn-primary" href="#origin-map">Unlock the Origin Map</a>
             <a class="btn btn-secondary" href="#wounds">See the wound map</a>
           </div>
           <p class="fineprint">All genders welcome. Every polarity belongs in the healing.</p>
@@ -432,9 +432,12 @@
           <p>Childhood trauma matters. Ancestral trauma matters. Sacred Sovereign Rising asks whether the deeper rupture began earlier: when the human field split nourishment from strength, intuition from structure, and receiving from power.</p>
           <p>This free entry gives you the language, the self-assessment, and the first mirrors. It does not give away the full repair protocols. Those belong inside guided practice, community, and initiation.</p>
         </div>
-        <form class="panel signup reveal" id="signup">
+        <form class="panel signup reveal" id="signup" action="https://formspree.io/f/xgobkngr" method="POST">
           <h3>Unlock the Origin Map</h3>
           <p>Get the wound overview, the 7-minute assessment, the emotional explorer, and the first step into the Shedding the Armor challenge.</p>
+          <input type="hidden" name="_subject" value="New Sacred Sovereign Rising Origin Map signup">
+          <input type="hidden" name="source" value="Sacred Sovereign Rising landing page">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
           <div class="field">
             <label for="name">First name</label>
             <input id="name" name="name" autocomplete="given-name" placeholder="Your name">
@@ -445,7 +448,7 @@
           </div>
           <button class="btn btn-primary" type="submit">Send me the Origin Map</button>
           <p class="fineprint">No spam. Just the map, the next practice, and invitations when live gates open.</p>
-          <div class="success" id="success" role="status">You are on the path. Connect this form to your email platform next, then send the Origin Map instantly.</div>
+          <div class="success" id="success" role="status">You are on the path. Opening the Origin Map now.</div>
         </form>
       </div>
     </section>
@@ -525,13 +528,16 @@
             <h3>7-Minute Sacred Sovereignty Self-Assessment</h3>
             <p>Name the pattern that is most active in your system right now: empty giving, severed creation, closed receiving, or one of the feminine mirrors.</p>
             <div class="cta-row" style="margin-top: 24px;">
-              <a class="btn btn-primary" href="#origin-map">Take the assessment</a>
+              <a class="btn btn-primary" href="#origin-map">Unlock the assessment</a>
             </div>
           </div>
           <div class="tool-list">
             <article class="tool-item reveal">
               <h3>Emotional Intelligence Explorer</h3>
-              <p>Track what you feel before you fix, perform, collapse, or withdraw.</p>
+              <p>Track what you feel before you fix, perform, collapse, or withdraw. Built into the journey through Exploring Needs.</p>
+              <div class="cta-row" style="margin-top: 14px;">
+                <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Open Exploring Needs</a>
+              </div>
             </article>
             <article class="tool-item reveal">
               <h3>Holistic Wellness Tracker</h3>
@@ -579,7 +585,7 @@
           <h2>Shedding the Armor is the first paid threshold.</h2>
           <p class="section-copy">A 7-day challenge gives people the first embodied taste without pretending a lifetime pattern can be fixed by a PDF. It creates momentum, community, and readiness for deeper work.</p>
           <div class="cta-row">
-            <a class="btn btn-primary" href="#origin-map">Join the challenge waitlist</a>
+          <a class="btn btn-primary" href="#origin-map">Join the challenge waitlist</a>
           </div>
         </div>
         <div class="challenge-list reveal">
@@ -616,10 +622,27 @@
   <script>
     const form = document.querySelector("#signup");
     const success = document.querySelector("#success");
-    form.addEventListener("submit", (event) => {
+    form.addEventListener("submit", async (event) => {
       event.preventDefault();
-      success.style.display = "block";
-      form.querySelector("button").textContent = "Origin Map request received";
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Sending...";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Form submission failed");
+        success.style.display = "block";
+        button.textContent = "Origin Map unlocked";
+        window.location.href = "thank-you.html";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "Try again";
+        success.style.display = "block";
+        success.textContent = "Something blocked the instant handoff. Email rick@quicklaunchconsulting.com or try again.";
+      }
     });
 
     const observer = new IntersectionObserver((entries) => {

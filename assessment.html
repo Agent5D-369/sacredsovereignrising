@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7-Minute Assessment | Sacred Sovereign Rising</title>
+  <meta name="description" content="A short Sacred Sovereign Rising self-assessment to identify the wound pattern most active right now.">
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0d2522;
+      --amber: #f0b15c;
+      --copper: #c77b39;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .76);
+      --line: rgba(255, 253, 247, .16);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow-x: hidden; background: linear-gradient(180deg, #071614, #10211f 60%, #071614); }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(980px, calc(100% - 32px)); min-width: 0; margin: 0 auto; }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 900; }
+    header { padding: clamp(48px, 8vw, 96px) 0 36px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; }
+    h1, h2, h3, p, span { overflow-wrap: anywhere; }
+    h1 { max-width: 800px; font-size: clamp(44px, 7vw, 78px); line-height: .98; margin-bottom: 18px; }
+    h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; }
+    p { color: var(--muted); line-height: 1.6; font-size: 17px; }
+    .lead { max-width: 720px; font-size: clamp(18px, 2.2vw, 23px); }
+    .assessment {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 80px;
+    }
+    .question {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .06);
+      min-width: 0;
+    }
+    .options { display: grid; gap: 10px; margin-top: 14px; }
+    label.option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid rgba(255, 253, 247, .14);
+      border-radius: var(--radius);
+      color: rgba(255, 253, 247, .86);
+      cursor: pointer;
+      min-width: 0;
+    }
+    label.option span { min-width: 0; }
+    label.option:has(input:checked) {
+      border-color: rgba(240, 177, 92, .72);
+      background: rgba(240, 177, 92, .1);
+    }
+    input { accent-color: var(--amber); }
+    .btn {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--copper)); color: #1d1209; }
+    .btn-secondary { border: 1px solid rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .08); color: var(--white); }
+    .result {
+      display: none;
+      padding: 26px;
+      border: 1px solid rgba(240, 177, 92, .42);
+      border-radius: var(--radius);
+      background: rgba(240, 177, 92, .08);
+    }
+    .result h2 { color: var(--amber); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .note {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .04);
+    }
+    footer { padding: 26px 0; color: rgba(255, 253, 247, .58); border-top: 1px solid var(--line); }
+    @media (max-width: 700px) {
+      .nav { height: 62px; }
+      .nav a:not(.brand) { display: none; }
+      h1 { max-width: 310px; font-size: clamp(40px, 10.4vw, 48px); }
+      h2 { max-width: 310px; font-size: clamp(30px, 8.8vw, 36px); }
+      p, .lead { max-width: 310px; }
+      label.option span { max-width: 248px; }
+      .cta-row { display: grid; }
+      .btn { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="shell nav">
+    <a class="brand" href="index.html">Sacred Sovereign Rising</a>
+    <a href="origin-map.html">Origin Map</a>
+  </nav>
+
+  <header class="shell">
+    <h1>Origin Map Assessment</h1>
+    <p class="lead">Choose the statement that feels most true right now. This is not a diagnosis. It is a mirror for recognition and conversation.</p>
+  </header>
+
+  <main class="shell assessment">
+    <form id="assessment">
+      <section class="question">
+        <h2>When I am under pressure...</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="empty" required><span>I become useful, productive, or caretaking even when I am depleted.</span></label>
+          <label class="option"><input type="radio" name="q1" value="severed"><span>I disconnect from desire and default to logic, duty, or control.</span></label>
+          <label class="option"><input type="radio" name="q1" value="closed"><span>I pull back from support and try to handle it alone.</span></label>
+          <label class="option"><input type="radio" name="q1" value="mirror"><span>I over-open, over-explain, or lose my boundary to keep connection alive.</span></label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>The pattern I most want to stop repeating is...</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="empty" required><span>Giving more than I actually have.</span></label>
+          <label class="option"><input type="radio" name="q2" value="severed"><span>Creating from pressure instead of inner knowing.</span></label>
+          <label class="option"><input type="radio" name="q2" value="closed"><span>Needing support but resisting it when it arrives.</span></label>
+          <label class="option"><input type="radio" name="q2" value="mirror"><span>Abandoning my safety, voice, or clarity for closeness.</span></label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>In relationship, I often...</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="empty" required><span>Try to earn love by being needed.</span></label>
+          <label class="option"><input type="radio" name="q3" value="severed"><span>Lose access to play, creativity, or embodied truth.</span></label>
+          <label class="option"><input type="radio" name="q3" value="closed"><span>Feel suspicious of care, praise, generosity, or tenderness.</span></label>
+          <label class="option"><input type="radio" name="q3" value="mirror"><span>Merge too fast, silence myself, or over-function emotionally.</span></label>
+        </div>
+      </section>
+
+      <section class="question">
+        <h2>The repair I need first is...</h2>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="empty" required><span>Rest and self-nourishment without guilt.</span></label>
+          <label class="option"><input type="radio" name="q4" value="severed"><span>Body-led intuition, desire, and creative expression.</span></label>
+          <label class="option"><input type="radio" name="q4" value="closed"><span>Practicing receiving support before crisis.</span></label>
+          <label class="option"><input type="radio" name="q4" value="mirror"><span>Safety, voice, and boundaries before deeper surrender.</span></label>
+        </div>
+      </section>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit">Show my likely pattern</button>
+        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Use Exploring Needs first</a>
+      </div>
+    </form>
+
+    <section class="result" id="result" aria-live="polite">
+      <h2 id="result-title"></h2>
+      <p id="result-copy"></p>
+      <p id="result-practice"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://exploringneeds.com" target="_blank" rel="noopener">Explore the unmet need</a>
+        <a class="btn btn-secondary" id="share-link" href="#">Forward this result</a>
+        <a class="btn btn-secondary" href="index.html#origin-map">Join the 7-day challenge waitlist</a>
+      </div>
+    </section>
+
+    <p class="note">If this assessment brings up intense distress, pause and seek qualified support. This page is educational and does not replace therapy, medical care, or crisis services.</p>
+  </main>
+
+  <footer>
+    <div class="shell">Awareness is the doorway. Repair happens through practice.</div>
+  </footer>
+
+  <script>
+    const resultData = {
+      empty: {
+        title: "Likely pattern: The Empty Nurturer",
+        copy: "Your system may be confusing usefulness with worth. The first repair is not more service. It is learning to be fed without earning it.",
+        practice: "Starter practice: place one hand on your chest, breathe into your own hand, and say: I am enough without the doing."
+      },
+      severed: {
+        title: "Likely pattern: The Severed Creator",
+        copy: "Your system may be creating from pressure, duty, or control while your body-knowing waits underneath. The first repair is returning to intuition before action.",
+        practice: "Starter practice: place one hand on your belly and ask: What does my body know that my logic has not admitted yet?"
+      },
+      closed: {
+        title: "Likely pattern: The Closed Receiver",
+        copy: "Your system may be safer giving than receiving. The first repair is letting support become ordinary before collapse makes it urgent.",
+        practice: "Starter practice: once this week, say to someone safe: I could use some support. Then pause and let the care land."
+      },
+      mirror: {
+        title: "Likely pattern: A Feminine Mirror Wound",
+        copy: "Your system may be protecting connection by sacrificing safety, voice, or boundaries. The first repair is rooting before opening.",
+        practice: "Starter practice: before saying yes, ask: Is this openness chosen, or am I using it to survive?"
+      }
+    };
+
+    document.querySelector("#assessment").addEventListener("submit", (event) => {
+      event.preventDefault();
+      const form = new FormData(event.currentTarget);
+      const scores = { empty: 0, severed: 0, closed: 0, mirror: 0 };
+      for (const value of form.values()) scores[value] += 1;
+      const winner = Object.entries(scores).sort((a, b) => b[1] - a[1])[0][0];
+      const data = resultData[winner];
+      document.querySelector("#result-title").textContent = data.title;
+      document.querySelector("#result-copy").textContent = data.copy;
+      document.querySelector("#result-practice").textContent = data.practice;
+      const shareText = encodeURIComponent(`My Sacred Sovereign Rising result: ${data.title}. Which pattern do you see most active in me right now?`);
+      document.querySelector("#share-link").href = `mailto:?subject=Sacred%20Sovereign%20Rising%20Result&body=${shareText}`;
+      document.querySelector("#result").style.display = "block";
+      document.querySelector("#result").scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  </script>
+</body>
+</html>
