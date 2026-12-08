@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-BJnMCYTzXNdUuRLcZXmZTnl0F+rAv6JDpaUo33IWsVE=' 'sha256-P4jw2NnV2/QU+cm9HPL63xrtIXW2B4SxdXDwnvCRzUc=' 'sha256-1uTqZz6czFq6v68UwCM1PY9eHycxtJoqOfybhNpktBw=' 'sha256-x8esDgVukzvMdEstasacxmER0PS+IjdqAzl1KWEflVE='; style-src 'sha256-VDgFMrZdj/JaTC8fWQxqO9lXPau7/40mvcxgQnCqxqc='; img-src 'self'; connect-src https://formspree.io/f/xgobkngr; form-action https://formspree.io">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sacred Sovereign Rising | Every Man You Know Used to Be a Woman</title>
   <meta name="description" content="Unlock the Origin Map for the three core masculine wounds, their feminine mirrors, and the first path from survival pattern to relational repair.">
@@ -259,6 +261,16 @@
       padding: 24px;
       background: linear-gradient(180deg, rgba(15, 91, 84, .62), rgba(7, 22, 20, .72));
     }
+    .signup-trap { position: absolute; left: -9999px; }
+    .practice-cta { margin-top: 24px; }
+    .explorer-cta { margin-top: 14px; }
+    .centered-cta { justify-content: center; }
+    .mail-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding-block: 6px; line-height: 1.5; cursor: pointer; }
+    .mail-consent input { width: 20px; min-height: 20px; height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--amber); }
+    .mail-consent input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .signup .guest-access { margin-bottom: 18px; }
+    .guest-access a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+    .success.visible { display: block; }
     .signup h3 { font-size: 25px; margin-bottom: 10px; }
     .signup p { color: var(--muted); line-height: 1.5; }
     .field { display: grid; gap: 10px; margin-top: 18px; }
@@ -440,8 +452,8 @@
       font-size: 13px;
     }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
-    .reveal.show { opacity: 1; transform: none; }
+    .animate-reveals .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .animate-reveals .reveal.show { opacity: 1; transform: none; }
 
     @media (max-width: 820px) {
       .shell { width: min(100% - 28px, 640px); }
@@ -492,12 +504,12 @@
       .wound { min-height: auto; }
       .era { grid-template-columns: 1fr; gap: 8px; }
       .scroll-note { bottom: 16px; }
-      .reveal { opacity: 1; transform: none; }
+      .animate-reveals .reveal { opacity: 1; transform: none; }
     }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
-      .reveal { opacity: 1; transform: none; }
+      .animate-reveals .reveal { opacity: 1; transform: none; }
     }
   </style>
 </head>
@@ -543,22 +555,23 @@
           <p>This free entry gives you the language, the self-assessment, and the first mirrors. It does not give away the full repair protocols. Those belong inside guided practice, community, and initiation.</p>
         </div>
         <form class="panel signup reveal" id="signup" action="https://formspree.io/f/xgobkngr" method="POST">
-          <h3>Unlock the Origin Map</h3>
-          <p>Unlock the wound map, 7-minute assessment, emotional explorer, and first invitation into Shedding the Armor.</p>
+          <h3>Open the free Origin Map</h3>
+          <p class="guest-access"><a href="origin-map.html">Read the map without signing up</a> or <a href="assessment.html">try the 7-minute assessment</a>.</p>
+          <p id="signup-disclosure">Want the map and practice invitations by email? Formspree receives your email address and optional first name and passes the signup to Sacred Sovereign Rising.</p>
           <input type="hidden" name="_subject" value="New Sacred Sovereign Rising Origin Map signup">
           <input type="hidden" name="source" value="Sacred Sovereign Rising landing page">
-          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
           <div class="field">
-            <label for="name">First name</label>
+            <label for="name">First name (optional)</label>
             <input id="name" name="name" autocomplete="given-name" placeholder="Your name">
           </div>
           <div class="field">
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
-          <button class="btn btn-primary" type="submit">Send me the Origin Map</button>
-          <p class="fineprint">You will receive the map, the next practice, and invitations only when a deeper gate opens.</p>
-          <div class="success" id="success" role="status">You are on the path. Opening the Origin Map now.</div>
+          <label class="mail-consent"><input type="checkbox" name="email_consent" value="map-and-practice-invitations" aria-describedby="signup-disclosure" required><span>I agree to send these details through Formspree and receive the map and practice invitations by email.</span></label>
+          <button class="btn btn-primary" type="submit">Request the emails</button>
+          <div class="success" id="success" role="status">Your signup was received. Opening the Origin Map now.</div>
         </form>
       </div>
     </section>
@@ -637,7 +650,7 @@
           <div class="panel tool-primary reveal">
             <h3>7-Minute Sacred Sovereignty Self-Assessment</h3>
             <p>Name the pattern that is most active in your system right now: empty giving, severed creation, closed receiving, or one of the feminine mirrors.</p>
-            <div class="cta-row" style="margin-top: 24px;">
+            <div class="cta-row practice-cta">
               <a class="btn btn-primary" href="#origin-map">Unlock the assessment</a>
             </div>
           </div>
@@ -645,7 +658,7 @@
             <article class="tool-item reveal">
               <h3>Emotional Intelligence Explorer</h3>
               <p>Track what you feel before you fix, perform, collapse, or withdraw. Built into the journey through Exploring Needs.</p>
-              <div class="cta-row" style="margin-top: 14px;">
+              <div class="cta-row explorer-cta">
                 <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Open Exploring Needs</a>
               </div>
             </article>
@@ -655,7 +668,7 @@
             </article>
             <article class="tool-item reveal">
               <h3>Diagnostic Share Loop</h3>
-              <p>Forward your result to someone in the pattern with you and ask: "Which wound feels most active right now?"</p>
+              <p>Invite someone to try the assessment. The email draft shares the public link. You choose what else to say.</p>
             </article>
           </div>
         </div>
@@ -774,7 +787,7 @@
       <div class="shell reveal">
         <h2>This is not another men's movement. It is the beginning of relational repair.</h2>
         <p>Men need rites of passage again. Boys need maps before the world teaches them numbness. Women need the masculine to do its own repair without handing the emotional labor back to the feminine. Facilitators need a clean architecture for holding this work with depth, consent, and accountability.</p>
-        <div class="cta-row" style="justify-content: center;">
+        <div class="cta-row centered-cta">
           <a class="btn btn-primary" href="#origin-map">Unlock the Origin Map</a>
           <a class="btn btn-secondary" href="mailto:rick@quicklaunchconsulting.com?subject=Sacred%20Sovereign%20Rising%20Facilitator%20Path">Ask about facilitator training</a>
         </div>
@@ -804,24 +817,28 @@
           headers: { "Accept": "application/json" }
         });
         if (!response.ok) throw new Error("Form submission failed");
-        success.style.display = "block";
-        button.textContent = "Origin Map unlocked";
+        success.classList.add("visible");
+        success.textContent = "Your signup was received. Opening the Origin Map now.";
+        button.textContent = "Signup received";
         window.location.href = "thank-you.html";
       } catch (error) {
         button.disabled = false;
         button.textContent = "Try again";
-        success.style.display = "block";
-        success.textContent = "Something blocked the instant handoff. Email rick@quicklaunchconsulting.com or try again.";
+        success.classList.add("visible");
+        success.textContent = "We could not confirm your signup. You can open the map above or try again.";
       }
     });
 
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) entry.target.classList.add("show");
-      });
-    }, { threshold: 0.12 });
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("animate-reveals");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.12 });
 
-    document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    }
   </script>
 </body>
 </html>
