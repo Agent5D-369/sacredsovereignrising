@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-BJnMCYTzXNdUuRLcZXmZTnl0F+rAv6JDpaUo33IWsVE=' 'sha256-P4jw2NnV2/QU+cm9HPL63xrtIXW2B4SxdXDwnvCRzUc=' 'sha256-1uTqZz6czFq6v68UwCM1PY9eHycxtJoqOfybhNpktBw=' 'sha256-x8esDgVukzvMdEstasacxmER0PS+IjdqAzl1KWEflVE='; style-src 'sha256-VDgFMrZdj/JaTC8fWQxqO9lXPau7/40mvcxgQnCqxqc='; img-src 'self'; connect-src https://formspree.io/f/xgobkngr; form-action https://formspree.io">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-BJnMCYTzXNdUuRLcZXmZTnl0F+rAv6JDpaUo33IWsVE=' 'sha256-P4jw2NnV2/QU+cm9HPL63xrtIXW2B4SxdXDwnvCRzUc=' 'sha256-1uTqZz6czFq6v68UwCM1PY9eHycxtJoqOfybhNpktBw=' 'sha256-x8esDgVukzvMdEstasacxmER0PS+IjdqAzl1KWEflVE=' 'sha256-oknc7F21sn8L2K3DTQiLR5Cn7PXp2ve6S5cuTx73P/M='; style-src 'sha256-6Q+cSgdt7f7sSJP+1JqSRL/qcOOdGkNWZpXOBpn2p+Q='; img-src 'self'; connect-src https://formspree.io/f/xgobkngr https://ssr-first-visit-staging.up.railway.app/public-signals; form-action https://formspree.io">
   <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Sacred Sovereign Rising | Every Man You Know Used to Be a Woman</title>
@@ -451,6 +451,19 @@
       color: rgba(255, 253, 247, .58);
       font-size: 13px;
     }
+    .guest-feedback { margin: 0 auto 20px; color: #f6f0e4; max-width: 68ch; font-size: 16px; line-height: 1.5; }
+    .guest-feedback summary { width: fit-content; padding: 10px 0; color: var(--amber); cursor: pointer; }
+    .guest-feedback summary:focus-visible, .guest-feedback button:focus-visible, .guest-feedback select:focus-visible { outline: 3px solid var(--amber); outline-offset: 3px; }
+    .guest-feedback p { margin: 0 0 .85rem; }
+    .guest-feedback fieldset { margin: 1.1rem 0; padding: 0; border: 0; }
+    .guest-feedback legend, .guest-feedback label { display: block; margin: 0 0 .45rem; font-weight: 650; }
+    .guest-feedback select, .guest-feedback button { box-sizing: border-box; max-width: 100%; min-height: 44px; padding: .5rem .75rem; font: inherit; border-radius: 5px; }
+    .guest-feedback select { display: block; width: min(100%, 28rem); margin-bottom: .8rem; color: #071614; background: #fffdf7; }
+    .guest-feedback button { color: #fffdf7; background: #16332e; border: 1px solid #a3b6a9; cursor: pointer; }
+    .guest-feedback button:disabled { opacity: .65; cursor: default; }
+    .guest-feedback [role="status"]:empty { display: none; }
+    .guest-feedback [role="status"]:not(:empty) { margin-top: .7rem; }
+    .guest-feedback [hidden] { display: none !important; }
     .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
     .animate-reveals .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
     .animate-reveals .reveal.show { opacity: 1; transform: none; }
@@ -796,6 +809,42 @@
   </main>
 
   <footer>
+    <div class="shell">
+      <details class="guest-feedback" id="guest-feedback">
+        <summary>Give optional feedback about this page</summary>
+        <p>During this short pilot, you can count this visit or tell us one thing about the welcome page. Each button sends only the choice you make, the page area and the language to an SSR counter hosted on Railway. Email signup is separate.</p>
+        <p>SSR stores totals without names, email addresses, answers, cookies or visitor IDs. Like any web host, Railway receives connection information when you send a request. Once a choice joins the total, an individual response cannot be removed.</p>
+        <p>The pilot closes <time datetime="2026-12-15T02:52:00Z">December 14, 2026 at 8:52 p.m. Costa Rica time</time>.</p>
+        <noscript><p>Optional counting and feedback are off because JavaScript is turned off. You can keep using the page.</p></noscript>
+        <p id="pilot-availability" role="status"></p>
+        <div id="pilot-actions" hidden>
+          <fieldset>
+            <legend>Count this visit</legend>
+            <p>Add one visit to the welcome-page total. You can give feedback separately.</p>
+            <button id="count-visit" type="button">Add my anonymous visit</button>
+            <p id="visit-status" role="status"></p>
+          </fieldset>
+          <fieldset>
+            <legend>Share one piece of feedback</legend>
+            <label for="feedback-kind">What would you like us to know?</label>
+            <select id="feedback-kind">
+              <option value="">Choose an answer</option>
+              <option value="helpful">This page helped me</option>
+              <option value="needs_work">This page needs work</option>
+              <option value="bug">Something did not work</option>
+              <option value="feature">I have an idea for the page</option>
+              <option value="topic">I have a topic for a future practice</option>
+            </select>
+            <div id="feedback-detail" hidden>
+              <label id="feedback-detail-label" for="feedback-choice">Choose a category</label>
+              <select id="feedback-choice"></select>
+            </div>
+            <button id="send-feedback" type="button" disabled>Send my anonymous feedback</button>
+            <p id="feedback-status" role="status"></p>
+          </fieldset>
+        </div>
+      </details>
+    </div>
     <div class="shell footer-inner">
       <span>Sacred Sovereign Rising</span>
       <span>A living framework for awareness, reciprocity, and choice.</span>
@@ -839,6 +888,109 @@
 
       document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
     }
+  </script>
+  <script>
+    (() => {
+      const endpoint = "https://ssr-first-visit-staging.up.railway.app/public-signals";
+      const closesAt = Date.parse("2026-12-15T02:52:00Z");
+      const choices = {
+        bug: { title: "What did not work?", items: { navigation: "Finding my way around", language: "Language or wording", accessibility: "Reading or using the page", loading: "Loading the page", other: "Something else" } },
+        feature: { title: "What could we improve?", items: { navigation: "Finding my way around", language: "Language or wording", accessibility: "Reading or using the page", practice: "The practices", other: "Something else" } },
+        topic: { title: "Which practice topic would you like?", items: { boundaries: "Setting boundaries", connection: "Connecting with people", receiving: "Receiving support", creativity: "Creative expression", community: "Community", wellness: "Wellness", other: "Something else" } }
+      };
+      const byId = (id) => document.getElementById(id);
+      const panel = byId("pilot-actions");
+      const availability = byId("pilot-availability");
+      const visit = byId("count-visit");
+      const kind = byId("feedback-kind");
+      const choice = byId("feedback-choice");
+      const detail = byId("feedback-detail");
+      const send = byId("send-feedback");
+      let sendingFeedback = false;
+      let feedbackRecorded = false;
+      let visitBusy = false;
+      let visitRecorded = false;
+
+      function available() {
+        const open = Date.now() < closesAt;
+        const canonicalHost = location.origin === "https://sacredsovereignrising.com";
+        panel.hidden = !open || !canonicalHost;
+        availability.textContent = !open ? "This feedback pilot has ended. You can keep using the page."
+          : !canonicalHost ? "Optional feedback is available on the official SSR welcome page during the pilot." : "";
+        return !panel.hidden;
+      }
+
+      function reviewTime() {
+        if (available()) {
+          setTimeout(reviewTime, Math.max(1, Math.min(closesAt - Date.now(), 2147000000)));
+        }
+      }
+
+      function syncButton() {
+        send.disabled = sendingFeedback || feedbackRecorded || !kind.value || (Boolean(choices[kind.value]) && !choice.value);
+      }
+
+      kind.addEventListener("change", () => {
+        choice.replaceChildren();
+        const group = choices[kind.value];
+        detail.hidden = !group;
+        if (group) {
+          byId("feedback-detail-label").textContent = group.title;
+          choice.add(new Option("Choose a category", ""));
+          for (const [value, label] of Object.entries(group.items)) {
+            choice.add(new Option(label, value));
+          }
+        }
+        byId("feedback-status").textContent = "";
+        syncButton();
+      });
+      choice.addEventListener("change", syncButton);
+
+      async function submit(signal, status) {
+        status.textContent = "Sending your choice…";
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 8000);
+        try {
+          const response = await fetch(endpoint, {
+            method: "POST", mode: "cors", credentials: "omit", referrerPolicy: "no-referrer",
+            redirect: "error", cache: "no-store", signal: controller.signal,
+            headers: { "Content-Type": "application/json", "X-SSR-Consent": "aggregate-v1" },
+            body: JSON.stringify({ ...signal, area: "welcome", language: "en" })
+          });
+          if (response.status !== 204) throw new Error("unconfirmed");
+          status.textContent = signal.kind === "visit" ? "Your visit was added to the total." : "Your feedback was added to the total.";
+          return true;
+        } catch {
+          status.textContent = "The counter could not confirm your choice. It will not retry automatically. You can keep using the page.";
+          return false;
+        } finally {
+          clearTimeout(timeout);
+        }
+      }
+
+      visit.addEventListener("click", async () => {
+        if (visitBusy || visitRecorded || !available()) return;
+        visitBusy = true;
+        visit.disabled = true;
+        visitRecorded = await submit({ kind: "visit" }, byId("visit-status"));
+        visitBusy = false;
+        visit.disabled = visitRecorded;
+      });
+      send.addEventListener("click", async () => {
+        if (send.disabled || !available()) return;
+        const feedback = { kind: kind.value };
+        if (choices[kind.value]) feedback.choice = choice.value;
+        sendingFeedback = true;
+        kind.disabled = choice.disabled = true;
+        syncButton();
+        feedbackRecorded = await submit(feedback, byId("feedback-status"));
+        sendingFeedback = false;
+        kind.disabled = choice.disabled = feedbackRecorded;
+        syncButton();
+      });
+      reviewTime();
+      document.addEventListener("visibilitychange", () => { if (!document.hidden) available(); });
+    })();
   </script>
 </body>
 </html>
