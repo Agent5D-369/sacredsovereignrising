@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'sha256-zPTEpa40LqieNDvrddQokT7GkYlrR246HpGWbMfqrOc='; style-src 'sha256-6Su4s7BJfgRv9vFYSCM0rEtOp7PnWjE9uSku9441PI8='; img-src 'self'; connect-src 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>7-Minute Assessment | Sacred Sovereign Rising</title>
   <meta name="description" content="A 7-minute Sacred Sovereign Rising assessment for naming the wound pattern most active in your relationships, work, and nervous system right now.">
@@ -102,6 +104,7 @@
       border-radius: var(--radius);
       background: rgba(240, 177, 92, .08);
     }
+    .result.visible { display: block; }
     .result h2 { color: var(--amber); }
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
     .note {
@@ -177,7 +180,8 @@
       </section>
 
       <div class="cta-row">
-        <button class="btn btn-primary" type="submit">Show my likely pattern</button>
+        <button class="btn btn-primary" id="show-result" type="submit" disabled>Show my likely pattern</button>
+        <noscript><p>Turn on JavaScript to see your result privately on this device, or <a href="origin-map.html">read the Origin Map</a>.</p></noscript>
         <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Use Exploring Needs first</a>
       </div>
     </form>
@@ -186,9 +190,10 @@
       <h2 id="result-title"></h2>
       <p id="result-copy"></p>
       <p id="result-practice"></p>
+      <p>The email invitation opens a draft with the public assessment link. Your answers and result stay on this page.</p>
       <div class="cta-row">
         <a class="btn btn-primary" href="https://exploringneeds.com" target="_blank" rel="noopener">Explore the unmet need</a>
-        <a class="btn btn-secondary" id="share-link" href="#">Forward this result</a>
+        <a class="btn btn-secondary" id="share-link" href="mailto:?subject=Sacred%20Sovereign%20Rising%20assessment&amp;body=Here%20is%20the%20free%20Origin%20Map%20assessment%20if%20you%20want%20to%20try%20it%3A%20https%3A%2F%2Fsacredsovereignrising.com%2Fassessment.html">Invite someone by email</a>
         <a class="btn btn-secondary" href="index.html#challenge">Join the 7-Day Shedding the Armor Challenge</a>
       </div>
     </section>
@@ -234,11 +239,10 @@
       document.querySelector("#result-title").textContent = data.title;
       document.querySelector("#result-copy").textContent = data.copy;
       document.querySelector("#result-practice").textContent = data.practice;
-      const shareText = encodeURIComponent(`My Sacred Sovereign Rising result: ${data.title}. Which pattern do you see most active in me right now?`);
-      document.querySelector("#share-link").href = `mailto:?subject=Sacred%20Sovereign%20Rising%20Result&body=${shareText}`;
-      document.querySelector("#result").style.display = "block";
+      document.querySelector("#result").classList.add("visible");
       document.querySelector("#result").scrollIntoView({ behavior: "smooth", block: "start" });
     });
+    document.querySelector("#show-result").disabled = false;
   </script>
 </body>
 </html>
