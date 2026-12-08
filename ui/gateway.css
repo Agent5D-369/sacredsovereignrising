@@ -56,5 +56,18 @@
 .wound-context .secondary-link {display:flex;width:fit-content}
 @media(max-width:710px){.wound-layout{grid-template-columns:minmax(0,1fr)}.wound-page{padding-top:14px}.wound-origin{margin-bottom:.35rem}.wound-page h1{font-size:clamp(2.35rem,8.6vw,3.2rem)}}
 @media(max-width:710px){.horizon{min-height:465px;align-items:flex-end;padding-top:150px;padding-bottom:30px}.horizon picture img{object-position:66% center}.horizon::before{background:linear-gradient(0deg,rgba(7,22,20,.99) 0%,rgba(7,22,20,.91) 33%,rgba(7,22,20,.48) 67%,rgba(7,22,20,.14) 100%)}.horizon h1{font-size:clamp(2.85rem,10vw,4.2rem)}.horizon p{margin:.9rem 0 1.15rem}.horizon .small{margin-top:.6rem}.door-grid,.library{grid-template-columns:1fr}.door,.door+.door{border-left:0;padding:1.05rem 2rem 1.05rem 0}.door+.door{border-top:1px solid var(--line-on-light)}.door i{right:.25rem;top:1.15rem}.door span{max-width:none}.section-pad{padding-inline:var(--edge)}}
+.founder-card {display:grid;grid-template-columns:minmax(0,15rem) minmax(0,38rem);gap:clamp(1.5rem,5vw,5.5rem);align-items:center;justify-content:center}
+section.founder-card {background:var(--white);border-top:1px solid var(--line-on-light)}
+.founder-portrait {display:block;width:100%;height:auto;border-radius:.35rem}
+.founder-card p,.founder-copy p {max-width:62ch}
+.founder-card .tools a,.founder-copy li a {display:inline-flex;align-items:center;min-height:44px}
+.founder-story {max-width:73rem;margin:auto}
+.founder-role {color:var(--teal);margin:0 0 .75rem}
+.founder-story blockquote {font:normal clamp(1.5rem,2.4vw,2.2rem)/1.25 var(--display);padding-left:1rem;border-left:3px solid var(--copper);margin:1rem 0 0}
+.founder-copy {max-width:62ch;margin:clamp(2.4rem,6vw,5rem) auto 0}
+.founder-copy h2 {font-size:clamp(1.8rem,3vw,2.6rem);margin-top:2.25rem}
+.founder-copy ul {padding-left:1.2rem}
+@media(max-width:710px){.founder-card{grid-template-columns:minmax(0,1fr);gap:1.1rem}.founder-portrait{width:clamp(8rem,39vw,13rem)}.founder-card .tools{gap:0 1rem}}
+@media(max-width:360px){.mast{gap:.4rem;padding-inline:12px}.mast nav{gap:.6rem}.mast .wordmark{gap:.45rem}.mast .wordmark img{width:28px}.site-foot nav{min-width:0;max-width:100%}}
 @media print {body *{color:black!important}.article{padding:0}.article .action{display:none}.invite{border-color:#666} }
 @media(max-width:710px) and (max-height:700px){.horizon{min-height:0;padding-top:clamp(42px,13vh,90px);padding-bottom:24px}}

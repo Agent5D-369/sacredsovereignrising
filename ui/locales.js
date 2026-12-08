@@ -2,6 +2,7 @@
 window.SSRLocale = (() => {
   const routes = [
     ["/", "/es/"], ["/start/", "/es/espejo/"], ["/journey/", "/es/seis-lunas/"],
+    ["/founder/", "/es/fundador/"],
     ["/community/", "/es/circulos/"], ["/community/guide.html", "/es/circulos/guia/"],
     ["/assessment.html", "/es/evaluacion/"], ["/origin-map.html", "/es/mapa-de-origen/"],
     ["/framework.html", "/es/marco/"], ["/thank-you.html", "/es/gracias/"],
