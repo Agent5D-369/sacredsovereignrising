@@ -175,6 +175,11 @@ function render(focus=false) {
   document.querySelector('.skip-content').textContent=B('Skip to reflection','Saltar a la reflexión');
   const mirror=B('Sovereign Mirror','Espejo Soberano');
   const compass=B('Consent Compass','Brújula del consentimiento');
+  const meaning = byId('sovereign-meaning');
+  if (meaning) {
+    meaning.hidden = screen !== 'mirror';
+    meaning.textContent = B('Here, being sovereign means you get to notice what you need, ask for support, and choose what feels right for you. Other people get that same choice.', 'Aquí, la soberanía empieza cuando puedes reconocer lo que necesitas, pedir apoyo y decidir por ti. Las demás personas también pueden decidir por sí mismas.');
+  }
   stage.replaceChildren();
   if(screen==='mirror'){
     heading(mirror,B('What feels familiar today?','¿Con qué te identificas hoy?'),B('Choose one thought that sounds like you. You’ll find a small practice to try in private.','Elige una frase que se parezca a lo que vives. Encontrarás una práctica breve para probar en privado.'));
