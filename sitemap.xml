@@ -1,15 +1,194 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://sacredsovereignrising.com/</loc>
-    <priority>1.0</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/start/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/start/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/espejo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/start/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/espejo/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/start/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/espejo/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/start/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/journey/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/journey/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/seis-lunas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/journey/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/seis-lunas/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/journey/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/seis-lunas/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/journey/" />
   </url>
   <url>
     <loc>https://sacredsovereignrising.com/origin-map.html</loc>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/origin-map.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/mapa-de-origen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/origin-map.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/mapa-de-origen/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/origin-map.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/mapa-de-origen/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/origin-map.html" />
   </url>
   <url>
     <loc>https://sacredsovereignrising.com/assessment.html</loc>
-    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/assessment.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/evaluacion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/assessment.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/evaluacion/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/assessment.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/evaluacion/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/assessment.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/framework.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/framework.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/marco/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/framework.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/marco/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/framework.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/marco/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/framework.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/movement/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/movement/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/movement/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/movement/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/movement/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/movement/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/movement/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/movement/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/community/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/community/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/circulos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/community/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/circulos/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/community/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/circulos/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/community/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/community/guide.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/community/guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/circulos/guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/community/guide.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/circulos/guia/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/community/guide.html" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/circulos/guia/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/community/guide.html" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/resources/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/resources/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/resources/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/resources/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/resources/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/resources/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/resources/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/resources/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/empty-nurturer/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/empty-nurturer/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/empty-nurturer/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/empty-nurturer/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/empty-nurturer/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/empty-nurturer/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/empty-nurturer/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/empty-nurturer/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/overextended-caregiver/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/overextended-caregiver/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/overextended-caregiver/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/severed-creator/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/severed-creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/severed-creator/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/severed-creator/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/severed-creator/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/severed-creator/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/severed-creator/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/severed-creator/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/suppressed-muse/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/suppressed-muse/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/suppressed-muse/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/suppressed-muse/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/suppressed-muse/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/suppressed-muse/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/suppressed-muse/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/suppressed-muse/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/closed-receiver/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/closed-receiver/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/closed-receiver/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/closed-receiver/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/closed-receiver/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/closed-receiver/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/closed-receiver/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/closed-receiver/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/boundaryless-lover/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/wounds/boundaryless-lover/es/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/es/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/wounds/boundaryless-lover/" />
   </url>
 </urlset>

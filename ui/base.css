@@ -1,0 +1,27 @@
+@import url("./tokens.css");
+*, *::before, *::after {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; font: 1rem/1.55 var(--body); background:var(--pearl); color:var(--ink)}
+a {color:inherit;text-underline-offset:.23em}
+:focus-visible {outline:3px solid var(--focus);outline-offset:4px;box-shadow:0 0 0 3px var(--white)}
+button,input,select,textarea {font:inherit}
+img {max-width:100%;height:auto}
+.skip-link {position:fixed;top:8px;left:8px;z-index:100;background:var(--white);color:var(--ink);padding:.75rem;transform:translateY(-180%)}
+.skip-link:focus {transform:none}
+.mast,.site-foot {display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:12px var(--edge);background:var(--ink);color:var(--white)}
+.wordmark {display:inline-flex;gap:.75rem;align-items:center;min-height:44px;text-decoration:none;font:500 1.2rem/1.04 var(--display);letter-spacing:.006em}
+.wordmark img {width:34px;height:38px;object-fit:contain}
+.mast nav,.site-foot nav {display:flex;align-items:center;gap:clamp(12px,2.6vw,42px);flex-wrap:wrap}
+.mast nav a,.site-foot nav a {font-size:.9rem;display:inline-flex;min-height:44px;align-items:center;text-decoration:none}
+.mast nav a:hover,.site-foot nav a:hover {text-decoration:underline}
+.action {display:inline-flex;align-items:center;justify-content:center;gap:1.35em;padding:.8rem 1.28rem;min-height:48px;background:var(--amber);border:1px solid transparent;border-radius:4px;color:var(--ink);font:650 1rem/1.35 var(--body);text-decoration:none;cursor:pointer}
+.action:hover {background:#f7c788}
+.secondary-link {display:inline-flex;align-items:center;min-height:44px;font-weight:600}
+.section-pad {padding:clamp(38px,6vw,90px) var(--edge)}
+.site-foot {padding-block:1.5rem;flex-wrap:wrap}
+.site-foot small {color:var(--mist)}
+.site-foot > a {display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:710px){.mast .wide-nav{display:none}.site-foot nav{gap:1rem}.wordmark {font-size:1.03rem}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print {.mast,.site-foot,.skip-link,.no-print{display:none!important}body{background:white;color:black}}
+.mast nav .narrow-nav{display:none}@media(max-width:710px){.mast nav .narrow-nav{display:inline-flex}}

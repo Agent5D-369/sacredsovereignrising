@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-yJUSdAJAdcfLWzcS8ouqtJQUlbgBBf8OQAR0acFkyS0='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0d2522;
+      --teal: #2f8a80;
+      --amber: #f0b15c;
+      --copper: #c77b39;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .74);
+      --line: rgba(255, 253, 247, .16);
+      --paper: #e7f0ea;
+      --paper-ink: #10211f;
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; overflow-x: hidden; background: linear-gradient(180deg, #071614, #10211f 56%, #071614); color: var(--white); }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(1080px, calc(100% - 32px)); min-width: 0; margin: 0 auto; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 22, 20, .88);
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(14px);
+    }
+    .brand { font-weight: 900; }
+    .nav a { color: rgba(255, 253, 247, .82); }
+    .hero {
+      padding: clamp(54px, 9vw, 116px) 0 70px;
+      background:
+        linear-gradient(90deg, rgba(7, 22, 20, .98), rgba(7, 22, 20, .54)),
+        url("/assets/sacred-sovereign-hero.png") center / cover no-repeat;
+      border-bottom: 1px solid var(--line);
+    }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; }
+    h1, h2, h3, p, span { overflow-wrap: anywhere; }
+    h1 { max-width: 820px; font-size: clamp(48px, 8vw, 88px); line-height: .95; margin-bottom: 18px; }
+    h2 { font-size: clamp(34px, 5vw, 58px); line-height: 1; }
+    h3 { font-size: 30px; margin-bottom: 10px; }
+    p { color: var(--muted); line-height: 1.62; font-size: 17px; }
+    .lead { max-width: 720px; font-size: clamp(19px, 2.4vw, 25px); }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: var(--radius);
+      padding: 13px 17px;
+      font-weight: 900;
+      text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--copper)); color: #1d1209; }
+    .btn-secondary { border: 1px solid rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .08); }
+    section { padding: 76px 0; }
+    .map {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .card {
+      padding: 24px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .06);
+      min-width: 0;
+    }
+    .card strong {
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+    }
+    .mirror { background: var(--paper); color: var(--paper-ink); }
+    .mirror p { color: rgba(16, 33, 31, .72); }
+    .mirror .card { background: rgba(255, 253, 247, .8); border-color: rgba(16, 33, 31, .16); }
+    .sequence {
+      display: grid;
+      grid-template-columns: .9fr 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+    .steps { display: grid; gap: 12px; }
+    .step {
+      padding: 18px;
+      border-left: 4px solid var(--amber);
+      background: rgba(255, 253, 247, .06);
+    }
+    .share {
+      padding: 26px;
+      border: 1px solid rgba(240, 177, 92, .4);
+      border-radius: var(--radius);
+      background: rgba(240, 177, 92, .08);
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+    footer { padding: 26px 0; color: rgba(255, 253, 247, .58); border-top: 1px solid var(--line); }
+    @media (max-width: 800px) {
+      .nav { height: 62px; }
+      .nav a:not(.brand) { display: none; }
+      .map, .sequence { grid-template-columns: 1fr; }
+      .map > *, .sequence > * { min-width: 0; }
+      h1 { max-width: 320px; font-size: clamp(43px, 12vw, 60px); }
+      h2 { max-width: 310px; font-size: clamp(34px, 9.4vw, 38px); }
+      h3, p, .lead, .card p { max-width: 320px; }
+      .cta-row { display: grid; }
+      .btn { width: 100%; }
+    }
+  </style>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/ui/tokens.css">
+  <link rel="stylesheet" href="/start/mirror.css">
+  <script defer src="/ui/locales.js"></script><script src="/start/legacy.js" defer></script>
+<!-- SSR discovery -->
+<title>¿Por qué repito los mismos patrones? | Mapa de Origen | Sacred Sovereign Rising</title>
+<meta name="description" content="Conoce las tres heridas y sus tres espejos en el Mapa de Origen de Sacred Sovereign Rising.">
+<link rel="canonical" href="https://sacredsovereignrising.com/es/mapa-de-origen/">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/origin-map.html" title="Why do I keep repeating the same patterns? | Origin Map | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/mapa-de-origen/" title="¿Por qué repito los mismos patrones? | Mapa de Origen | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/origin-map.html" title="Why do I keep repeating the same patterns? | Origin Map | Sacred Sovereign Rising">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sacred Sovereign Rising">
+<meta property="og:title" content="¿Por qué repito los mismos patrones? | Mapa de Origen | Sacred Sovereign Rising">
+<meta property="og:description" content="Conoce las tres heridas y sus tres espejos en el Mapa de Origen de Sacred Sovereign Rising.">
+<meta property="og:url" content="https://sacredsovereignrising.com/es/mapa-de-origen/">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+<meta property="og:image:alt" content="Paisaje costero de Sacred Sovereign Rising">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sacredsovereignrising.com/es/mapa-de-origen/#page","url":"https://sacredsovereignrising.com/es/mapa-de-origen/","inLanguage":"es","name":"¿Por qué repito los mismos patrones? | Mapa de Origen","description":"Conoce las tres heridas y sus tres espejos en el Mapa de Origen de Sacred Sovereign Rising.","isPartOf":{"@id":"https://sacredsovereignrising.com/#website"}}]}</script>
+<!-- /SSR discovery -->
+</head>
+<body class="legacy-focus">
+  <a class="skip-content" href="#main">Saltar al contenido</a>
+  <nav class="nav">
+    <div class="shell" style="display:flex;align-items:center;justify-content:space-between;gap:18px;">
+      <a class="brand" href="/es/"><img src="/ui/emblem.webp" alt="" width="36" height="36">Sacred Sovereign Rising</a>
+      <a href="/es/evaluacion/">Evaluación</a>
+    </div>
+  <a id="legacy-language" lang="en" href="/origin-map.html" hreflang="en">English</a></nav>
+
+  <header class="hero">
+    <div class="shell">
+      <h1>El Mapa de Origen</h1>
+      <p class="lead">Un primer mapa para quien da demasiado, se cierra, intenta controlarlo todo o sigue sintiendo soledad tras años de trabajo personal.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/es/evaluacion/">Hacer la evaluación de siete minutos</a>
+        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener noreferrer">Abrir Exploring Needs</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section>
+      <div class="shell">
+        <h2>Las tres heridas centrales de la energía masculina</h2>
+        <p>Puedes verte en estas imágenes y decidir qué te sirve. Reconocer un patrón a tiempo te permite elegir cómo responder.</p>
+        <div class="map">
+          <article class="card">
+            <strong>Herida 01</strong>
+            <h3>Quien nutre y se queda sin sustento</h3>
+            <p>Mido mi valor por lo útil que soy. Me ocupo de dar y dejo de cuidarme. Descansar me inquieta.</p>
+          </article>
+          <article class="card">
+            <strong>Herida 02</strong>
+            <h3>Quien ha perdido el vínculo con su creatividad</h3>
+            <p>Creo desde la presión. El deber pesa más que mi deseo o mi intuición.</p>
+          </article>
+          <article class="card">
+            <strong>Herida 03</strong>
+            <h3>Quien se cierra al recibir</h3>
+            <p>Recibir apoyo me inquieta. Me cuesta aceptar un elogio. Recibir se siente como perder el control.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mirror">
+      <div class="shell">
+        <h2>Los tres espejos femeninos</h2>
+        <p>Cuando el cierre se instala en una relación, otras personas pueden empezar a dar de más, callarse o ceder sus límites para sostener el vínculo.</p>
+        <div class="map">
+          <article class="card">
+            <strong>Espejo 01</strong>
+            <h3>Quien cuida por encima de sus fuerzas</h3>
+            <p>Me abandono para sostener la conexión. Al cuidar a otras personas dejo de cuidarme.</p>
+          </article>
+          <article class="card">
+            <strong>Espejo 02</strong>
+            <h3>La musa silenciada</h3>
+            <p>Siento lo que es verdad para mí, pero dudo de mi intuición. Mi voz y mi creatividad quedan ocultas.</p>
+          </article>
+          <article class="card">
+            <strong>Espejo 03</strong>
+            <h3>Quien ama sin límites propios</h3>
+            <p>Permanezco disponible por miedo a lo que pasaría si pusiera un límite. Pierdo mi propio espacio.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell sequence">
+        <div>
+          <h2>La secuencia de reparación</h2>
+          <p>Este mapa sirve como orientación. Puedes profundizar en la práctica, en comunidad y en encuentros acompañados.</p>
+        </div>
+        <div class="steps">
+          <div class="step"><strong>Volver a nutrirse:</strong> recibir cuidados sin sentir que hay que ganárselos.</div>
+          <div class="step"><strong>Volver a crear:</strong> reconectar intuición, deseo, disciplina y expresión.</div>
+          <div class="step"><strong>Volver a recibir:</strong> abrirse al apoyo antes de llegar a una crisis.</div>
+          <div class="step"><strong>Volver a reflejar:</strong> recuperar seguridad, voz y límites.</div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="shell share">
+        <h2>Invita a alguien a explorar el mapa.</h2>
+        <p>Elige a alguien de confianza y pregunta si le gustaría mirar el mapa contigo. También puedes guardarte tu reflexión.</p>
+        <p><strong>«¿Te gustaría mirar este mapa conmigo? Puedes decir que no».</strong></p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="/es/evaluacion/">Hacer la evaluación</a>
+          <a class="btn btn-secondary" data-pilot-href="mailto:?subject=Mapa%20de%20Origen&amp;body=%C2%BFTe%20gustar%C3%ADa%20explorar%20este%20mapa%20conmigo%3F%20El%20enlace%20abre%20una%20p%C3%A1gina%20en%20ingl%C3%A9s.%20https%3A%2F%2Fsacredsovereignrising.com%2Forigin-map.html" href="mailto:?subject=Mapa%20de%20Origen&amp;body=%C2%BFTe%20gustar%C3%ADa%20explorar%20este%20mapa%20conmigo%3F%20https%3A%2F%2Fsacredsovereignrising.com%2Fes%2Fmapa-de-origen%2F">Compartir el mapa</a> <span id="map-invitation-language" data-pilot-notice="El enlace abre una página en inglés."></span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell">Este marco educativo sirve para reflexionar y conversar. Para terapia, atención médica o apoyo en una crisis, busca ayuda profesional.</div>
+  <a data-ssr-notice href="/es/participacion/">Participación y privacidad</a></footer>
+</body>
+</html>

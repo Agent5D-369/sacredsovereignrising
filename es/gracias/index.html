@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0b2421;
+      --amber: #f0b15c;
+      --copper: #c77b39;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .74);
+      --line: rgba(255, 253, 247, .16);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100svh;
+      background:
+        linear-gradient(90deg, rgba(7, 22, 20, .96), rgba(7, 22, 20, .64)),
+        url("/assets/sacred-sovereign-hero.png") center / cover no-repeat fixed;
+      color: var(--white);
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(980px, calc(100% - 32px)); min-width: 0; margin: 0 auto; }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 900; letter-spacing: .02em; }
+    .hero { padding: clamp(52px, 9vw, 118px) 0 72px; }
+    h1 {
+      max-width: 760px;
+      margin: 0 0 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(46px, 8vw, 84px);
+      line-height: .96;
+      letter-spacing: 0;
+    }
+    p { color: var(--muted); line-height: 1.6; font-size: 18px; }
+    .lead { max-width: 660px; font-size: clamp(19px, 2.4vw, 25px); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-top: 34px;
+    }
+    .card {
+      min-height: 230px;
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 22, 20, .74);
+      backdrop-filter: blur(12px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+    .card strong {
+      color: var(--amber);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: 12px;
+    }
+    .card h2 {
+      margin: 12px 0 12px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.05;
+    }
+    h1, h2, p, span { overflow-wrap: anywhere; }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 16px;
+      border-radius: var(--radius);
+      font-weight: 900;
+      text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--copper)); color: #1d1209; }
+    .btn-secondary { border: 1px solid rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .08); }
+    .note {
+      margin-top: 30px;
+      padding: 16px;
+      border: 1px solid rgba(240, 177, 92, .34);
+      border-radius: var(--radius);
+      background: rgba(240, 177, 92, .08);
+      color: #ffe4b8;
+    }
+    footer { padding: 26px 0; color: rgba(255, 253, 247, .58); border-top: 1px solid var(--line); }
+    @media (max-width: 760px) {
+      .shell { width: min(980px, calc(100% - 40px)); }
+      .nav a:last-child { display: none; }
+      h1, .lead, .card h2, .card p { max-width: 320px; }
+      .grid { grid-template-columns: 1fr; }
+      .grid > * { min-width: 0; }
+      .card { min-height: auto; gap: 18px; }
+      .btn { align-self: flex-start; width: calc(100% - 20px); max-width: 100%; text-align: center; }
+      .nav { height: 62px; }
+      h1 { font-size: clamp(42px, 12vw, 58px); }
+    }
+  </style>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/ui/tokens.css">
+  <link rel="stylesheet" href="/start/mirror.css">
+  <script defer src="/ui/locales.js"></script><script src="/start/legacy.js" defer></script>
+<!-- SSR discovery -->
+<title>Continúa a tu Mapa de Origen | Sacred Sovereign Rising</title>
+<meta name="description" content="Elige un paso para explorar el mapa, probar una práctica o invitar a alguien a conversar.">
+<link rel="canonical" href="https://sacredsovereignrising.com/es/gracias/">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/thank-you.html" title="Continue to your Origin Map | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/gracias/" title="Continúa a tu Mapa de Origen | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/thank-you.html" title="Continue to your Origin Map | Sacred Sovereign Rising">
+<meta name="robots" content="noindex, follow">
+<!-- /SSR discovery -->
+</head>
+<body class="legacy-focus">
+  <a class="skip-content" href="#main">Saltar al contenido</a>
+  <nav class="shell nav">
+    <a class="brand" href="/es/"><img src="/ui/emblem.webp" alt="" width="36" height="36">Sacred Sovereign Rising</a>
+    <a href="/es/">Inicio</a>
+  <a id="legacy-language" lang="en" href="/thank-you.html" hreflang="en">English</a></nav>
+
+  <main id="main" tabindex="-1" class="shell hero">
+    <h1>Ya tienes acceso al Mapa de Origen.</h1>
+    <p class="lead">Empieza por leer el mapa. Luego nombra lo que te resulta familiar y explora la necesidad que hay detrás. La intención es llegar a tu próxima conversación con palabras más claras y con menos armadura.</p>
+
+    <div class="grid">
+      <article class="card">
+        <div>
+          <strong>Paso 01</strong>
+          <h2>Leer el Mapa de Origen</h2>
+          <p>Conoce las tres heridas masculinas, sus espejos femeninos y el papel de recibir en el proceso de reparación.</p>
+        </div>
+        <a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <strong>Paso 02</strong>
+          <h2>Hacer la evaluación</h2>
+          <p>Identifica lo que reconoces hoy: dar de más, crear desde la presión, cerrarte a recibir o buscar seguridad en un vínculo.</p>
+        </div>
+        <a class="btn btn-primary" href="/es/evaluacion/">Hacer la evaluación de siete minutos</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <strong>Paso 03</strong>
+          <h2>Explorar la necesidad</h2>
+          <p>Busca qué necesidad hay detrás de la emoción antes de retirarte, tomar el control o intentar resolverlo todo.</p>
+        </div>
+        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener noreferrer">Abrir Exploring Needs</a>
+      </article>
+    </div>
+
+    <p class="note">Este contenido es educativo y vivencial. Para atención médica, terapia o apoyo en una crisis, busca ayuda profesional.</p>
+  </main>
+
+  <footer>
+    <div class="shell">Todos los géneros son bienvenidos. Todas las polaridades tienen cabida.</div>
+  <a data-ssr-notice href="/es/participacion/">Participación y privacidad</a></footer>
+</body>
+</html>

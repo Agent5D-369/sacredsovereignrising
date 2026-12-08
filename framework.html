@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-SxRc29rIoW+t7VG3vD5RKuXNiy3QI8ojcTrQxw03q6s=' 'sha256-x8esDgVukzvMdEstasacxmER0PS+IjdqAzl1KWEflVE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io/f/xgobkngr; form-action https://formspree.io/f/xgobkngr"><meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0b2421;
+      --teal: #0f5b54;
+      --teal-2: #2f8a80;
+      --copper: #c77b39;
+      --amber: #f0b15c;
+      --mist: #dce9e3;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .76);
+      --line: rgba(255, 253, 247, .16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(47, 138, 128, .34), transparent 28rem), linear-gradient(180deg, #071614 0%, #10211f 52%, #0a1715 100%);
+      color: var(--white);
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+    body, button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 22, 20, .78);
+      border-bottom: 1px solid rgba(255, 253, 247, .12);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(240, 177, 92, .55);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      background: rgba(15, 91, 84, .42);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(255, 253, 247, .74);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #1d1209;
+      box-shadow: 0 16px 34px rgba(199, 123, 57, .25);
+    }
+    .btn-secondary {
+      background: rgba(255, 253, 247, .08);
+      border: 1px solid rgba(255, 253, 247, .22);
+      color: var(--white);
+    }
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 68px);
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 22, 20, .96) 0%, rgba(7, 22, 20, .72) 44%, rgba(7, 22, 20, .18) 78%), linear-gradient(180deg, transparent 66%, #071614 100%), url("/assets/sacred-sovereign-hero.png") center right / cover no-repeat;
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 28vh;
+      background: linear-gradient(180deg, transparent, #071614);
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 680px) 1fr;
+      gap: 40px;
+      padding: 70px 0 96px;
+    }
+    .hero-grid > * { min-width: 0; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .92;
+      font-weight: 700;
+      letter-spacing: 0;
+      max-width: 760px;
+    }
+    .lead {
+      max-width: 660px;
+      font-size: clamp(19px, 2.1vw, 25px);
+      line-height: 1.38;
+      color: rgba(255, 253, 247, .86);
+      margin-bottom: 30px;
+    }
+    .hero-question {
+      color: var(--amber);
+      font-size: clamp(24px, 3vw, 38px);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .fineprint { margin: 14px 0 0; color: rgba(255, 253, 247, .66); font-size: 14px; }
+    .scroll-note {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      color: rgba(255, 253, 247, .62);
+      font-size: 13px;
+    }
+    section { padding: 86px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, .5fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5.2vw, 66px);
+      line-height: 1;
+      margin-bottom: 0;
+      letter-spacing: 0;
+    }
+    .section-copy {
+      color: rgba(255, 253, 247, .74);
+      line-height: 1.58;
+      font-size: 17px;
+    }
+    .band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 247, .035);
+    }
+    .diagnostic {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, .55fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .06);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .diagnostic-copy { padding: clamp(24px, 5vw, 50px); }
+    .diagnostic-copy h2 { margin-bottom: 20px; }
+    .diagnostic-copy p { color: rgba(255, 253, 247, .78); line-height: 1.62; font-size: 18px; }
+    .signup {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(15, 91, 84, .62), rgba(7, 22, 20, .72));
+    }
+    .signup h3 { font-size: 25px; margin-bottom: 10px; }
+    .signup p { color: var(--muted); line-height: 1.5; }
+    .field { display: grid; gap: 10px; margin-top: 18px; }
+    label { font-size: 13px; color: rgba(255, 253, 247, .72); font-weight: 700; }
+    input {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 253, 247, .22);
+      background: rgba(255, 253, 247, .1);
+      color: var(--white);
+      padding: 0 14px;
+      outline: 0;
+    }
+    input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(240, 177, 92, .18); }
+    .signup .btn { width: 100%; margin-top: 14px; }
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid rgba(240, 177, 92, .42);
+      border-radius: var(--radius);
+      color: #ffe1ae;
+      background: rgba(240, 177, 92, .08);
+      line-height: 1.4;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .wound {
+      padding: 24px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 253, 247, .15);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 253, 247, .07), rgba(255, 253, 247, .025)), rgba(12, 38, 35, .72);
+      min-width: 0;
+    }
+    .wound strong {
+      color: var(--amber);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .wound h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.04;
+      margin: 12px 0 16px;
+    }
+    .wound p { color: rgba(255, 253, 247, .74); line-height: 1.5; margin-bottom: 0; }
+    .mirror {
+      color: #12211f;
+      background: linear-gradient(180deg, #eef4ee 0%, #d6e6df 100%);
+    }
+    .mirror h2, .mirror .section-copy { color: #12211f; }
+    .mirror .wound { background: rgba(255, 253, 247, .92); color: #12211f; border-color: rgba(18, 33, 31, .14); }
+    .mirror .wound p { color: rgba(18, 33, 31, .72); }
+    .mirror .wound strong { color: #9c5421; }
+    .tool-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: stretch; }
+    .tool-primary {
+      padding: clamp(28px, 5vw, 54px);
+      background: linear-gradient(135deg, rgba(15, 91, 84, .86), rgba(7, 22, 20, .9)), radial-gradient(circle at 90% 20%, rgba(240, 177, 92, .28), transparent 20rem);
+    }
+    .tool-list { display: grid; gap: 14px; }
+    .tool-item {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .055);
+    }
+    .tool-item h3, .tool-primary h3 { margin-bottom: 8px; font-size: 24px; }
+    .tool-item p, .tool-primary p { color: var(--muted); line-height: 1.52; margin-bottom: 0; }
+    .proof {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .proof-statement {
+      padding: 34px;
+      border: 1px solid rgba(240, 177, 92, .36);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(240, 177, 92, .13), rgba(15, 91, 84, .22));
+      box-shadow: var(--shadow);
+    }
+    .proof-statement p {
+      color: rgba(255, 253, 247, .82);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.55;
+    }
+    .proof-list { display: grid; gap: 14px; }
+    .proof-item {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .05);
+    }
+    .proof-item strong {
+      display: block;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .proof-item p { margin: 0; color: rgba(255, 253, 247, .72); line-height: 1.55; }
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .step-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 22, 20, .72);
+    }
+    .step-card b {
+      display: block;
+      color: var(--amber);
+      font-size: 12px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      margin-bottom: 10px;
+      font-size: clamp(21px, 2vw, 27px);
+    }
+    .step-card p { margin: 0; color: rgba(255, 253, 247, .7); line-height: 1.52; }
+    .timeline { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .era {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      padding: 22px;
+      background: rgba(255, 253, 247, .055);
+    }
+    .era span { color: var(--amber); font-weight: 800; }
+    .era p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .challenge { display: grid; grid-template-columns: .82fr 1fr; gap: 34px; align-items: center; }
+    .challenge-list { display: grid; gap: 10px; margin: 24px 0; }
+    .day {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .05);
+    }
+    .day b {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(240, 177, 92, .16);
+      color: var(--amber);
+    }
+    .day span { color: rgba(255, 253, 247, .78); }
+    .final {
+      text-align: center;
+      padding: 100px 0 120px;
+      background: linear-gradient(180deg, rgba(7, 22, 20, .2), #071614), radial-gradient(circle at 50% 20%, rgba(199, 123, 57, .2), transparent 34rem);
+    }
+    .final h2 { max-width: 820px; margin: 0 auto 22px; }
+    .final p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 18px;
+    }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: rgba(255, 253, 247, .58);
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 28px, 640px); }
+      .nav-inner { height: 62px; }
+      .nav-links { display: none; }
+      .brand { min-width: 0; }
+      .brand span:last-child { max-width: 122px; line-height: 1.05; }
+      .hero { min-height: auto; }
+      .hero::before {
+        background: linear-gradient(180deg, rgba(7, 22, 20, .88) 0%, rgba(7, 22, 20, .86) 48%, #071614 100%), url("/assets/sacred-sovereign-hero.png") center top / cover no-repeat;
+      }
+      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 116px; }
+      h1 {
+        max-width: 340px;
+        font-size: clamp(40px, 12.5vw, 49px);
+        overflow-wrap: break-word;
+      }
+      .hero-question {
+        max-width: 340px;
+        font-size: 25px;
+      }
+      .lead { max-width: 340px; }
+      .lead { font-size: 18px; }
+      .cta-row { display: grid; }
+      .btn { width: 100%; min-height: 50px; white-space: normal; text-align: center; }
+      section { padding: 64px 0; }
+      .section-head, .diagnostic, .cards, .tool-grid, .proof, .challenge { grid-template-columns: 1fr; }
+      .section-head > *, .diagnostic > *, .cards > *, .tool-grid > *, .proof > *, .challenge > * { min-width: 0; }
+      .ladder { grid-template-columns: 1fr; }
+      .proof-statement { padding: 24px; }
+      .section-head { gap: 18px; margin-bottom: 26px; }
+      h2 {
+        font-size: clamp(34px, 10.6vw, 40px);
+        overflow-wrap: break-word;
+      }
+      .diagnostic-copy h2,
+      .diagnostic-copy p {
+        max-width: 286px;
+      }
+      .signup p,
+      .signup .field,
+      .signup .btn {
+        max-width: 286px;
+      }
+      .signup p {
+        overflow-wrap: break-word;
+      }
+      .wound { min-height: auto; }
+      .era { grid-template-columns: 1fr; gap: 8px; }
+      .scroll-note { bottom: 16px; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+   .reveal{opacity:1;transform:none}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<!-- SSR discovery -->
+<title>Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising</title>
+<meta name="description" content="Unlock the Origin Map for the three core masculine wounds, their feminine mirrors, and the first path from survival pattern to relational repair.">
+<link rel="canonical" href="https://sacredsovereignrising.com/framework.html">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/framework.html" title="Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/marco/" title="Dar, crear y recibir | El taller original de SSR | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/framework.html" title="Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sacred Sovereign Rising">
+<meta property="og:title" content="Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising">
+<meta property="og:description" content="Unlock the Origin Map for the three core masculine wounds, their feminine mirrors, and the first path from survival pattern to relational repair.">
+<meta property="og:url" content="https://sacredsovereignrising.com/framework.html">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+<meta property="og:image:alt" content="Sacred Sovereign Rising coastal artwork">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sacredsovereignrising.com/framework.html#page","url":"https://sacredsovereignrising.com/framework.html","inLanguage":"en","name":"Giving, creating and receiving | The original SSR workshop","description":"Unlock the Origin Map for the three core masculine wounds, their feminine mirrors, and the first path from survival pattern to relational repair.","isPartOf":{"@id":"https://sacredsovereignrising.com/#website"}}]}</script>
+<!-- /SSR discovery -->
+<style>    .signup-trap { position: absolute; left: -9999px; }
+    .mail-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding-block: 6px; line-height: 1.5; cursor: pointer; }
+    .mail-consent input { width: 20px; min-height: 20px; height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--amber); }
+    .mail-consent input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .signup .guest-access { margin-bottom: 18px; }
+    .guest-access a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }</style></head>
+<body>
+  <nav class="nav" aria-label="Primary navigation">
+    <div class="shell nav-inner">
+      <a class="brand" href="/" aria-label="Sacred Sovereign Rising home">
+        <img src="/ui/emblem.webp" alt="" width="32" height="34">
+        <span>Sacred Sovereign Rising</span>
+      </a>
+      <a class="language" href="/es/marco/" hreflang="es" lang="es">Español</a>
+      <div class="nav-links">
+        <a href="#wounds">The Wounds</a>
+        <a href="#tools">Tools</a>
+        <a href="#path">Path</a>
+        <a href="#challenge">Challenge</a>
+        <a class="btn btn-primary" href="/origin-map.html">Open the Origin Map</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="shell hero-grid">
+        <div class="reveal show">
+          <h1>Every Man You Know Used to Be a Woman.</h1>
+          <p class="hero-question">A workshop title about our shared beginnings. Early embryos share structures that later differentiate. The title is a metaphor, not a literal stage of human sex development.</p>
+          <p class="lead">Unlock the Origin Map for the three core masculine wounds, the feminine mirrors they create, and the first language for repairing what keeps repeating in love, leadership, family, and self-trust.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/origin-map.html">Open the Origin Map</a>
+            <a class="btn btn-secondary" href="#wounds">See the wound map</a>
+          </div>
+          <p class="fineprint">All genders welcome. Every polarity belongs in the healing.</p>
+        </div>
+      </div>
+      <div class="scroll-note" aria-hidden="true">Scroll to enter the Origin Map</div>
+    </header>
+
+    <section id="origin-map" class="band">
+      <div class="shell diagnostic">
+        <div class="panel diagnostic-copy reveal">
+          <h2>The Origin Map names what therapy often starts after.</h2>
+          <p>Childhood trauma matters. Ancestral trauma matters. Sacred Sovereign Rising asks whether the deeper rupture began earlier: when the human field split nourishment from strength, intuition from structure, and receiving from power.</p>
+          <p>This free entry gives you the language, the self-assessment, and the first mirrors. It does not give away the full repair protocols. Those belong inside guided practice, community, and initiation.</p>
+        </div>
+        <form class="panel signup reveal" id="signup" action="https://formspree.io/f/xgobkngr" method="POST">
+          <h3>Open the free Origin Map</h3>
+          <p class="guest-access"><a href="origin-map.html">Read the map without signing up</a> or <a href="assessment.html">try the 7-minute assessment</a>.</p>
+          <p id="signup-disclosure">Want the map and practice invitations by email? Formspree receives your email address and optional first name and passes the signup to Sacred Sovereign Rising.</p>
+          <input type="hidden" name="_subject" value="New Sacred Sovereign Rising Origin Map signup">
+          <input type="hidden" name="source" value="Sacred Sovereign Rising landing page">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+          <div class="field">
+            <label for="name">First name (optional)</label>
+            <input id="name" name="name" autocomplete="given-name" placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="email">Email address</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+          </div>
+          <label class="mail-consent"><input type="checkbox" name="email_consent" value="map-and-practice-invitations" aria-describedby="signup-disclosure" required><span>I agree to send these details through Formspree and receive the map and practice invitations by email.</span></label>
+          <button class="btn btn-primary" type="submit">Request the emails</button>
+          <div class="success" id="success" role="status">Your signup was received. Opening the Origin Map now.</div>
+        </form>
+      </div>
+    </section>
+
+    <section id="wounds">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>The three masculine wounds are survival patterns, not character flaws.</h2>
+          <p class="section-copy">They show up in men, women, leaders, parents, lovers, builders, and facilitators because everyone carries masculine and feminine patterning inside the nervous system.</p>
+        </div>
+        <div class="cards">
+          <article class="wound reveal">
+            <div>
+              <strong>Wound 01</strong>
+              <h3>The Empty Nurturer</h3>
+              <p>Worth becomes usefulness. Love turns into labor. Rest feels unsafe unless everyone else has already been fed.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Wound 02</strong>
+              <h3>The Severed Creator</h3>
+              <p>Creation moves from pressure instead of intuition. Logic outruns body-knowing. Duty replaces desire.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Wound 03</strong>
+              <h3>The Closed Receiver</h3>
+              <p>Support feels like weakness. Praise cannot land. The nervous system gives and gives, then closes before it can receive.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mirror">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>The feminine mirrors reveal the cost of masculine closure.</h2>
+          <p class="section-copy">The point is not blame. The point is sequence. When the masculine learns to nourish, feel, and receive, the feminine no longer has to overextend, silence, or collapse to survive.</p>
+        </div>
+        <div class="cards">
+          <article class="wound reveal">
+            <div>
+              <strong>Mirror 01</strong>
+              <h3>Over-Extended Caregiver</h3>
+              <p>"I abandon myself to keep the connection alive." Care becomes self-erasure when safety is absent.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Mirror 02</strong>
+              <h3>Suppressed Muse</h3>
+              <p>"I feel the truth, but I cannot trust my knowing." Creativity and voice go underground.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Mirror 03</strong>
+              <h3>Boundaryless Lover</h3>
+              <p>"I stay open to survive, not because I feel safe." Intimacy loses discernment and becomes fusion.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Start with tools that create recognition, not overwhelm.</h2>
+          <p class="section-copy">Begin with enough clarity to name the pattern without drowning in it. Then use the tools to turn recognition into a real conversation, a cleaner boundary, or one honest ask.</p>
+        </div>
+        <div class="tool-grid">
+          <div class="panel tool-primary reveal">
+            <h3>7-Minute Sacred Sovereignty Self-Assessment</h3>
+            <p>Name the pattern that is most active in your system right now: empty giving, severed creation, closed receiving, or one of the feminine mirrors.</p>
+            <div class="cta-row" style="margin-top: 24px;">
+              <a class="btn btn-primary" href="/assessment.html">Take the assessment</a>
+            </div>
+          </div>
+          <div class="tool-list">
+            <article class="tool-item reveal">
+              <h3>Emotional Intelligence Explorer</h3>
+              <p>Track what you feel before you fix, perform, collapse, or withdraw. Built into the journey through Exploring Needs.</p>
+              <div class="cta-row" style="margin-top: 14px;">
+                <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Open Exploring Needs</a>
+              </div>
+            </article>
+            <article class="tool-item reveal">
+              <h3>Holistic Wellness Tracker</h3>
+              <p>Build a private history of rest, energy, connection, expression, and receiving capacity.</p>
+            </article>
+            <article class="tool-item reveal">
+              <h3>Diagnostic Share Loop</h3>
+              <p>If someone welcomes the conversation, you could ask: "Which wound feels most active right now?"</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>A historical interpretation from the original workshop</h2>
+          <p class="section-copy">The workshop offers one interpretation of how survival shaped culture: how land, food, inheritance, priesthood, empire, and obedience trained the masculine to dominate life instead of receive from it. The point is not to blame history. The point is to see the pattern clearly enough to stop reenacting it at home.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="era">
+            <span>Before the shift</span>
+            <p>Land, cycles, community, embodiment, and ecology held masculine and feminine principles together.</p>
+          </div>
+          <div class="era">
+            <span>Agriculture and cities</span>
+            <p>Food storage, land control, hierarchy, and empire made the feminine politically inconvenient.</p>
+          </div>
+          <div class="era">
+            <span>Sky-father systems</span>
+            <p>Kings and priests turned spiritual authority into top-down obedience and called it divine order.</p>
+          </div>
+          <div class="era">
+            <span>The return</span>
+            <p>The next path is not gender reversal. It is repair, reciprocity, and embodied co-creation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="shell proof">
+        <div class="proof-statement reveal">
+          <h2>For the ones who are done performing healing.</h2>
+          <p>Sacred Sovereign Rising is for the man who is tired of calling shutdown strength, the woman who is tired of carrying emotional labor alone, and the facilitator who knows men and women need a shared map before deeper repair can hold.</p>
+          <p>This is educational and experiential work, not therapy or diagnosis. The promise is not instant healing. The value is pattern recognition, cleaner language, and a first pathway into repair that can be practiced in real relationships.</p>
+        </div>
+        <div class="proof-list reveal">
+          <article class="proof-item">
+            <strong>Why this exists</strong>
+            <p>Most people are taught to fix the symptom: the argument, the shutdown, the resentment, the over-giving. This work starts earlier, where the system first learned to survive by splitting strength from nourishment.</p>
+          </article>
+          <article class="proof-item">
+            <strong>Built for responsibility</strong>
+            <p>The map names patterns without turning them into identities. No one is the wound. The work is to notice the pattern, tell the truth with care, and choose one repair step.</p>
+          </article>
+          <article class="proof-item">
+            <strong>Designed to spread through truth</strong>
+            <p>If you both want to reflect together, you might ask: "Where do you see me giving, controlling, closing, or collapsing instead of receiving?"</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="path">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Start free. Go deeper when the mirror becomes undeniable.</h2>
+          <p class="section-copy">The Origin Map creates recognition. The assessment gives the pattern a name. Exploring Needs turns emotion into language. The challenge turns insight into practice. The deeper gates build the circles, rites of passage, and facilitator bench that can carry the movement responsibly.</p>
+        </div>
+        <div class="ladder">
+          <article class="step-card reveal">
+            <b>Free</b>
+            <h3>Origin Map</h3>
+            <p>The entry point: three masculine wounds, three feminine mirrors, and the first shared language.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Free tool</b>
+            <h3>Assessment</h3>
+            <p>A seven-minute mirror that names the pattern most active right now.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Practice</b>
+            <h3>Exploring Needs</h3>
+            <p>Use the emotional explorer before trying to fix, collapse, control, or perform.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>First gate</b>
+            <h3>7-Day Challenge</h3>
+            <p>Shedding the Armor turns recognition into embodied repair and community momentum.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Scale</b>
+            <h3>Facilitator Path</h3>
+            <p>Train the people who can hold rites of passage, circles, and deeper cohorts responsibly.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenge">
+      <div class="shell challenge">
+        <div class="reveal">
+          <h2>Shedding the Armor is where recognition becomes practice.</h2>
+          <p class="section-copy">The 7-day challenge is for people who can feel the pattern and are ready to stop studying it from a distance. Each day asks for one embodied action: receive, name, ask, repair, or tell the truth without armor.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/movement/#armor">Explore the seven-day practice</a>
+          </div>
+        </div>
+        <div class="challenge-list reveal">
+          <div class="day"><b>1</b><span>Name the armor you still call strength.</span></div>
+          <div class="day"><b>2</b><span>Find where giving replaced nourishment.</span></div>
+          <div class="day"><b>3</b><span>Return to the body before making a decision.</span></div>
+          <div class="day"><b>4</b><span>Practice receiving before crisis forces it.</span></div>
+          <div class="day"><b>5</b><span>Compare your pattern with someone safe.</span></div>
+          <div class="day"><b>6</b><span>Repair one boundary, one ask, one truth.</span></div>
+          <div class="day"><b>7</b><span>Choose the deeper gate: cohort, circle, or facilitator path.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="shell reveal">
+        <h2>This is not another men's movement. It is the beginning of relational repair.</h2>
+        <p>Men need rites of passage again. Boys need maps before the world teaches them numbness. Women need the masculine to do its own repair without handing the emotional labor back to the feminine. Facilitators need a clean architecture for holding this work with depth, consent, and accountability.</p>
+        <div class="cta-row" style="justify-content: center;">
+          <a class="btn btn-primary" href="/origin-map.html">Open the Origin Map</a>
+          <a class="btn btn-secondary" href="/community/">Explore community participation</a>
+        </div>
+      </div>
+    </section>
+  <p class="shell"><a class="btn btn-secondary" href="/">Return to the three doors</a></p></main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Sacred Sovereign Rising</span>
+      <span>A living framework for awareness, reciprocity, and choice.</span>
+    </div>
+  <a data-ssr-notice href="/participation/">Participation and privacy</a></footer>
+
+
+<script>
+    const form = document.querySelector("#signup");
+    const success = document.querySelector("#success");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Sending...";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Form submission failed");
+        success.classList.add("visible");
+        success.textContent = "Your signup was received. Opening the Origin Map now.";
+        button.textContent = "Signup received";
+        window.location.href = "thank-you.html";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "Try again";
+        success.classList.add("visible");
+        success.textContent = "We could not confirm your signup. You can open the map above or try again.";
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("animate-reveals");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    }
+  </script></body>
+</html>

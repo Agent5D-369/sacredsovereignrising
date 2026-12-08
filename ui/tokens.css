@@ -1,0 +1,12 @@
+:root {
+  /* Public site palette, from index.html at 5e8614a. */
+  --ink: #071614; --deep: #0b2421; --teal: #0f5b54; --teal-2: #2f8a80;
+  --copper: #c77b39; --amber: #f0b15c; --mist: #dce9e3; --white: #fffdf7;
+  /* Identified in Brand Kit 1.0, separate from the live site's palette. */
+  --sacred-gold: #e8c55f; --deep-emerald: #3e9c7c; --midnight-sapphire: #1f3c6d;
+  --rose-quartz: #e7c3b6; --obsidian: #202020; --pearl: #faf6ef;
+  --display: Georgia, "Times New Roman", serif;
+  --body: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --edge: clamp(20px, 5.6vw, 90px); --measure: 65ch;
+  --focus: #17796f; --line-on-light: #c8c8b8;
+}

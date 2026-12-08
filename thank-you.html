@@ -1,23 +1,21 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'none'; style-src 'sha256-ubkp7e/TxT6a4JwYwq4ChiR5M8jQYWk3UliOAR0Gjug='; img-src 'self'; connect-src 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' ; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Your Origin Map Is Unlocked | Sacred Sovereign Rising</title>
-  <meta name="description" content="Begin the Sacred Sovereign Rising Origin Map, take the assessment, and access the emotional exploration tool.">
-  <link rel="canonical" href="https://sacredsovereignrising.com/thank-you.html">
-  <meta name="robots" content="noindex, follow">
-  <meta property="og:title" content="Your Origin Map Is Unlocked | Sacred Sovereign Rising">
-  <meta property="og:description" content="Begin with the Origin Map, take the assessment, and use the emotional exploration tool.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://sacredsovereignrising.com/thank-you.html">
-  <meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Your Origin Map Is Unlocked">
-  <meta name="twitter:description" content="Read the map, name the pattern, and use the emotional explorer before the next repair conversation.">
-  <meta name="twitter:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+
+
+
+
+
+
+
+
+
+
+
+
+
   <style>
     :root {
       --ink: #071614;
@@ -38,7 +36,7 @@
       min-height: 100svh;
       background:
         linear-gradient(90deg, rgba(7, 22, 20, .96), rgba(7, 22, 20, .64)),
-        url("assets/sacred-sovereign-hero.png") center / cover no-repeat fixed;
+        url("/assets/sacred-sovereign-hero.png") center / cover no-repeat fixed;
       color: var(--white);
       overflow-x: hidden;
     }
@@ -127,14 +125,28 @@
       h1 { font-size: clamp(42px, 12vw, 58px); }
     }
   </style>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/ui/tokens.css">
+  <link rel="stylesheet" href="/start/mirror.css">
+  <script defer src="/ui/locales.js"></script><script src="/start/legacy.js" defer></script>
+<!-- SSR discovery -->
+<title>Continue to your Origin Map | Sacred Sovereign Rising</title>
+<meta name="description" content="Begin the Sacred Sovereign Rising Origin Map, take the assessment, and access the emotional exploration tool.">
+<link rel="canonical" href="https://sacredsovereignrising.com/thank-you.html">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/thank-you.html" title="Continue to your Origin Map | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/gracias/" title="Continúa a tu Mapa de Origen | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/thank-you.html" title="Continue to your Origin Map | Sacred Sovereign Rising">
+<meta name="robots" content="noindex, follow">
+<!-- /SSR discovery -->
 </head>
-<body>
+<body class="legacy-focus">
+  <a class="skip-content" href="#main">Skip to content</a>
   <nav class="shell nav">
-    <a class="brand" href="index.html">Sacred Sovereign Rising</a>
-    <a href="index.html">Home</a>
-  </nav>
+    <a class="brand" href="/"><img src="/ui/emblem.webp" alt="" width="36" height="36">Sacred Sovereign Rising</a>
+    <a href="/">Home</a>
+  <a id="legacy-language" lang="es" href="/es/gracias/" hreflang="es">Español</a></nav>
 
-  <main class="shell hero">
+  <main id="main" tabindex="-1" class="shell hero">
     <h1>Your Origin Map is unlocked.</h1>
     <p class="lead">Do this in order: read the map, name the active pattern, then explore the unmet need underneath it. The goal is not to diagnose yourself. The goal is to walk into the next conversation with cleaner language and less armor.</p>
 
@@ -145,7 +157,7 @@
           <h2>Read the Origin Map</h2>
           <p>Learn the three masculine wounds, the feminine mirrors, and why receiving comes before deeper repair.</p>
         </div>
-        <a class="btn btn-primary" href="origin-map.html">Open the Origin Map</a>
+        <a class="btn btn-primary" href="/origin-map.html">Open the Origin Map</a>
       </article>
 
       <article class="card">
@@ -154,7 +166,7 @@
           <h2>Take the Assessment</h2>
           <p>Name what is active now: over-giving, severed creation, closed receiving, or the mirror pattern asking for safety.</p>
         </div>
-        <a class="btn btn-primary" href="assessment.html">Take the 7-minute assessment</a>
+        <a class="btn btn-primary" href="/assessment.html">Take the 7-minute assessment</a>
       </article>
 
       <article class="card">
@@ -163,7 +175,7 @@
           <h2>Explore the Need</h2>
           <p>Translate emotion into unmet need before you perform, withdraw, collapse, control, or try to fix the room.</p>
         </div>
-        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Open Exploring Needs</a>
+        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener noreferrer">Open Exploring Needs</a>
       </article>
     </div>
 
@@ -172,6 +184,6 @@
 
   <footer>
     <div class="shell">All genders welcome. Every polarity belongs in the healing.</div>
-  </footer>
+  <a data-ssr-notice href="/participation/">Participation and privacy</a></footer>
 </body>
 </html>

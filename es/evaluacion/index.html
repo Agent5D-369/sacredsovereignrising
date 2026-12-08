@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-zjWnY0l2uMn8LIP94bWmiVsEJOGr4UETraNwUN9PXlU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0d2522;
+      --amber: #f0b15c;
+      --copper: #c77b39;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .76);
+      --line: rgba(255, 253, 247, .16);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow-x: hidden; background: linear-gradient(180deg, #071614, #10211f 60%, #071614); }
+    a { color: inherit; text-decoration: none; }
+    .shell { width: min(980px, calc(100% - 32px)); min-width: 0; margin: 0 auto; }
+    .nav {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { font-weight: 900; }
+    header { padding: clamp(48px, 8vw, 96px) 0 36px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1, h2, h3 { font-family: Georgia, "Times New Roman", serif; letter-spacing: 0; }
+    h1, h2, h3, p, span { overflow-wrap: anywhere; }
+    h1 { max-width: 800px; font-size: clamp(44px, 7vw, 78px); line-height: .98; margin-bottom: 18px; }
+    h2 { font-size: clamp(30px, 5vw, 46px); line-height: 1.05; }
+    p { color: var(--muted); line-height: 1.6; font-size: 17px; }
+    .lead { max-width: 720px; font-size: clamp(18px, 2.2vw, 23px); }
+    .assessment {
+      display: grid;
+      gap: 14px;
+      padding-bottom: 80px;
+    }
+    .question {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .06);
+      min-width: 0;
+    }
+    .options { display: grid; gap: 10px; margin-top: 14px; }
+    label.option {
+      display: grid;
+      grid-template-columns: 22px 1fr;
+      gap: 10px;
+      align-items: start;
+      padding: 13px;
+      border: 1px solid rgba(255, 253, 247, .14);
+      border-radius: var(--radius);
+      color: rgba(255, 253, 247, .86);
+      cursor: pointer;
+      min-width: 0;
+    }
+    label.option span { min-width: 0; }
+    label.option:has(input:checked) {
+      border-color: rgba(240, 177, 92, .72);
+      background: rgba(240, 177, 92, .1);
+    }
+    input { accent-color: var(--amber); }
+    .btn {
+      min-height: 50px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      font-weight: 900;
+      cursor: pointer;
+      text-align: center;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--amber), var(--copper)); color: #1d1209; }
+    .btn-secondary { border: 1px solid rgba(255, 253, 247, .24); background: rgba(255, 253, 247, .08); color: var(--white); }
+    .result {
+      display: none;
+      padding: 26px;
+      border: 1px solid rgba(240, 177, 92, .42);
+      border-radius: var(--radius);
+      background: rgba(240, 177, 92, .08);
+    }
+    .result h2 { color: var(--amber); }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+    .note {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .04);
+    }
+    footer { padding: 26px 0; color: rgba(255, 253, 247, .58); border-top: 1px solid var(--line); }
+    @media (max-width: 700px) {
+      .nav { height: 62px; }
+      .nav a:not(.brand) { display: none; }
+      h1 { max-width: 310px; font-size: clamp(40px, 10.4vw, 48px); }
+      h2 { max-width: 310px; font-size: clamp(30px, 8.8vw, 36px); }
+      p, .lead { max-width: 310px; }
+      label.option span { max-width: 248px; }
+      .cta-row { display: grid; }
+      .btn { width: 100%; }
+    }
+  </style>
+  <meta name="referrer" content="no-referrer">
+  <link rel="stylesheet" href="/ui/tokens.css">
+  <link rel="stylesheet" href="/start/mirror.css">
+  <script defer src="/ui/locales.js"></script><script src="/start/legacy.js" defer></script>
+<!-- SSR discovery -->
+<title>¿Qué hago cuando siento presión? | Reflexión de cuatro preguntas | Sacred Sovereign Rising</title>
+<meta name="description" content="Cuatro preguntas para explorar cómo das, creas y recibes. Puedes parar o saltar a una práctica en cualquier momento.">
+<link rel="canonical" href="https://sacredsovereignrising.com/es/evaluacion/">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/assessment.html" title="What do I do under pressure? | Four-question reflection | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/evaluacion/" title="¿Qué hago cuando siento presión? | Reflexión de cuatro preguntas | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/assessment.html" title="What do I do under pressure? | Four-question reflection | Sacred Sovereign Rising">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sacred Sovereign Rising">
+<meta property="og:title" content="¿Qué hago cuando siento presión? | Reflexión de cuatro preguntas | Sacred Sovereign Rising">
+<meta property="og:description" content="Cuatro preguntas para explorar cómo das, creas y recibes. Puedes parar o saltar a una práctica en cualquier momento.">
+<meta property="og:url" content="https://sacredsovereignrising.com/es/evaluacion/">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+<meta property="og:image:alt" content="Paisaje costero de Sacred Sovereign Rising">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sacredsovereignrising.com/es/evaluacion/#page","url":"https://sacredsovereignrising.com/es/evaluacion/","inLanguage":"es","name":"¿Qué hago cuando siento presión? | Reflexión de cuatro preguntas","description":"Cuatro preguntas para explorar cómo das, creas y recibes. Puedes parar o saltar a una práctica en cualquier momento.","isPartOf":{"@id":"https://sacredsovereignrising.com/#website"}}]}</script>
+<!-- /SSR discovery -->
+</head>
+<body class="legacy-focus">
+  <a class="skip-content" href="#main">Saltar al contenido</a>
+  <nav class="shell nav">
+    <a class="brand" href="/es/"><img src="/ui/emblem.webp" alt="" width="36" height="36">Sacred Sovereign Rising</a>
+    <a href="/es/mapa-de-origen/">Mapa de Origen</a>
+  <a id="legacy-language" lang="en" href="/assessment.html" hreflang="en">English</a></nav>
+
+  <header class="shell">
+    <h1>Evaluación del Mapa de Origen</h1>
+    <p class="lead">Elige la frase que mejor describa cómo te sientes hoy. Esta reflexión te ayuda a reconocer un patrón antes de tu próxima conversación.</p>
+    <p>Tus respuestas quedan en esta página. Puedes salir o ir directamente a la <a href="/es/espejo/#compass">Brújula del consentimiento</a>.</p>
+  </header>
+
+  <main id="main" tabindex="-1" class="shell assessment">
+    <noscript><p>Pregúntate qué apoyo te vendría bien hoy. La evaluación interactiva necesita JavaScript.</p><a href="/es/mapa-de-origen/">Leer el Mapa de Origen</a></noscript>
+    <form id="assessment" method="post" autocomplete="off" hidden>
+      <fieldset class="question">
+        <legend>Cuando siento presión…</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q1" value="empty" required><span>Sigo ayudando, produciendo o cuidando incluso cuando estoy sin fuerzas.</span></label>
+          <label class="option"><input type="radio" name="q1" value="severed"><span>Me desconecto de lo que deseo y me refugio en la lógica, el deber o el control.</span></label>
+          <label class="option"><input type="radio" name="q1" value="closed"><span>Rechazo el apoyo e intento resolverlo a solas.</span></label>
+          <label class="option"><input type="radio" name="q1" value="mirror"><span>Me abro demasiado, doy demasiadas explicaciones o cedo mis límites para mantener el vínculo.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>El patrón que más deseo dejar de repetir es…</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q2" value="empty" required><span>Dar más de lo que tengo para ofrecer.</span></label>
+          <label class="option"><input type="radio" name="q2" value="severed"><span>Crear desde la presión en lugar de escuchar lo que siento.</span></label>
+          <label class="option"><input type="radio" name="q2" value="closed"><span>Necesitar apoyo y resistirme cuando llega.</span></label>
+          <label class="option"><input type="radio" name="q2" value="mirror"><span>Renunciar a mi seguridad, mi voz o mi claridad para mantener la cercanía.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>En mis relaciones suelo…</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q3" value="empty" required><span>Intentar ganarme el amor siendo indispensable.</span></label>
+          <label class="option"><input type="radio" name="q3" value="severed"><span>Perder la conexión con el juego, la creatividad o lo que me dice mi cuerpo.</span></label>
+          <label class="option"><input type="radio" name="q3" value="closed"><span>Desconfiar del cuidado, los elogios, la generosidad o la ternura.</span></label>
+          <label class="option"><input type="radio" name="q3" value="mirror"><span>Acercarme demasiado rápido, callarme o asumir toda la carga emocional.</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="question">
+        <legend>Lo primero que me vendría bien es…</legend>
+        <div class="options">
+          <label class="option"><input type="radio" name="q4" value="empty" required><span>Descansar y cuidarme sin culpa.</span></label>
+          <label class="option"><input type="radio" name="q4" value="severed"><span>Escuchar a mi cuerpo, mis deseos y mi creatividad.</span></label>
+          <label class="option"><input type="radio" name="q4" value="closed"><span>Practicar recibir apoyo antes de una crisis.</span></label>
+          <label class="option"><input type="radio" name="q4" value="mirror"><span>Sentir seguridad, recuperar mi voz y definir mis límites antes de abrirme más.</span></label>
+        </div>
+      </fieldset>
+
+      <div class="cta-row">
+        <button class="btn btn-primary" type="submit">Ver mi reflexión</button>
+        <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener noreferrer">Usar Exploring Needs primero</a>
+      </div>
+    </form>
+
+    <section class="result" id="result" hidden>
+      <h2 id="result-title" tabindex="-1"></h2>
+      <div id="tie-options" class="cta-row"></div>
+      <p id="result-copy"></p>
+      <p id="result-practice"></p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://exploringneeds.com" target="_blank" rel="noopener noreferrer">Explorar la necesidad que hay detrás</a>
+        <a class="btn btn-secondary" href="/es/espejo/#compass">Probar la brújula del consentimiento</a>
+        <a class="btn btn-secondary" href="/es/#challenge">Participar en los siete días de Shedding the Armor</a>
+      </div>
+      <details class="legacy-share">
+        <summary>Compartir una invitación</summary>
+        <p>Invita a alguien a explorar el Mapa de Origen público. El borrador solo incluye el enlace al mapa y una invitación general.</p>
+        <a class="btn btn-secondary" id="public-invite" data-pilot-href="mailto:?subject=Mapa%20de%20Origen&amp;body=%C2%BFTe%20gustar%C3%ADa%20explorar%20este%20mapa%20conmigo%3F%20El%20enlace%20abre%20una%20p%C3%A1gina%20en%20ingl%C3%A9s.%20https%3A%2F%2Fsacredsovereignrising.com%2Forigin-map.html" href="mailto:?subject=Mapa%20de%20Origen&amp;body=%C2%BFTe%20gustar%C3%ADa%20explorar%20este%20mapa%20conmigo%3F%20https%3A%2F%2Fsacredsovereignrising.com%2Fes%2Fmapa-de-origen%2F">Abrir borrador de correo</a> <span id="map-invitation-language" data-pilot-notice="El enlace abre una página en inglés."></span>
+        <button class="btn btn-secondary" id="save-result" type="button">Descargar mi reflexión en privado</button>
+        <p>Solo el archivo de texto contiene tu reflexión. Cualquier persona con acceso a ese archivo podrá leerla.</p>
+      </details>
+      <button type="button" class="mirror-link" id="reset-assessment">Borrar respuestas y volver a empezar</button>
+    </section>
+
+    <p class="note">Si sientes mucho malestar, haz una pausa y busca apoyo profesional. Esta página ofrece una reflexión educativa. Si necesitas atención médica, terapia o apoyo en una crisis, acude a un servicio adecuado.</p>
+  </main>
+
+  <footer>
+    <div class="shell">La conciencia abre la puerta. La práctica ayuda a reparar.</div>
+  <a data-ssr-notice href="/es/participacion/">Participación y privacidad</a></footer>
+
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-nkiJTS/g4yLZtjONBgGZErbiamzBjSPl8Xuanuithyo='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+
+
+<link rel="stylesheet" href="/ui/tokens.css"><link rel="stylesheet" href="/ui/base.css"><link rel="stylesheet" href="/journey/journey.css">
+<script defer src="/ui/locales.js"></script><script type="module" src="/journey/app.mjs"></script>
+<!-- SSR discovery -->
+<title>Six Moons of Sovereignty | A practice for this week | Sacred Sovereign Rising</title>
+<meta name="description" content="Explore the Six Moons of Sovereignty. Choose a free practice, see the lunar rhythm in your time zone, or keep a private Six Pillars check-in.">
+<link rel="canonical" href="https://sacredsovereignrising.com/journey/">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/journey/" title="Six Moons of Sovereignty | A practice for this week | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/seis-lunas/" title="Seis Lunas de Soberanía | Una práctica para esta semana | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/journey/" title="Six Moons of Sovereignty | A practice for this week | Sacred Sovereign Rising">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sacred Sovereign Rising">
+<meta property="og:title" content="Six Moons of Sovereignty | A practice for this week | Sacred Sovereign Rising">
+<meta property="og:description" content="Explore the Six Moons of Sovereignty. Choose a free practice, see the lunar rhythm in your time zone, or keep a private Six Pillars check-in.">
+<meta property="og:url" content="https://sacredsovereignrising.com/journey/">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+<meta property="og:image:alt" content="Sacred Sovereign Rising coastal artwork">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sacredsovereignrising.com/journey/#page","url":"https://sacredsovereignrising.com/journey/","inLanguage":"en","name":"Six Moons of Sovereignty | A practice for this week","description":"Explore the Six Moons of Sovereignty. Choose a free practice, see the lunar rhythm in your time zone, or keep a private Six Pillars check-in.","isPartOf":{"@id":"https://sacredsovereignrising.com/#website"}}]}</script>
+<!-- /SSR discovery -->
+</head>
+<body class="jr">
+<a class="jr-skip" href="#main" id="skip">Skip to practice</a>
+<header class="jr-nav"><div class="jr-wrap"><a href="/" class="jr-brand" aria-label="Sacred Sovereign Rising"><img src="/ui/emblem.webp" width="36" height="36" alt=""> Sacred Sovereign Rising</a><nav aria-label="Navigation"><a href="/start/" id="start-link">Sovereign Mirror</a><a id="lang" lang="es" href="/es/seis-lunas/" hreflang="es">Español</a></nav></div></header>
+<main id="main" tabindex="-1">
+<section class="jr-hero"><div class="jr-wrap"><div class="jr-hero-copy"><p id="collection" class="jr-kicker">The Great Healing</p><h1 id="title">Six Moons of Sovereignty</h1><p id="intro">Think of the last time someone offered to help. What would you have liked to say?</p><a class="jr-action" id="begin" href="#practice">Try the practice</a> <a class="jr-calendar-link" id="view-cycle" href="#rhythm">See this moon cycle</a></div><figure class="jr-wheel" aria-labelledby="sky-caption"><div class="jr-wheel-face"><canvas width="320" height="320" id="wheel" aria-hidden="true"></canvas><img src="/ui/emblem.webp" alt="" width="62" height="62"></div><figcaption id="sky-caption"></figcaption></figure></div></section>
+<noscript><div class="jr-wrap"><p>One small practice: picture an offer of help. Try “yes,” “no,” and “let me think.” Which answer fits today?</p><a href="/origin-map.html">Origin Map</a></div></noscript>
+<div class="jr-wrap jr-columns" id="interactive" hidden>
+<div>
+<section class="jr-card" id="practice" tabindex="-1">
+<div class="jr-kicker" id="moon-label"></div>
+<h2 id="practice-title"></h2>
+<p id="practice-text" class="jr-lead" aria-live="polite"></p>
+<div class="jr-practice-actions"><button id="finish" type="button"></button><button id="pause" type="button"></button></div>
+<p id="pause-note" role="status"></p>
+<div id="after-practice" hidden><button id="follow-check" type="button"></button><a href="/" id="finish-home"></a></div>
+<div class="jr-choose-moon"><label for="moon" id="moon-prompt"></label><select id="moon" aria-controls="practice-title practice-text"></select><p id="start-why"></p></div>
+<details><summary id="deeper-title">The five invitations</summary><div class="jr-inside"><p id="deeper-copy"></p><ol id="journey-stages"></ol></div></details></section>
+<section class="jr-card" id="rhythm" tabindex="-1">
+<h2 id="rhythm-title"></h2><p id="now" aria-live="polite"></p>
+<label for="phase" id="phase-label"></label><select id="phase"></select>
+<p id="phase-prompt" class="jr-practice" aria-live="polite"></p><button type="button" id="return-phase" hidden></button>
+<p id="time"></p>
+<details id="calendar"><summary id="cal-title"></summary><div class="jr-inside">
+<p id="symbol"></p><div class="jr-sketch"><canvas id="disc" width="96" height="96" aria-hidden="true"></canvas><div><label id="hemisphere-label" for="hemisphere"></label><select id="hemisphere"></select></div></div>
+<label for="zone" id="zone-label"></label><select id="zone"></select>
+<ol id="phase-list"></ol><p id="cycle-dates"></p><p id="activations"></p><button id="ics"></button>
+</div></details></section>
+<section class="jr-card"><h2 id="challenge-title"></h2><label for="challenge" id="challenge-label"></label><select id="challenge"></select><label for="day" id="day-label"></label><select id="day"></select><p id="day-text" class="jr-practice"></p><button id="next"></button></section>
+</div>
+<aside>
+<section class="jr-card"><h2 id="pillar-title"></h2><p id="pillar-intro"></p><div id="pillar-details"></div></section>
+<section class="jr-card" id="check-in"><h2 id="check-title"></h2><p id="check-copy"></p><details id="check"><summary id="open-check"></summary><div class="jr-inside"><label for="moment" id="moment-label"></label><select id="moment"></select><div id="fields"></div><button id="record"></button><p id="draft-note" role="status"></p><h3 id="history-title"></h3><ol id="history"></ol><details><summary id="device-title"></summary><div class="jr-inside"><p id="pass-copy"></p><label for="pass" id="pass-label"></label><input id="pass" type="password" minlength="12" maxlength="256" autocomplete="off" spellcheck="false"><div class="jr-actions"><button id="save"></button><button id="unlock"></button><button id="export"></button><button id="erase"></button></div><label id="erase-box" hidden><input type="checkbox" id="erase-agree"><span id="erase-label"></span></label><button id="erase-confirm" hidden></button><p id="storage-note" role="status"></p><p id="private-space-copy"></p><a id="private-space" href="/privacy/">Explore private-space options</a></div></details></div></details></section>
+<section class="jr-card"><h2 id="invite-title"></h2><p id="invite-copy"></p><details><summary id="preview"></summary><div class="jr-inside"><p id="share-text"></p><button id="share"></button><p id="share-status" role="status"></p></div></details></section>
+</aside></div>
+</main><footer class="jr-foot"><div class="jr-wrap"><a href="/" id="home">Return to Sacred Sovereign Rising</a></div><a data-ssr-notice href="/participation/">Participation and privacy</a></footer>
+</body></html>

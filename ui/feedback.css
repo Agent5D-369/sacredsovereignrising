@@ -1,0 +1,16 @@
+.ssr-feedback {background:var(--pearl);color:var(--ink);font:1rem/1.5 var(--body);padding:0 var(--edge)}
+.ssr-feedback details {max-width:65ch;margin:auto;padding:.5rem 0 1rem}
+.ssr-feedback summary {cursor:pointer;min-height:44px;padding:.7rem 0;color:var(--teal);font-weight:650}
+.ssr-feedback p {max-width:62ch;margin:.5rem 0 1rem}
+.ssr-feedback fieldset {border:0;margin:1.25rem 0;padding:0}
+.ssr-feedback legend,.ssr-feedback label {display:block;padding:0;font-weight:650}
+.ssr-feedback .feedback-actions {display:flex;gap:.55rem;align-items:center;flex-wrap:wrap;margin:.45rem 0}
+.ssr-feedback button,.ssr-feedback select {background:var(--white);color:var(--ink);border:1px solid var(--teal);border-radius:4px;padding:.55rem .85rem;min-height:44px;font:inherit;max-width:100%}
+.ssr-feedback button {cursor:pointer}
+.ssr-feedback button:enabled:hover {background:var(--mist)}
+.ssr-feedback button:disabled {opacity:.66;cursor:default}
+.ssr-feedback [data-feedback-status] {margin:.7rem 0}
+.ssr-feedback [data-feedback-status]:empty {margin:0}
+.ssr-feedback a {display:inline-flex;align-items:center;min-height:44px;color:var(--teal)}
+.ssr-feedback :focus-visible {outline:3px solid var(--focus);outline-offset:3px}
+@media print {.ssr-feedback {display:none}}

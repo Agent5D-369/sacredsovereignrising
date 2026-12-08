@@ -1,0 +1,764 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-p9t2jnuT3dRpPlYLOXnoU2N5tOn9K9LCyemZikeg1k8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'"><meta name="referrer" content="no-referrer">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <style>
+    :root {
+      --ink: #071614;
+      --deep: #0b2421;
+      --teal: #0f5b54;
+      --teal-2: #2f8a80;
+      --copper: #c77b39;
+      --amber: #f0b15c;
+      --mist: #dce9e3;
+      --white: #fffdf7;
+      --muted: rgba(255, 253, 247, .76);
+      --line: rgba(255, 253, 247, .16);
+      --shadow: 0 24px 70px rgba(0, 0, 0, .28);
+      --radius: 8px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: var(--white);
+      background: var(--ink);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 20% 0%, rgba(47, 138, 128, .34), transparent 28rem), linear-gradient(180deg, #071614 0%, #10211f 52%, #0a1715 100%);
+      color: var(--white);
+      letter-spacing: 0;
+      overflow-x: hidden;
+    }
+    body, button, input { font: inherit; }
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+    .shell { width: min(1120px, calc(100% - 36px)); margin: 0 auto; }
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(18px);
+      background: rgba(7, 22, 20, .78);
+      border-bottom: 1px solid rgba(255, 253, 247, .12);
+    }
+    .nav-inner {
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      line-height: 1;
+      letter-spacing: .02em;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(240, 177, 92, .55);
+      display: grid;
+      place-items: center;
+      color: var(--amber);
+      background: rgba(15, 91, 84, .42);
+      border-radius: 50%;
+      font-size: 12px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      color: rgba(255, 253, 247, .74);
+      font-size: 14px;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .btn {
+      min-height: 46px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      border: 0;
+      border-radius: var(--radius);
+      padding: 13px 18px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform .18s ease, background .18s ease, border-color .18s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--amber), var(--copper));
+      color: #1d1209;
+      box-shadow: 0 16px 34px rgba(199, 123, 57, .25);
+    }
+    .btn-secondary {
+      background: rgba(255, 253, 247, .08);
+      border: 1px solid rgba(255, 253, 247, .22);
+      color: var(--white);
+    }
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 68px);
+      display: grid;
+      align-items: center;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(7, 22, 20, .96) 0%, rgba(7, 22, 20, .72) 44%, rgba(7, 22, 20, .18) 78%), linear-gradient(180deg, transparent 66%, #071614 100%), url("/assets/sacred-sovereign-hero.png") center right / cover no-repeat;
+      z-index: -2;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: auto 0 0;
+      height: 28vh;
+      background: linear-gradient(180deg, transparent, #071614);
+      z-index: -1;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 680px) 1fr;
+      gap: 40px;
+      padding: 70px 0 96px;
+    }
+    .hero-grid > * { min-width: 0; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      margin-bottom: 22px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .92;
+      font-weight: 700;
+      letter-spacing: 0;
+      max-width: 760px;
+    }
+    .lead {
+      max-width: 660px;
+      font-size: clamp(19px, 2.1vw, 25px);
+      line-height: 1.38;
+      color: rgba(255, 253, 247, .86);
+      margin-bottom: 30px;
+    }
+    .hero-question {
+      color: var(--amber);
+      font-size: clamp(24px, 3vw, 38px);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .fineprint { margin: 14px 0 0; color: rgba(255, 253, 247, .66); font-size: 14px; }
+    .scroll-note {
+      position: absolute;
+      left: 50%;
+      bottom: 24px;
+      transform: translateX(-50%);
+      color: rgba(255, 253, 247, .62);
+      font-size: 13px;
+    }
+    section { padding: 86px 0; }
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, .85fr) minmax(280px, .5fr);
+      gap: 36px;
+      align-items: end;
+      margin-bottom: 38px;
+    }
+    h2 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(36px, 5.2vw, 66px);
+      line-height: 1;
+      margin-bottom: 0;
+      letter-spacing: 0;
+    }
+    .section-copy {
+      color: rgba(255, 253, 247, .74);
+      line-height: 1.58;
+      font-size: 17px;
+    }
+    .band {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 253, 247, .035);
+    }
+    .diagnostic {
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(320px, .55fr);
+      gap: 26px;
+      align-items: stretch;
+    }
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .06);
+      box-shadow: var(--shadow);
+      min-width: 0;
+    }
+    .diagnostic-copy { padding: clamp(24px, 5vw, 50px); }
+    .diagnostic-copy h2 { margin-bottom: 20px; }
+    .diagnostic-copy p { color: rgba(255, 253, 247, .78); line-height: 1.62; font-size: 18px; }
+    .signup {
+      padding: 24px;
+      background: linear-gradient(180deg, rgba(15, 91, 84, .62), rgba(7, 22, 20, .72));
+    }
+    .signup h3 { font-size: 25px; margin-bottom: 10px; }
+    .signup p { color: var(--muted); line-height: 1.5; }
+    .field { display: grid; gap: 10px; margin-top: 18px; }
+    label { font-size: 13px; color: rgba(255, 253, 247, .72); font-weight: 700; }
+    input {
+      width: 100%;
+      min-height: 50px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255, 253, 247, .22);
+      background: rgba(255, 253, 247, .1);
+      color: var(--white);
+      padding: 0 14px;
+      outline: 0;
+    }
+    input:focus { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(240, 177, 92, .18); }
+    .signup .btn { width: 100%; margin-top: 14px; }
+    .success {
+      display: none;
+      margin-top: 14px;
+      padding: 12px;
+      border: 1px solid rgba(240, 177, 92, .42);
+      border-radius: var(--radius);
+      color: #ffe1ae;
+      background: rgba(240, 177, 92, .08);
+      line-height: 1.4;
+    }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .wound {
+      padding: 24px;
+      min-height: 280px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 253, 247, .15);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, rgba(255, 253, 247, .07), rgba(255, 253, 247, .025)), rgba(12, 38, 35, .72);
+      min-width: 0;
+    }
+    .wound strong {
+      color: var(--amber);
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+    }
+    .wound h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 30px;
+      line-height: 1.04;
+      margin: 12px 0 16px;
+    }
+    .wound p { color: rgba(255, 253, 247, .74); line-height: 1.5; margin-bottom: 0; }
+    .mirror {
+      color: #12211f;
+      background: linear-gradient(180deg, #eef4ee 0%, #d6e6df 100%);
+    }
+    .mirror h2, .mirror .section-copy { color: #12211f; }
+    .mirror .wound { background: rgba(255, 253, 247, .92); color: #12211f; border-color: rgba(18, 33, 31, .14); }
+    .mirror .wound p { color: rgba(18, 33, 31, .72); }
+    .mirror .wound strong { color: #9c5421; }
+    .tool-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 18px; align-items: stretch; }
+    .tool-primary {
+      padding: clamp(28px, 5vw, 54px);
+      background: linear-gradient(135deg, rgba(15, 91, 84, .86), rgba(7, 22, 20, .9)), radial-gradient(circle at 90% 20%, rgba(240, 177, 92, .28), transparent 20rem);
+    }
+    .tool-list { display: grid; gap: 14px; }
+    .tool-item {
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .055);
+    }
+    .tool-item h3, .tool-primary h3 { margin-bottom: 8px; font-size: 24px; }
+    .tool-item p, .tool-primary p { color: var(--muted); line-height: 1.52; margin-bottom: 0; }
+    .proof {
+      display: grid;
+      grid-template-columns: .95fr 1.05fr;
+      gap: 34px;
+      align-items: stretch;
+    }
+    .proof-statement {
+      padding: 34px;
+      border: 1px solid rgba(240, 177, 92, .36);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(240, 177, 92, .13), rgba(15, 91, 84, .22));
+      box-shadow: var(--shadow);
+    }
+    .proof-statement p {
+      color: rgba(255, 253, 247, .82);
+      font-size: clamp(18px, 2vw, 22px);
+      line-height: 1.55;
+    }
+    .proof-list { display: grid; gap: 14px; }
+    .proof-item {
+      padding: 22px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .05);
+    }
+    .proof-item strong {
+      display: block;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    .proof-item p { margin: 0; color: rgba(255, 253, 247, .72); line-height: 1.55; }
+    .ladder {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .step-card {
+      min-width: 0;
+      padding: 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(7, 22, 20, .72);
+    }
+    .step-card b {
+      display: block;
+      color: var(--amber);
+      font-size: 12px;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .step-card h3 {
+      margin-bottom: 10px;
+      font-size: clamp(21px, 2vw, 27px);
+    }
+    .step-card p { margin: 0; color: rgba(255, 253, 247, .7); line-height: 1.52; }
+    .timeline { display: grid; gap: 2px; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .era {
+      display: grid;
+      grid-template-columns: 180px 1fr;
+      gap: 20px;
+      padding: 22px;
+      background: rgba(255, 253, 247, .055);
+    }
+    .era span { color: var(--amber); font-weight: 800; }
+    .era p { margin: 0; color: var(--muted); line-height: 1.55; }
+    .challenge { display: grid; grid-template-columns: .82fr 1fr; gap: 34px; align-items: center; }
+    .challenge-list { display: grid; gap: 10px; margin: 24px 0; }
+    .day {
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: rgba(255, 253, 247, .05);
+    }
+    .day b {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: rgba(240, 177, 92, .16);
+      color: var(--amber);
+    }
+    .day span { color: rgba(255, 253, 247, .78); }
+    .final {
+      text-align: center;
+      padding: 100px 0 120px;
+      background: linear-gradient(180deg, rgba(7, 22, 20, .2), #071614), radial-gradient(circle at 50% 20%, rgba(199, 123, 57, .2), transparent 34rem);
+    }
+    .final h2 { max-width: 820px; margin: 0 auto 22px; }
+    .final p {
+      max-width: 680px;
+      margin: 0 auto 28px;
+      color: var(--muted);
+      line-height: 1.6;
+      font-size: 18px;
+    }
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--line);
+      color: rgba(255, 253, 247, .58);
+      font-size: 13px;
+    }
+    .footer-inner { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.show { opacity: 1; transform: none; }
+
+    @media (max-width: 820px) {
+      .shell { width: min(100% - 28px, 640px); }
+      .nav-inner { height: 62px; }
+      .nav-links { display: none; }
+      .brand { min-width: 0; }
+      .brand span:last-child { max-width: 122px; line-height: 1.05; }
+      .hero { min-height: auto; }
+      .hero::before {
+        background: linear-gradient(180deg, rgba(7, 22, 20, .88) 0%, rgba(7, 22, 20, .86) 48%, #071614 100%), url("/assets/sacred-sovereign-hero.png") center top / cover no-repeat;
+      }
+      .hero-grid { grid-template-columns: 1fr; padding: 56px 0 116px; }
+      h1 {
+        max-width: 340px;
+        font-size: clamp(40px, 12.5vw, 49px);
+        overflow-wrap: break-word;
+      }
+      .hero-question {
+        max-width: 340px;
+        font-size: 25px;
+      }
+      .lead { max-width: 340px; }
+      .lead { font-size: 18px; }
+      .cta-row { display: grid; }
+      .btn { width: 100%; min-height: 50px; white-space: normal; text-align: center; }
+      section { padding: 64px 0; }
+      .section-head, .diagnostic, .cards, .tool-grid, .proof, .challenge { grid-template-columns: 1fr; }
+      .section-head > *, .diagnostic > *, .cards > *, .tool-grid > *, .proof > *, .challenge > * { min-width: 0; }
+      .ladder { grid-template-columns: 1fr; }
+      .proof-statement { padding: 24px; }
+      .section-head { gap: 18px; margin-bottom: 26px; }
+      h2 {
+        font-size: clamp(34px, 10.6vw, 40px);
+        overflow-wrap: break-word;
+      }
+      .diagnostic-copy h2,
+      .diagnostic-copy p {
+        max-width: 286px;
+      }
+      .signup p,
+      .signup .field,
+      .signup .btn {
+        max-width: 286px;
+      }
+      .signup p {
+        overflow-wrap: break-word;
+      }
+      .wound { min-height: auto; }
+      .era { grid-template-columns: 1fr; gap: 8px; }
+      .scroll-note { bottom: 16px; }
+      .reveal { opacity: 1; transform: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; animation: none !important; }
+      .reveal { opacity: 1; transform: none; }
+    }
+   .reveal{opacity:1;transform:none}
+</style>
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
+<!-- SSR discovery -->
+<title>Dar, crear y recibir | El taller original de SSR | Sacred Sovereign Rising</title>
+<meta name="description" content="Descubre el taller original, las seis heridas, las herramientas y el reto de siete días Soltar la Armadura.">
+<link rel="canonical" href="https://sacredsovereignrising.com/es/marco/">
+<link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/framework.html" title="Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/marco/" title="Dar, crear y recibir | El taller original de SSR | Sacred Sovereign Rising">
+<link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/framework.html" title="Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Sacred Sovereign Rising">
+<meta property="og:title" content="Dar, crear y recibir | El taller original de SSR | Sacred Sovereign Rising">
+<meta property="og:description" content="Descubre el taller original, las seis heridas, las herramientas y el reto de siete días Soltar la Armadura.">
+<meta property="og:url" content="https://sacredsovereignrising.com/es/marco/">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/sacred-sovereign-hero.png">
+<meta property="og:image:alt" content="Paisaje costero de Sacred Sovereign Rising">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://sacredsovereignrising.com/es/marco/#page","url":"https://sacredsovereignrising.com/es/marco/","inLanguage":"es","name":"Dar, crear y recibir | El taller original de SSR","description":"Descubre el taller original, las seis heridas, las herramientas y el reto de siete días Soltar la Armadura.","isPartOf":{"@id":"https://sacredsovereignrising.com/#website"}}]}</script>
+<!-- /SSR discovery -->
+</head>
+<body>
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="shell nav-inner">
+      <a class="brand" href="/es/" aria-label="Inicio de Sacred Sovereign Rising">
+        <img src="/ui/emblem.webp" alt="" width="32" height="34">
+        <span>Sacred Sovereign Rising</span>
+      </a>
+      <a class="language" href="/framework.html" hreflang="en" lang="en">English</a>
+      <div class="nav-links">
+        <a href="#wounds">Las heridas</a>
+        <a href="#tools">Herramientas</a>
+        <a href="#path">Recorrido</a>
+        <a href="#challenge">Reto</a>
+        <a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="top">
+    <header class="hero">
+      <div class="shell hero-grid">
+        <div class="reveal show">
+          <h1>Todo hombre que conoces fue mujer alguna vez.</h1>
+          <p class="hero-question">El título del taller alude a nuestros orígenes compartidos. En el desarrollo embrionario hay estructuras comunes que más adelante se diferencian. El título usa una metáfora para hablar de ese origen.</p>
+          <p class="lead">Conoce las tres heridas que este mapa asocia con la energía masculina y sus tres espejos femeninos. Encuentra palabras para hablar de lo que se repite en tus relaciones, tu familia, tu forma de liderar o la confianza en ti.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a>
+            <a class="btn btn-secondary" href="#wounds">Ver el mapa de las heridas</a>
+          </div>
+          <p class="fineprint">Son bienvenidas las personas de todos los géneros. Cada polaridad tiene cabida.</p>
+        </div>
+      </div>
+      <div class="scroll-note" aria-hidden="true">Sigue hacia el Mapa de Origen</div>
+    </header>
+
+    <section id="origin-map" class="band">
+      <div class="shell diagnostic">
+        <div class="panel diagnostic-copy reveal">
+          <h2>¿Qué había antes del patrón que hoy se repite?</h2>
+          <p>Las experiencias de la infancia y las historias familiares importan. SSR propone explorar qué ocurre cuando separamos la fuerza del cuidado, la intuición de la estructura y el poder de la capacidad de recibir.</p>
+          <p>Aquí puedes leer el mapa, hacer la evaluación y conocer los primeros espejos de forma gratuita. Las prácticas de profundización pertenecen al trabajo guiado, los círculos y los ritos de paso.</p>
+        </div>
+        <div class="panel signup reveal"><h3>Lee el mapa a tu ritmo</h3><p>El mapa y la evaluación son gratuitos. Puedes salir cuando quieras.</p><a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a></div>
+      </div>
+    </section>
+
+    <section id="wounds">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Tres formas de protegernos que podemos aprender a reconocer.</h2>
+          <p class="section-copy">Pueden aparecer en hombres y mujeres, en quienes lideran, crían, aman, crean o facilitan. En este marco, cualquier persona puede explorar cómo se expresan en ella lo masculino y lo femenino.</p>
+        </div>
+        <div class="cards">
+          <article class="wound reveal">
+            <div>
+              <strong>Herida 01</strong>
+              <h3>Quien nutre y se queda sin sustento</h3>
+              <p>Tu valor parece depender de lo útil que seas. El cariño se vuelve trabajo. Te cuesta descansar mientras alguien más necesita algo.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Herida 02</strong>
+              <h3>Quien ha perdido el vínculo con su creatividad</h3>
+              <p>Creas por presión o por deber y te cuesta oír tu intuición. Lo que toca hacer ocupa el lugar de lo que deseas.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Herida 03</strong>
+              <h3>Quien se cierra al recibir</h3>
+              <p>Pedir apoyo puede parecer una debilidad. Hasta un elogio cuesta recibir. Sigues dando y, cuando llega ayuda, te cierras.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="mirror">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Los espejos de la energía femenina muestran lo que cuesta cerrarse.</h2>
+          <p class="section-copy">Estos espejos invitan a observar lo que sucede en una relación. Cuando damos cabida al cuidado, los sentimientos y la posibilidad de recibir, también se abre espacio para poner límites y recuperar la voz.</p>
+        </div>
+        <div class="cards">
+          <article class="wound reveal">
+            <div>
+              <strong>Espejo 01</strong>
+              <h3>Quien cuida por encima de sus fuerzas</h3>
+              <p>«Me dejo de lado para que el vínculo siga vivo». Cuando falta seguridad, cuidar a otras personas puede llevarme a olvidarme de mí.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Espejo 02</strong>
+              <h3>La musa silenciada</h3>
+              <p>«Siento que sé algo, pero no confío en mi intuición». Lo que quiero crear o decir se queda dentro.</p>
+            </div>
+          </article>
+          <article class="wound reveal">
+            <div>
+              <strong>Espejo 03</strong>
+              <h3>Quien ama sin límites propios</h3>
+              <p>«Sigo abriéndome para proteger la relación, aunque no me sienta a salvo». Cuesta distinguir lo que deseo de lo que cedo para seguir cerca.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="tools">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Empieza con una herramienta que te ayude a reconocerte.</h2>
+          <p class="section-copy">Ponle palabras a un patrón. Después puedes elegir qué hacer con eso: tener una conversación, expresar un límite o pedir algo que necesitas.</p>
+        </div>
+        <div class="tool-grid">
+          <div class="panel tool-primary reveal">
+            <h3>Evaluación de soberanía personal de siete minutos</h3>
+            <p>Explora lo que te pasa hoy al dar, crear o recibir, o reconoce una de las tres respuestas que describe el espejo femenino.</p>
+            <div class="cta-row" style="margin-top: 24px;">
+              <a class="btn btn-primary" href="/es/evaluacion/">Hacer la evaluación</a>
+            </div>
+          </div>
+          <div class="tool-list">
+            <article class="tool-item reveal">
+              <h3>Explorador de inteligencia emocional</h3>
+              <p>Observa lo que sientes antes de intentar resolverlo todo, cumplir expectativas, ceder o retirarte. El recurso Exploring Needs forma parte del recorrido.</p>
+              <div class="cta-row" style="margin-top: 14px;">
+                <a class="btn btn-secondary" href="https://exploringneeds.com" target="_blank" rel="noopener">Abrir Exploring Needs</a>
+              </div>
+            </article>
+            <article class="tool-item reveal">
+              <h3>Registro de bienestar integral</h3>
+              <p>Lleva un registro privado de tu descanso, energía, vínculos, expresión y capacidad de recibir.</p>
+            </article>
+            <article class="tool-item reveal">
+              <h3>Invitación a conversar sobre el mapa</h3>
+              <p>Si la otra persona desea conversar, podrías preguntar: «¿Qué patrón reconoces con más claridad hoy?».</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Una lectura histórica del taller original</h2>
+          <p class="section-copy">El taller propone una interpretación de cómo la supervivencia fue dando forma a la cultura. Explora el papel de la tierra, los alimentos, la herencia, el sacerdocio, los imperios y la obediencia. Invita a mirar dónde se repiten en casa los patrones de dominio y qué podríamos elegir hoy.</p>
+        </div>
+        <div class="timeline reveal">
+          <div class="era">
+            <span>Antes del cambio</span>
+            <p>En esta lectura, la tierra, los ciclos, la comunidad, el cuerpo y la ecología permitían convivir a los principios masculinos y femeninos.</p>
+          </div>
+          <div class="era">
+            <span>Agricultura y ciudades</span>
+            <p>El taller explora cómo el almacenamiento de alimentos, el control de la tierra y las jerarquías afectaron el lugar político de lo femenino.</p>
+          </div>
+          <div class="era">
+            <span>Sistemas del padre celeste</span>
+            <p>El relato del taller examina cómo reyes y sacerdotes vincularon la autoridad espiritual con la obediencia y el orden divino.</p>
+          </div>
+          <div class="era">
+            <span>El regreso</span>
+            <p>La invitación es practicar la reparación, la reciprocidad y la creación en común.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band">
+      <div class="shell proof">
+        <div class="proof-statement reveal">
+          <h2>Para quienes se cansaron de aparentar que todo está bien.</h2>
+          <p>Tal vez te cansaste de llamar fortaleza a cerrarte, de sostener a solas el trabajo emocional o de acompañar a otras personas sin un lenguaje compartido. Este mapa ofrece una forma de empezar esa conversación.</p>
+          <p>Este trabajo es educativo y vivencial. Busca ayudarte a reconocer patrones, encontrar palabras más claras y probar pequeños cambios en tus relaciones. Si necesitas atención terapéutica, busca apoyo profesional.</p>
+        </div>
+        <div class="proof-list reveal">
+          <article class="proof-item">
+            <strong>Por qué existe</strong>
+            <p>Una discusión, el silencio, el resentimiento o dar más de lo que podemos suelen llamar primero nuestra atención. El mapa propone empezar por la forma en que aprendimos a protegernos.</p>
+          </article>
+          <article class="proof-item">
+            <strong>Hacernos cargo</strong>
+            <p>El mapa ayuda a reconocer un patrón sin convertirlo en una identidad. Puedes decir con cuidado lo que observas y elegir un paso para reparar algo.</p>
+          </article>
+          <article class="proof-item">
+            <strong>Compartir desde la honestidad</strong>
+            <p>Si ambas personas desean reflexionar, puedes preguntar: «¿Cuándo me ves dar de más, controlar, cerrarme o ceder cuando podría recibir?».</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="path">
+      <div class="shell">
+        <div class="section-head reveal">
+          <h2>Empieza gratis. Elige cuándo profundizar.</h2>
+          <p class="section-copy">El Mapa de Origen ayuda a reconocer un patrón. La evaluación permite ponerle nombre. Exploring Needs ayuda a expresar una emoción y el reto permite probar una acción cotidiana. Los círculos y la formación de facilitadores dan continuidad al recorrido.</p>
+        </div>
+        <div class="ladder">
+          <article class="step-card reveal">
+            <b>Gratis</b>
+            <h3>Mapa de Origen</h3>
+            <p>Tres heridas masculinas, tres espejos femeninos y un lenguaje para comenzar.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Herramienta gratuita</b>
+            <h3>Evaluación</h3>
+            <p>Un ejercicio de siete minutos para reconocer un patrón que aparece hoy.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Práctica</b>
+            <h3>Exploring Needs</h3>
+            <p>Antes de intentar resolverlo todo, ceder, controlar o complacer, explora lo que sientes.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Primer paso</b>
+            <h3>Reto de siete días</h3>
+            <p>Soltar la Armadura convierte lo que reconoces en una práctica que también puedes compartir.</p>
+          </article>
+          <article class="step-card reveal">
+            <b>Comunidad</b>
+            <h3>Formación para facilitar</h3>
+            <p>Preparación para acompañar círculos, ritos de paso y grupos de profundización con responsabilidad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="challenge">
+      <div class="shell challenge">
+        <div class="reveal">
+          <h2>Soltar la Armadura lleva el reconocimiento a la vida diaria.</h2>
+          <p class="section-copy">Si ya reconoces un patrón y quieres probar algo distinto, puedes dedicarle una pequeña acción cada día: recibir, nombrar algo, pedir, reparar o hablar con sinceridad.</p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="/movement/es/#armor">Explorar la práctica de siete días</a>
+          </div>
+        </div>
+        <div class="challenge-list reveal">
+          <div class="day"><b>1</b><span>Nombra la coraza que todavía llamas fortaleza.</span></div>
+          <div class="day"><b>2</b><span>Observa cuándo dar a otras personas te deja sin cuidado para ti.</span></div>
+          <div class="day"><b>3</b><span>Haz una pausa para sentir el cuerpo antes de decidir.</span></div>
+          <div class="day"><b>4</b><span>Prueba recibir apoyo antes de llegar al límite.</span></div>
+          <div class="day"><b>5</b><span>Habla de tu patrón con alguien con quien te sientas a salvo.</span></div>
+          <div class="day"><b>6</b><span>Repara un límite, expresa una petición o di algo con honestidad.</span></div>
+          <div class="day"><b>7</b><span>Elige si quieres seguir en un grupo, un círculo o la formación para facilitar.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="final">
+      <div class="shell reveal">
+        <h2>Aquí puede comenzar la reparación de una relación.</h2>
+        <p>Los ritos de paso y los mapas compartidos pueden ayudar a los hombres y a los jóvenes a reconocer lo que sienten. El trabajo emocional necesita repartirse con responsabilidad. Quienes facilitan necesitan estructura, consentimiento y acompañamiento para sostener este trabajo.</p>
+        <div class="cta-row" style="justify-content: center;">
+          <a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a>
+          <a class="btn btn-secondary" href="/es/circulos/">Explorar cómo participar en la comunidad</a>
+        </div>
+      </div>
+    </section>
+  <p class="shell"><a class="btn btn-secondary" href="/es/">Volver a las tres puertas</a></p></main>
+
+  <footer>
+    <div class="shell footer-inner">
+      <span>Sacred Sovereign Rising</span>
+      <span>Un marco vivo para la conciencia, la reciprocidad y la elección.</span>
+    </div>
+  <a data-ssr-notice href="/es/participacion/">Participación y privacidad</a></footer>
+
+
+</body>
+</html>
