@@ -49,6 +49,16 @@ window.SSRLocale = (() => {
       link.href = localized("/participation/", language);
       link.textContent = language === "es" ? "Participación y privacidad" : "Participation and privacy";
     }
+    for (const link of document.querySelectorAll("a[data-ssr-purpose]")) {
+      if (link.lang === language) continue;
+      const oldHref = link.getAttribute("href");
+      const oldLabel = link.textContent;
+      link.href = link.dataset.alternateHref;
+      link.textContent = link.dataset.alternateLabel;
+      link.dataset.alternateHref = oldHref;
+      link.dataset.alternateLabel = oldLabel;
+      link.lang = language;
+    }
     const canonical = document.querySelector('link[rel="canonical"]');
     const alternate = document.querySelector('link[hreflang="' + language + '"]');
     if (canonical && alternate) canonical.href = alternate.href;
