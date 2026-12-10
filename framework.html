@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-SxRc29rIoW+t7VG3vD5RKuXNiy3QI8ojcTrQxw03q6s=' 'sha256-x8esDgVukzvMdEstasacxmER0PS+IjdqAzl1KWEflVE='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io/f/xgobkngr; form-action https://formspree.io/f/xgobkngr"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-SxRc29rIoW+t7VG3vD5RKuXNiy3QI8ojcTrQxw03q6s=' 'sha256-p17pZiukVYw+XfZQF68PKjwuwQIbCnqnwgMXQy0W9HU='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io/f/xgobkngr; form-action https://formspree.io/f/xgobkngr"><meta name="referrer" content="no-referrer">
 <!-- SSR discovery -->
 <title>Giving, creating and receiving | The original SSR workshop | Sacred Sovereign Rising</title>
 <meta name="description" content="Unlock the Origin Map for the three core masculine wounds, their feminine mirrors, and the first path from survival pattern to relational repair.">
@@ -499,7 +499,8 @@
     .mail-consent input { width: 20px; min-height: 20px; height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--amber); }
     .mail-consent input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
     .signup .guest-access { margin-bottom: 18px; }
-    .guest-access a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }</style></head>
+    .guest-access a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.signup .success.visible { display: block; }</style></head>
 <body>
   <nav class="nav" aria-label="Primary navigation">
     <div class="shell nav-inner">
@@ -545,9 +546,10 @@
         <form class="panel signup reveal" id="signup" action="https://formspree.io/f/xgobkngr" method="POST">
           <h3>Open the free Origin Map</h3>
           <p class="guest-access"><a href="origin-map.html">Read the map without signing up</a> or <a href="assessment.html">try the 7-minute assessment</a>.</p>
-          <p id="signup-disclosure">Want the map and practice invitations by email? Formspree receives your email address and optional first name and passes the signup to Sacred Sovereign Rising.</p>
+          <p id="signup-disclosure">Request occasional practice invitations. Formspree forwards your email address and optional first name to SSR. You can <a href="/participation/#contact">ask us to stop sending invitations</a> anytime.</p>
           <input type="hidden" name="_subject" value="New Sacred Sovereign Rising Origin Map signup">
           <input type="hidden" name="source" value="Sacred Sovereign Rising landing page">
+          <input type="hidden" name="locale" value="en">
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
           <div class="field">
             <label for="name">First name (optional)</label>
@@ -557,9 +559,9 @@
             <label for="email">Email address</label>
             <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
           </div>
-          <label class="mail-consent"><input type="checkbox" name="email_consent" value="map-and-practice-invitations" aria-describedby="signup-disclosure" required><span>I agree to send these details through Formspree and receive the map and practice invitations by email.</span></label>
-          <button class="btn btn-primary" type="submit">Request the emails</button>
-          <div class="success" id="success" role="status">Your signup was received. Opening the Origin Map now.</div>
+          <label class="mail-consent"><input type="checkbox" name="email_consent" value="practice-invitations-v2" aria-describedby="signup-disclosure" required><span>I agree to send these details through Formspree and receive practice invitations by email.</span></label>
+          <button class="btn btn-primary" type="submit">Request practice invitations</button>
+          <div class="success" id="success" role="status">Your request was received.</div>
         </form>
       </div>
     </section>
@@ -807,14 +809,14 @@
         });
         if (!response.ok) throw new Error("Form submission failed");
         success.classList.add("visible");
-        success.textContent = "Your signup was received. Opening the Origin Map now.";
-        button.textContent = "Signup received";
-        window.location.href = "thank-you.html";
+        success.textContent = "Your request was received.";
+        button.textContent = "Request received";
+        window.location.href = "/thank-you.html";
       } catch (error) {
         button.disabled = false;
         button.textContent = "Try again";
         success.classList.add("visible");
-        success.textContent = "We could not confirm your signup. You can open the map above or try again.";
+        success.textContent = "We could not confirm your request. You can open the map above or try again.";
       }
     });
 
