@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-p9t2jnuT3dRpPlYLOXnoU2N5tOn9K9LCyemZikeg1k8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'"><meta name="referrer" content="no-referrer">
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-bNcD6dhjyHvWlmnHFA51a1X3nk2ERku9MCNuwsRslz0=' 'sha256-p9t2jnuT3dRpPlYLOXnoU2N5tOn9K9LCyemZikeg1k8='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://formspree.io/f/xgobkngr; form-action https://formspree.io/f/xgobkngr"><meta name="referrer" content="no-referrer">
 <!-- SSR discovery -->
 <title>Dar, crear y recibir | El taller original de SSR | Sacred Sovereign Rising</title>
 <meta name="description" content="Descubre el taller original, las seis heridas, las herramientas y el reto de siete días Soltar la Armadura.">
@@ -494,7 +494,13 @@
    .reveal{opacity:1;transform:none}
 </style>
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
-</head>
+<style>    .signup-trap { position: absolute; left: -9999px; }
+    .mail-consent { display: flex; align-items: flex-start; gap: 10px; margin-top: 16px; padding-block: 6px; line-height: 1.5; cursor: pointer; }
+    .mail-consent input { width: 20px; min-height: 20px; height: 20px; flex: none; margin: 0; padding: 0; accent-color: var(--amber); }
+    .mail-consent input:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+    .signup .guest-access { margin-bottom: 18px; }
+    .guest-access a { color: inherit; text-decoration: underline; text-underline-offset: .18em; }
+.signup .success.visible { display: block; }</style></head>
 <body>
   <nav class="nav" aria-label="Navegación principal">
     <div class="shell nav-inner">
@@ -537,7 +543,26 @@
           <p>Las experiencias de la infancia y las historias familiares importan. SSR propone explorar qué ocurre cuando separamos la fuerza del cuidado, la intuición de la estructura y el poder de la capacidad de recibir.</p>
           <p>Aquí puedes leer el mapa, hacer la evaluación y conocer los primeros espejos de forma gratuita. Las prácticas de profundización pertenecen al trabajo guiado, los círculos y los ritos de paso.</p>
         </div>
-        <div class="panel signup reveal"><h3>Lee el mapa a tu ritmo</h3><p>El mapa y la evaluación son gratuitos. Puedes salir cuando quieras.</p><a class="btn btn-primary" href="/es/mapa-de-origen/">Abrir el Mapa de Origen</a></div>
+        <form class="panel signup reveal" id="signup" action="https://formspree.io/f/xgobkngr" method="POST">
+          <h3>Abre el Mapa de Origen gratis</h3>
+          <p class="guest-access"><a href="/es/mapa-de-origen/">Lee el mapa sin registrarte</a> o <a href="/es/evaluacion/">haz la evaluación de siete minutos</a>.</p>
+          <p id="signup-disclosure">Pide recibir invitaciones ocasionales a las prácticas. Formspree envía tu correo y tu nombre (opcional) a SSR. Puedes <a href="/es/participacion/#contact">pedirnos que dejemos de enviarte invitaciones</a> en cualquier momento.</p>
+          <input type="hidden" name="_subject" value="New Sacred Sovereign Rising Origin Map signup">
+          <input type="hidden" name="source" value="Sacred Sovereign Rising landing page">
+          <input type="hidden" name="locale" value="es">
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="signup-trap" aria-hidden="true">
+          <div class="field">
+            <label for="name">Nombre (opcional)</label>
+            <input id="name" name="name" autocomplete="given-name" placeholder="Tu nombre">
+          </div>
+          <div class="field">
+            <label for="email">Correo electrónico</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="tu@ejemplo.com" required>
+          </div>
+          <label class="mail-consent"><input type="checkbox" name="email_consent" value="practice-invitations-v2" aria-describedby="signup-disclosure" required><span>Acepto enviar estos datos a través de Formspree y recibir invitaciones a las prácticas por correo.</span></label>
+          <button class="btn btn-primary" type="submit">Pedir invitaciones a las prácticas</button>
+          <div class="success" id="success" role="status">Recibimos tu solicitud.</div>
+        </form>
       </div>
     </section>
 
@@ -768,5 +793,42 @@
   <a data-ssr-notice href="/es/participacion/">Participación y privacidad</a><a data-ssr-purpose href="/es/fundador/#proposito" lang="es" data-alternate-href="/founder/#purpose" data-alternate-label="Our purpose">Nuestro propósito</a></footer>
 
 
-</body>
+<script>
+    const form = document.querySelector("#signup");
+    const success = document.querySelector("#success");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const button = form.querySelector("button");
+      button.disabled = true;
+      button.textContent = "Enviando…";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { "Accept": "application/json" }
+        });
+        if (!response.ok) throw new Error("Form submission failed");
+        success.classList.add("visible");
+        success.textContent = "Recibimos tu solicitud.";
+        button.textContent = "Solicitud recibida";
+        window.location.href = "/es/gracias/";
+      } catch (error) {
+        button.disabled = false;
+        button.textContent = "Volver a intentar";
+        success.classList.add("visible");
+        success.textContent = "No pudimos confirmar tu solicitud. Puedes abrir el mapa desde el enlace de arriba o volver a intentar.";
+      }
+    });
+
+    if ("IntersectionObserver" in window) {
+      document.documentElement.classList.add("animate-reveals");
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add("show");
+        });
+      }, { threshold: 0.12 });
+
+      document.querySelectorAll(".reveal").forEach((item) => observer.observe(item));
+    }
+  </script></body>
 </html>
