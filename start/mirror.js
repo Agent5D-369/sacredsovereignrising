@@ -194,7 +194,12 @@ function render(focus=false) {
       heading(mirror,t(row[1]),B('A private practice for right now. Try it, change it, or leave it.','Una práctica privada para este momento. Puedes probarla, adaptarla o dejarla.'));
       stage.append(element('blockquote',t(row[2])),disclosure(B('See the connection to the Origin Map','Ver la conexión con el Mapa de Origen'),null,B('This invitation draws on ','Esta invitación se inspira en ')+t(row[3])+B('. You decide whether that language fits.','. Tú decides si esas palabras te sirven.')));
     }
-    stage.append(actions(button(B('Try the Consent Compass','Probar la brújula del consentimiento'),()=>show('compass'),'mirror-primary'),journeyLink(),button(B('Choose again','Volver a elegir'),()=>show('mirror'))),invitation());
+    stage.append(actions(
+      href(B('Understand the pattern in the Origin Map','Entiende el patrón en el Mapa de Origen'),local('../origin-map.html'),'mirror-primary'),
+      button(B('Try the Consent Compass','Probar la brújula del consentimiento'),()=>show('compass')),
+      journeyLink(),
+      button(B('Choose again','Volver a elegir'),()=>show('mirror'))
+    ),invitation());
   } else if(screen==='compass'){
     heading(compass,B('Is now a good time?','¿Es un buen momento?'),B('Imagine you have something on your mind. Before you tell a friend, check your own capacity, then ask about theirs.','Imagina que algo te preocupa. Antes de contárselo a una amistad, observa cómo te sientes y pregunta si tiene espacio para escucharte.'));
     stage.append(element('blockquote',B('“Do you have a few minutes to listen?”','«¿Tienes unos minutos para escucharme?»')),element('h2',B('Try one possible reply.','Prueba una respuesta posible.')),options(replies,i=>{answer=i;show('reply')}),disclosure(B('Feel, Ask, Choose, Honor','Siente, pregunta, elige, respeta'),compassSteps),disclosure(B('Consent across the six pillars','Consentimiento en los seis pilares'),pillars),disclosure(B('Consent in the six wound patterns','El consentimiento en las seis heridas'),patternChoices),disclosure(B('Emotional intelligence in practice','La inteligencia emocional en la práctica'),capacities,B('“Energetic splashing” is a metaphor for emotions spilling onto others. You can name a boundary or raise a concern at any time.','«Salpicar energía» es una metáfora para lo que pasa cuando nuestras emociones se desbordan sobre otras personas. Siempre puedes expresar un límite o una inquietud.')),actions(backFromCompass()));
