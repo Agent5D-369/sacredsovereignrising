@@ -105,3 +105,13 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
   .home-mast { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #344c43; }
   .home-page .quick-reset { scroll-margin-top: 0; }
 }
+
+.home-entry {display:flex;flex-wrap:wrap;gap:.25rem 1rem;align-items:center}
+.home-resume {display:inline-flex;align-items:center;min-height:44px;color:var(--white);text-decoration:underline;text-underline-offset:.23em}
+.home-resume:hover {color:var(--amber)}
+.home-page #doors {scroll-margin-top:.75rem}
+.home-practice-path {grid-template-columns:repeat(2,minmax(0,1fr))}
+.home-practice-path .door span {max-width:45ch}
+@media(max-width:710px) {
+  .home-practice-path {grid-template-columns:1fr}
+}
