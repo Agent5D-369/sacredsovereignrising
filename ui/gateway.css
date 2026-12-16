@@ -98,3 +98,10 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
 .reset-share-actions a,.reset-share-actions button {min-height:44px;color:#ffcc87}
 .reset-share-actions button {border:1px solid #6e8c7b;border-radius:.25rem;padding:.45rem .75rem;background:#19382f;font:inherit;cursor:pointer}
 .reset-share :focus-visible,.reset-practice:focus-visible {outline:3px solid #ffcc87;outline-offset:3px}
+
+/* Keep the home navigation available on wide screens without covering anchor targets. */
+@media (min-width: 960px) and (min-height: 440px) {
+  .home-page { scroll-padding-top: 5.5rem; }
+  .home-mast { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #344c43; }
+  .home-page .quick-reset { scroll-margin-top: 0; }
+}
