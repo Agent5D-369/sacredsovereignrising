@@ -87,3 +87,14 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
 .reset-actions a:focus-visible,.reset-choices summary:focus-visible {outline:3px solid #ffcc87;outline-offset:3px}
 .shared-beginnings {background:#eee4cf}
 .shared-beginnings h2 {max-width:19ch}
+
+.reset-practice {display:inline-flex;align-items:center;min-height:44px;margin:0 1rem .8rem;color:#ffcc87;text-underline-offset:.2em}
+.reset-share {margin-top:1.25rem;border-top:1px solid #6e8c7b;padding-top:.45rem}
+.reset-share summary {width:fit-content;min-height:44px;padding:.65rem 0;cursor:pointer;color:#ffcc87;font-weight:650}
+.reset-share p {margin:.35rem 0 .75rem}
+.reset-share label {display:grid;gap:.35rem;max-width:34rem;font-size:.9rem}
+.reset-share input {width:100%;min-width:0;min-height:44px;padding:.6rem;border:1px solid #6e8c7b;border-radius:.25rem;background:#19382f;color:#fff3dc}
+.reset-share-actions {display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.6rem;align-items:center}
+.reset-share-actions a,.reset-share-actions button {min-height:44px;color:#ffcc87}
+.reset-share-actions button {border:1px solid #6e8c7b;border-radius:.25rem;padding:.45rem .75rem;background:#19382f;font:inherit;cursor:pointer}
+.reset-share :focus-visible,.reset-practice:focus-visible {outline:3px solid #ffcc87;outline-offset:3px}
