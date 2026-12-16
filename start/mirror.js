@@ -81,6 +81,214 @@ function actions(...items) {
 function local(path) {
   return SSRLocale.localized(new URL(path, location.origin + '/start/'), lang ? 'es' : 'en');
 }
+const angerQuestions = [
+  {
+    "title": [
+      "What stung the most?",
+      "¿Qué fue lo que más te dolió?"
+    ],
+    "options": [
+      [
+        [
+          "I felt dismissed or talked down to.",
+          "Sentí que me trataron con desprecio o con superioridad."
+        ],
+        [
+          "Respect may be what mattered most in that moment.",
+          "Tal vez lo que más te importaba en ese momento era el respeto."
+        ]
+      ],
+      [
+        [
+          "Someone pulled away when I wanted closeness.",
+          "Alguien se alejó cuando yo quería cercanía."
+        ],
+        [
+          "You may have wanted closeness or reassurance.",
+          "Tal vez querías cercanía o sentir que el vínculo seguía ahí."
+        ]
+      ],
+      [
+        [
+          "Nobody seemed to notice what I’d given.",
+          "Sentí que nadie se dio cuenta de todo lo que di."
+        ],
+        [
+          "You may have wanted your effort to be seen or shared.",
+          "Tal vez querías que alguien reconociera tu esfuerzo o te ayudara con la carga."
+        ]
+      ],
+      [
+        [
+          "I couldn’t change what was happening.",
+          "Sentí que no podía cambiar lo que estaba pasando."
+        ],
+        [
+          "You may have wanted more say in a situation that affected you.",
+          "Tal vez querías tener más voz en una situación que te afectaba."
+        ]
+      ]
+    ]
+  },
+  {
+    "title": [
+      "What did you feel like doing next?",
+      "¿Qué te dieron ganas de hacer después?"
+    ],
+    "options": [
+      [
+        [
+          "Prove my point or fire back.",
+          "Demostrar que tenía razón o responder con rabia."
+        ],
+        [
+          "Firing back may have felt like a way to be heard.",
+          "Responder con rabia pudo parecer una forma de lograr que te escucharan."
+        ]
+      ],
+      [
+        [
+          "Go quiet or pull away.",
+          "Quedarme en silencio o alejarme."
+        ],
+        [
+          "Pulling away may have felt like a way to protect yourself.",
+          "Alejarte pudo parecer una forma de protegerte."
+        ]
+      ],
+      [
+        [
+          "Take over and fix it myself.",
+          "Hacerme cargo y resolverlo por mi cuenta."
+        ],
+        [
+          "Taking over may have felt like the only way to get some relief.",
+          "Hacerte cargo pudo parecer la única forma de sentir algo de alivio."
+        ]
+      ],
+      [
+        [
+          "Act like I didn’t care.",
+          "Hacer como si no me importara."
+        ],
+        [
+          "Acting indifferent may have made it easier to hide how much it mattered.",
+          "Fingir indiferencia pudo ayudarte a esconder cuánto te importaba."
+        ]
+      ]
+    ]
+  },
+  {
+    "title": [
+      "What would actually help now?",
+      "¿Qué te ayudaría de verdad ahora?"
+    ],
+    "options": [
+      [
+        [
+          "Set a boundary I can keep.",
+          "Poner un límite que pueda sostener."
+        ],
+        [
+          "Try saying, “I want to talk about this. If we start insulting each other, I’ll take a break.” Choose a limit you can keep yourself.",
+          "Prueba decir «Quiero hablar de esto. Si empezamos a insultarnos, voy a tomarme una pausa». Elige un límite que puedas sostener tú."
+        ]
+      ],
+      [
+        [
+          "Ask to be heard before we solve anything.",
+          "Pedir que me escuchen antes de intentar resolverlo."
+        ],
+        [
+          "Try asking, “Do you have a few minutes to hear what landed hard for me?” Give them room to say yes, no, or later.",
+          "Prueba preguntar «¿Tienes unos minutos para escuchar qué fue lo que me dolió?». Deja espacio para que te digan que sí, que no o que prefieren hablar después."
+        ]
+      ],
+      [
+        [
+          "Take space before I respond.",
+          "Tomarme un espacio antes de responder."
+        ],
+        [
+          "Put down the message and step away for a minute. If you want to return to the conversation, agree on a time that works for both of you.",
+          "Deja el mensaje a un lado y tómate un minuto. Si quieres retomar la conversación, acuerden una hora que les sirva a ambos."
+        ]
+      ],
+      [
+        [
+          "Own something I did and try to repair it.",
+          "Hacerme responsable de algo que hice e intentar repararlo."
+        ],
+        [
+          "Name one thing you did that you want to own. Try “I raised my voice. I’m sorry. Are you open to talking when we’re both ready?”",
+          "Nombra algo que hiciste y de lo que quieres hacerte responsable. Prueba «Levanté la voz. Lo siento. ¿Te gustaría hablar cuando ambos estemos listos?»."
+        ]
+      ]
+    ]
+  }
+];
+const angerAnswers = new Array(angerQuestions.length).fill(null);
+let angerStep = 0;
+
+function resetAnger() {
+  angerStep = 0;
+  angerAnswers.fill(null);
+}
+
+function setAngerStep(step) {
+  angerStep = step;
+  render(true);
+}
+
+function showAngerQuestion() {
+  const kind = B('What might your anger be protecting?', '¿Qué podría estar protegiendo tu rabia?');
+  const leave = button(B('Return to the Mirror', 'Volver al Espejo'), () => show('mirror'));
+
+  if (angerStep < angerQuestions.length) {
+    const question = angerQuestions[angerStep];
+    const progress = B('Question', 'Pregunta') + ' ' + (angerStep + 1) + '/' + angerQuestions.length;
+    heading(kind, t(question.title), progress + ' · ' + B(
+      'Think of one recent moment. Choose what fits, or skip.',
+      'Piensa en un momento reciente. Elige lo que se parezca a tu experiencia o salta la pregunta.'
+    ));
+    const select = index => {
+      angerAnswers[angerStep] = index;
+      setAngerStep(angerStep + 1);
+    };
+    const choices = options(question.options, select);
+    const chosen = angerAnswers[angerStep];
+    if (chosen !== null) choices.children[chosen].setAttribute('aria-current', 'true');
+    stage.append(choices, actions(
+      button(B('Skip this question', 'Saltar esta pregunta'), () => select(null)),
+      angerStep > 0 ? button(B('Previous question', 'Pregunta anterior'), () => setAngerStep(angerStep - 1)) : leave
+    ));
+    return;
+  }
+
+  heading(kind, B('What mattered underneath?', '¿Qué te importaba en el fondo?'), B(
+    'See what fits. You decide how to read your answers.',
+    'Fíjate en qué te sirve. Tú decides cómo interpretar tus respuestas.'
+  ));
+  const reflection = angerAnswers.slice(0, 2).flatMap((choice, index) =>
+    choice === null ? [] : [t(angerQuestions[index].options[choice][1])]
+  );
+  if (reflection.length) stage.append(element('p', reflection.join(' ')));
+  const nextChoice = angerAnswers[2];
+  const practice = nextChoice === null
+    ? B('Before replying, ask yourself “What do I need right now, and what can I ask for without deciding for the other person?”',
+        'Antes de responder, pregúntate «¿Qué necesito ahora y qué puedo pedir sin decidir por la otra persona?».')
+    : t(angerQuestions[2].options[nextChoice][1]);
+  stage.append(
+    element('h2', B('One thing to try', 'Algo que puedes probar')),
+    element('blockquote', practice),
+    actions(
+      button(B('Practice asking and hearing a no', 'Practica pedir algo y escuchar un no'), () => show('compass'), 'mirror-primary'),
+      button(B('Change my answers', 'Cambiar mis respuestas'), () => setAngerStep(0)),
+      leave
+    )
+  );
+}
+
 function heading(kind,title,intro) {
   byId('kind').textContent = kind;
   byId('title').textContent = title;
@@ -97,6 +305,7 @@ function show(next) {
     picked = null;
     answer = null;
     returnToPractice = false;
+    resetAnger();
   }
   screen=next;
   render(true);
@@ -181,7 +390,9 @@ function render(focus=false) {
     meaning.textContent = B('Here, being sovereign means you get to notice what you need, ask for support, and choose what feels right for you. Other people get that same choice.', 'Aquí, la soberanía empieza cuando puedes reconocer lo que necesitas, pedir apoyo y decidir por ti. Las demás personas también pueden decidir por sí mismas.');
   }
   stage.replaceChildren();
-  if(screen==='mirror'){
+  if (screen === 'under-anger') {
+    showAngerQuestion();
+  } else if(screen==='mirror'){
     heading(mirror,B('What feels familiar today?','¿Con qué te identificas hoy?'),B('Choose one thought that sounds like you. You’ll find a small practice to try in private.','Elige una frase que se parezca a lo que vives. Encontrarás una práctica breve para probar en privado.'));
     stage.append(options(patterns,i=>{picked=i;show('practice')}),actions(button(B('None of these fit','Ninguna me representa'),()=>{picked=null;show('practice')})),disclosure(B('More ways to begin','Otras formas de empezar')));
     stage.lastChild.append(actions(button(compass,()=>show('compass')),href(B('Take the full public assessment','Hacer la evaluación pública completa'),local('../assessment.html'))));
@@ -212,7 +423,8 @@ function render(focus=false) {
 }
 function reset() {
   picked=null;answer=null;returnToPractice=false;
-  screen=(location.hash==='#compass'||params.get('view')==='compass'||params.get('door')==='connect')?'compass':'mirror';
+  resetAnger();
+  screen=location.hash==='#under-anger'?'under-anger':(location.hash==='#compass'||params.get('view')==='compass'||params.get('door')==='connect')?'compass':'mirror';
   render();
 }
 byId('language').addEventListener('click',event=>{
@@ -223,7 +435,7 @@ byId('language').addEventListener('click',event=>{
   render();
   stage.querySelectorAll('details').forEach((panel, index) => { panel.open = openPanels[index]; });
 });
-window.addEventListener('pagehide',()=>{picked=null;answer=null;returnToPractice=false;stage.replaceChildren()});
+window.addEventListener('pagehide',()=>{picked=null;answer=null;returnToPractice=false;resetAnger();stage.replaceChildren()});
 window.addEventListener('pageshow',event=>{if(event.persisted)reset()});
-window.addEventListener('hashchange',()=>{if(location.hash==='#compass'){answer=null;show('compass')}else if(!location.hash){reset()}});
+window.addEventListener('hashchange',()=>{if(location.hash==='#compass'){answer=null;show('compass')}else if(!location.hash||location.hash==='#under-anger'){reset()}});
 reset();
