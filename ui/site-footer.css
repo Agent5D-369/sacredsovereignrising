@@ -4,13 +4,13 @@ footer.ssr-footer {background:#0c201d;color:#e9e7d9;border-top:1px solid #4b6256
 footer.ssr-footer a {color:#f4edda;text-decoration-thickness:1px;text-underline-offset:.2em}
 footer.ssr-footer a:hover,footer.ssr-footer a:focus-visible {color:#f4c782}
 footer.ssr-footer a:focus-visible,.ssr-document a:focus-visible {outline:3px solid #d49748;outline-offset:4px}
-footer.ssr-footer .ssr-footer-brand {display:inline-flex;align-items:center;gap:.65rem;font-weight:700;text-decoration:none;font-size:1.2rem;margin-bottom:1.2rem}
+footer.ssr-footer .ssr-footer-brand {display:inline-flex;align-items:center;gap:.65rem;min-height:44px;font-weight:700;text-decoration:none;font-size:1.2rem;margin-bottom:1.2rem}
 .ssr-footer-brand img {width:32px;height:35px;object-fit:contain}
 footer.ssr-footer nav {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.35rem;padding:0;margin:0}
 footer.ssr-footer nav h2 {font:700 1rem/1.4 system-ui,sans-serif;letter-spacing:0;color:#e8b971;margin:0 0 .6rem}
 footer.ssr-footer nav ul {list-style:none;padding:0;margin:0}
 footer.ssr-footer nav li {list-style:none;margin:0;padding:0}
-footer.ssr-footer nav a {display:inline-block;padding:.28rem 0;line-height:1.45}
+footer.ssr-footer nav a,footer.ssr-footer .ssr-footer-shortcuts a {display:inline-flex;align-items:center;min-height:44px;padding:.28rem 0;line-height:1.45}
 .ssr-footer-note,.ssr-footer-shortcuts {margin:0 0 1rem}
 .ssr-document {background:#f7f2e8;color:#142c25}
 .ssr-document-header {display:flex;align-items:center;justify-content:space-between;gap:1rem;max-width:52rem;margin:auto;padding:1.1rem 1.2rem}

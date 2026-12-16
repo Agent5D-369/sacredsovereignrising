@@ -115,3 +115,13 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
 @media(max-width:710px) {
   .home-practice-path {grid-template-columns:1fr}
 }
+
+.founder-copy section:is([aria-labelledby="purpose"],[aria-labelledby="proposito"]) summary {
+  min-height:44px;
+  padding-block:.6rem;
+}
+.founder-copy p > a:is([href="/founder/#purpose"],[href="/es/fundador/#proposito"]) {
+  display:inline-flex;
+  align-items:center;
+  min-height:44px;
+}
