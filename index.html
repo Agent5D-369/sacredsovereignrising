@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="home-page"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-dVdnxly8KnZcBU+jDH9RctxnAt8TyO4RydakX0fU6gg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+<html lang="en" class="home-page"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-dVdnxly8KnZcBU+jDH9RctxnAt8TyO4RydakX0fU6gg='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'none'">
 <!-- SSR discovery -->
 <title>Let asking for help run in the family. | Sacred Sovereign Rising</title>
 <meta name="description" content="Start an honest conversation, learn how to ask for and receive support, and explore the six wounds with Sacred Sovereign Rising. Free and private.">
@@ -30,7 +30,7 @@
 
 <link rel="icon" href="ui/emblem.webp"><link rel="stylesheet" href="ui/base.css"><link rel="stylesheet" href="ui/gateway.css">
 
-<link rel="stylesheet" href="/ui/feedback.css"><style>.ssr-feedback [hidden]{display:none!important}.ssr-feedback label{display:block}.ssr-feedback button{margin:.5rem 0}</style><link rel="stylesheet" href="/ui/site-footer.css"><script src="/ui/reset-share.js" defer></script><script src="/ui/what-we-pass-on.js" defer></script></head>
+<link rel="stylesheet" href="/ui/feedback.css"><style>.ssr-feedback [hidden]{display:none!important}.ssr-feedback label{display:block}.ssr-feedback button{margin:.5rem 0}</style><link rel="stylesheet" href="/ui/site-footer.css"><script src="/ui/reset-share.js" defer></script><script src="/ui/what-we-pass-on.js" defer></script><script src="/ui/wwpo-analytics.js" defer></script></head>
 <body><a class="skip-link" href="#main">Skip to content</a><header class="mast home-mast"><a class="wordmark" href=""><img src="ui/emblem.webp" width="34" height="38" alt=""><span>Sacred Sovereign Rising</span></a><nav aria-label="Main navigation"><a class="" href="#paths">Start here</a><a class="wide-nav" href="#wounds">More practices</a><a class="wide-nav" href="#founder">Our story</a><a href="es/" lang="es" hreflang="es">Español</a></nav></header>
 <main id="main" class="paper">
     <nav class="wwpo-support" aria-label="Support">
@@ -45,6 +45,13 @@
     <section class="section-pad door-section" id="paths" aria-labelledby="wwpo-path-title">
       <h2 id="wwpo-path-title">What brought you here?</h2>
       <div class="door-grid"><a class="door" href="#receive"><b>I want to understand what I carry</b><span>Start with a small request and notice what it feels like to receive.</span></a><a class="door" href="#check-in"><b>I want to show up for someone</b><span>Get words you can use to check in today.</span></a><a class="door" href="/community/guide.html"><b>I want to bring this to my community</b><span>Practice listening with a group that already knows you.</span></a></div>
+      <details data-analytics id="analytics-preference" hidden open>
+        <summary>Optional analytics</summary>
+        <p>Allow Google Analytics to count this homepage visit and which public campaign link brought you here. You can turn it off here anytime. <a href="/privacy/#homepage-analytics">Privacy details</a></p>
+        <button type="button" data-analytics-accept>Allow analytics</button>
+        <button type="button" data-analytics-decline>Keep analytics off</button>
+        <p role="status" data-analytics-status data-on="Analytics is on." data-off="Analytics is off."></p>
+      </details>
     </section>
     <section class="section-pad wwpo-story" aria-labelledby="wwpo-story-title">
       <h2 id="wwpo-story-title">Why I started this</h2>
