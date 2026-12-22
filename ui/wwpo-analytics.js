@@ -52,6 +52,12 @@
       }
     }
 
+    // Sanitize the browser URL before loading the tag as well as the event
+    // payload. A default page view can read the browser URL independently.
+    if (location.href !== measured.href) {
+      history.replaceState(history.state, "", measured.href);
+    }
+
     window.dataLayer = window.dataLayer || [];
     function tag() {
       window.dataLayer.push(arguments);
@@ -64,6 +70,7 @@
       ad_personalization: "denied"
     });
     tag("consent", "update", {analytics_storage: "granted"});
+    tag("set", {send_page_view: false, page_location: measured.href, page_referrer: ""});
     tag("js", new Date());
     const page = {page_location: measured.href, page_referrer: ""};
     tag("config", measurementId, {
