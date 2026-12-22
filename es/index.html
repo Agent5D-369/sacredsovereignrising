@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es" class="home-page"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' 'sha256-XhF4DMFS2JkIzKs6tB5GMFaUKsEfGLa9Gn5370rb47U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; form-action 'none'">
+<html lang="es" class="home-page"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self' https://www.googletagmanager.com 'sha256-XhF4DMFS2JkIzKs6tB5GMFaUKsEfGLa9Gn5370rb47U='; script-src-attr 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://*.google-analytics.com; font-src 'self'; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com; form-action 'none'">
 <!-- SSR discovery -->
 <title>Que pedir ayuda se aprenda en casa. | Sacred Sovereign Rising</title>
 <meta name="description" content="Empieza una conversación sincera, aprende a pedir y recibir apoyo y explora las seis heridas con Sacred Sovereign Rising. Gratis y en privado.">
@@ -30,7 +30,7 @@
 
 <link rel="icon" href="../ui/emblem.webp"><link rel="stylesheet" href="../ui/base.css"><link rel="stylesheet" href="../ui/gateway.css">
 
-<link rel="stylesheet" href="/ui/site-footer.css"><script src="/ui/reset-share.js" defer></script><script src="/ui/what-we-pass-on.js" defer></script></head>
+<link rel="stylesheet" href="/ui/site-footer.css"><script src="/ui/reset-share.js" defer></script><script src="/ui/what-we-pass-on.js" defer></script><script src="/ui/wwpo-analytics.js" defer></script></head>
 <body><a class="skip-link" href="#main">Ir al contenido</a><header class="mast home-mast"><a class="wordmark" href="../es/"><img src="../ui/emblem.webp" width="34" height="38" alt=""><span>Sacred Sovereign Rising</span></a><nav aria-label="Navegación principal"><a class="" href="#paths">Empieza aquí</a><a class="wide-nav" href="#wounds">Más prácticas</a><a class="wide-nav" href="../es/#founder">Nuestra historia</a><a href="../" lang="en" hreflang="en">English</a></nav></header>
 <main id="main" class="paper">
     <nav class="wwpo-support" aria-label="Apoyo">
@@ -45,6 +45,13 @@
     <section class="section-pad door-section" id="paths" aria-labelledby="wwpo-path-title">
       <h2 id="wwpo-path-title">¿Qué te trae por aquí?</h2>
       <div class="door-grid"><a class="door" href="#receive"><b>Quiero entender lo que cargo</b><span>Empieza con una petición sencilla y nota cómo se siente recibir apoyo.</span></a><a class="door" href="#check-in"><b>Quiero acompañar a alguien</b><span>Encuentra palabras que puedes usar hoy para saber cómo está.</span></a><a class="door" href="/es/circulos/guia/"><b>Quiero compartir esto con mi comunidad</b><span>Practica cómo escuchar con un grupo que ya te conoce.</span></a></div>
+      <details data-analytics id="analytics-preference" hidden open>
+        <summary>Medición opcional</summary>
+        <p>Puedes permitir que Google Analytics cuente esta visita a la página de inicio y registre el enlace público de campaña que te trajo. Puedes desactivarlo aquí en cualquier momento. <a href="/es/privacidad/#homepage-analytics">Detalles de privacidad</a></p>
+        <button type="button" data-analytics-accept>Permitir medición</button>
+        <button type="button" data-analytics-decline>Dejar la medición apagada</button>
+        <p role="status" data-analytics-status data-on="La medición está activada." data-off="La medición está desactivada."></p>
+      </details>
     </section>
     <section class="section-pad wwpo-story" aria-labelledby="wwpo-story-title">
       <h2 id="wwpo-story-title">Por qué empecé este movimiento</h2>
