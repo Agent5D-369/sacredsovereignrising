@@ -125,3 +125,34 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
   align-items:center;
   min-height:44px;
 }
+
+.wwpo-support {
+  display:flex; flex-wrap:wrap; gap:0 clamp(.8rem,3vw,2rem);
+  padding:.2rem var(--edge); background:var(--pearl); color:var(--ink);
+  border-bottom:1px solid var(--line-on-light);
+}
+.wwpo-support a {display:inline-flex; align-items:center; min-height:44px; font-weight:650}
+.wwpo-support a:hover {color:var(--teal)}
+.home-page .horizon-inner {max-width:39rem}
+.wwpo-story,.wwpo-sequence {background:var(--pearl); border-block:1px solid var(--line-on-light)}
+.wwpo-story p,.wwpo-sequence p {max-width:var(--measure)}
+.wwpo-practices {display:grid; gap:clamp(24px,6vw,100px); grid-template-columns:repeat(2,minmax(0,1fr))}
+.wwpo-practice {min-width:0; border-top:2px solid var(--teal); padding-top:1rem}
+.wwpo-practice h2 {margin-top:0}
+.wwpo-message {background:var(--pearl); padding:.8rem 1rem}
+.wwpo-message blockquote {margin:0; max-width:var(--measure); font-size:1.05rem}
+.wwpo-message button {font:inherit; color:var(--teal); background:transparent; border:0; padding:0; cursor:pointer}
+.wwpo-message p:empty {display:none}
+.wwpo-message p {margin:.25rem 0 0}
+.wwpo-practice fieldset {border:0; margin:1.25rem 0 .4rem; padding:0; min-inline-size:0}
+.wwpo-practice legend {font-weight:650}
+.wwpo-steps {padding-left:1.5rem; margin:.4rem 0 0}
+.wwpo-steps label {display:flex; align-items:center; gap:.65rem; padding:.3rem 0; min-height:44px; cursor:pointer}
+.wwpo-steps input {margin:0; inline-size:1.15rem; block-size:1.15rem; accent-color:var(--teal); flex:none}
+.wwpo-practice output {display:block; font-weight:650}
+.wwpo-practice small {display:block}
+.home-page :is(#paths,#receive,#check-in,#practice-sequence) {scroll-margin-top:.75rem}
+@media (max-width:710px) {
+  .wwpo-practices {grid-template-columns:1fr}
+  .home-page .horizon h1 {font-size:clamp(2.55rem,9vw,3.8rem)}
+}
