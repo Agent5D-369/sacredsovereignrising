@@ -33,15 +33,19 @@
     const incoming = new URLSearchParams(location.search);
     const measured = new URL(location.pathname, location.origin);
     const campaign = {};
-    if (incoming.get("utm_source") === "facebook" &&
-        incoming.get("utm_campaign") === "what_we_pass_on_dec2026") {
-      const medium = incoming.get("utm_medium");
-      const content = incoming.get("utm_content");
-      if (["organic_social", "partner_social"].includes(medium) &&
-          /^(?:d0[1-7]_(?:en|es)_(?:ten_minutes|check_in|listen_first|closed_receiver|try_again|follow_up|pass_it_on)|p0[1-5]_(?:en|es)_pass_it_on)$/.test(content || "")) {
-        campaign.campaign_source = "facebook";
+    const source = incoming.get("utm_source");
+    const medium = incoming.get("utm_medium");
+    const name = incoming.get("utm_campaign");
+    const content = incoming.get("utm_content") || "";
+    const existing = source === "facebook" && name === "what_we_pass_on_dec2026" &&
+      /^(?:d0[1-7]_(?:en|es)_(?:ten_minutes|check_in|listen_first|closed_receiver|try_again|follow_up|pass_it_on)|p0[1-5]_(?:en|es)_pass_it_on)$/.test(content);
+    const launch = ["facebook", "instagram", "tiktok"].includes(source) && name === "ssr_two_paths" &&
+      /^v0[1-2]_(?:en|es)$/.test(content);
+    if (existing || launch) {
+      if (["organic_social", "partner_social"].includes(medium)) {
+        campaign.campaign_source = source;
         campaign.campaign_medium = medium;
-        campaign.campaign_name = "what_we_pass_on_dec2026";
+        campaign.campaign_name = name;
         campaign.campaign_content = content;
         measured.search = new URLSearchParams({
           utm_source: campaign.campaign_source,
@@ -81,9 +85,13 @@
       send_page_view: false
     });
     tag("event", "page_view", page);
-    document.querySelector(".home-entry .action").addEventListener("click", () => {
-      if (collecting) tag("event", "campaign_start", page);
-    }, {once: true});
+    let recordedStart = false;
+    document.querySelector(".home-entry").addEventListener("click", event => {
+      if (collecting && !recordedStart && event.target.closest(".action")) {
+        recordedStart = true;
+        tag("event", "campaign_start", page);
+      }
+    });
 
     const script = document.createElement("script");
     script.async = true;

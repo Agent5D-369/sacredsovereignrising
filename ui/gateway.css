@@ -156,3 +156,15 @@ section.founder-card {background:var(--white);border-top:1px solid var(--line-on
   .wwpo-practices {grid-template-columns:1fr}
   .home-page .horizon h1 {font-size:clamp(2.55rem,9vw,3.8rem)}
 }
+
+.horizon .wwpo-fork-question {margin:0.8rem 0 0.4rem; font-weight:700}
+.home-entry.wwpo-fork {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; max-width:38rem}
+.horizon .home-entry.wwpo-fork .action {display:grid; gap:4px; align-content:center; text-align:left; padding:10px; line-height:1.25}
+.wwpo-fork .action span {font-size:.8rem}
+.wwpo-fork .action strong {font-size:1rem}
+.wwpo-feminine {background:var(--pearl)}
+.wwpo-feminine ul {display:grid; gap:12px; padding-inline-start:1.25rem}
+@media(max-width:710px) {
+  .horizon.wwpo-fork-hero {padding-top:64px}
+  .horizon.wwpo-fork-hero h1 {font-size:clamp(2.45rem,9vw,3.6rem)}
+}
