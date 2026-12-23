@@ -205,4 +205,16 @@
   </url>
   <url><loc>https://sacredsovereignrising.com/from-hurt-to-repair/</loc></url>
   <url><loc>https://sacredsovereignrising.com/es/del-dolor-a-la-reparacion/</loc></url>
+  <url>
+    <loc>https://sacredsovereignrising.com/play/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/play/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/jugar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/play/" />
+  </url>
+  <url>
+    <loc>https://sacredsovereignrising.com/es/jugar/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sacredsovereignrising.com/play/" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://sacredsovereignrising.com/es/jugar/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://sacredsovereignrising.com/play/" />
+  </url>
 </urlset>

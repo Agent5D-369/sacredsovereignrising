@@ -2,7 +2,8 @@
   "use strict";
 
   const panel = document.querySelector("[data-analytics]");
-  if (!panel || !["/", "/es/"].includes(location.pathname)) return;
+  const isPlay = ["/play/", "/es/jugar/"].includes(location.pathname);
+  if (!panel || (!isPlay && !["/", "/es/"].includes(location.pathname))) return;
 
   const measurementId = "G-V94KRR3SY9";
   const preferenceKey = "ssr-campaign-analytics";
@@ -32,6 +33,7 @@
 
     const incoming = new URLSearchParams(location.search);
     const measured = new URL(location.pathname, location.origin);
+    const sharedArrival = isPlay && incoming.get("via") === "share";
     const campaign = {};
     const source = incoming.get("utm_source");
     const medium = incoming.get("utm_medium");
@@ -88,12 +90,21 @@
     });
     tag("event", "page_view", page);
     let recordedStart = false;
-    document.querySelector(".home-entry").addEventListener("click", event => {
+    document.querySelector(".home-entry")?.addEventListener("click", event => {
       if (collecting && !recordedStart && event.target.closest(".action")) {
         recordedStart = true;
         tag("event", "campaign_start", page);
       }
     });
+
+    if (isPlay) {
+      if (sharedArrival) tag("event", "scene_shared_arrival", page);
+      document.addEventListener("ssr-play-action", event => {
+        if (collecting && ["scene_start", "scene_rehearsal", "scene_badge", "scene_share"].includes(event.detail)) {
+          tag("event", event.detail, page);
+        }
+      });
+    }
 
     const script = document.createElement("script");
     script.async = true;
