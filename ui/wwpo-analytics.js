@@ -59,7 +59,9 @@
     // Sanitize the browser URL before loading the tag as well as the event
     // payload. A default page view can read the browser URL independently.
     if (location.href !== measured.href) {
+      const landingSection = document.getElementById(location.hash.slice(1));
       history.replaceState(history.state, "", measured.href);
+      landingSection?.scrollIntoView({behavior: "instant"});
     }
 
     window.dataLayer = window.dataLayer || [];
