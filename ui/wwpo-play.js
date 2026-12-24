@@ -91,6 +91,7 @@
         roundCount.textContent = seen.size + " / " + rounds.length;
         progress.textContent = progress.dataset["step" + seen.size];
         if (before === 1 && seen.size === rounds.length) {
+          document.querySelectorAll("[data-solo-invite]").forEach(link => { link.hidden = false; });
           report("scene_both_chairs");
           if (!awarded) claim.hidden = false;
           rehearsal.hidden = false;

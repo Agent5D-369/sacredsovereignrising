@@ -60,3 +60,5 @@ header :focus-visible {outline-color:#f0c184}
 .pair-page [data-pair-turn] button {width:100%}
 .pair-page [data-pair-status] {min-height:1.5em; margin-block:8px; font-weight:650}
 .pair-page [data-pair-prompt] {margin-top:12px}
+[data-solo-invite] a {display:inline-flex; align-items:center; min-height:48px; padding:8px 16px;
+  background:var(--gold,#e9ab56); color:#101916; border-radius:8px; font-weight:750}

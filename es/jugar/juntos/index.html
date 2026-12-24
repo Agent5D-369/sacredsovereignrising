@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://ssr-play-together-staging.up.railway.app; form-action 'none'">
 <title>Jugar en compañía | Sacred Sovereign Rising</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/ui/wwpo-play.css">
-<script src="/ui/wwpo-play.js" defer></script>
-<script src="/ui/wwpo-pair.js" defer></script>
+<link rel="stylesheet" href="/ui/wwpo-play.css?v=invite-loop-1">
+<script src="/ui/wwpo-play.js?v=invite-loop-1" defer></script>
+<script src="/ui/wwpo-pair.js?v=invite-loop-1" defer></script>
 </head>
 <body class="pair-page">
 <header><a class="wordmark" href="/es/">Sacred Sovereign Rising</a><nav aria-label="Inicio"><a href="/resources/es/#support">Busca apoyo</a><a data-pair-language href="/play/together/" lang="en">English</a></nav></header>
@@ -18,8 +18,8 @@
 <p>Invita a alguien que conozcas a jugar la misma escena contigo. Cada persona empieza desde un lado diferente y luego cambian de lugar.</p>
 <noscript><p>Activa JavaScript para entrar a una sala o juega por tu cuenta.</p><p><a href="/es/jugar/">Jugar por mi cuenta</a></p></noscript>
 <section data-pair data-endpoint="https://ssr-play-together-staging.up.railway.app" data-create="Acepto. Crear invitación" data-join="Acepto. Entrar a la sala" data-status-waiting="Envía el enlace a alguien de confianza. La escena empieza cuando esa persona acepta entrar." data-status-copied="Invitación copiada." data-status-first="Ronda 1 de 2. Cada persona juega desde un lado distinto." data-status-second="Ronda 2 de 2. Cambiaron de lugar." data-status-ready="Ya puedes continuar. La sala avanzará cuando la otra persona también pueda." data-status-other-ready="La otra persona ya puede continuar. Tómate tu tiempo." data-status-finished="Ya jugaron ambos lados. Pueden ver las preguntas o terminar aquí." data-status-left="Saliste de la sala." data-status-left-offline="Saliste en este dispositivo. La sala no pudo confirmar el cierre y caducará por su cuenta." data-error-ended="La sala se cerró o la invitación ya no está disponible." data-error-taken="Alguien ya entró con esta invitación." data-error-busy="Las salas están llenas. Aún puedes jugar por tu cuenta." data-error-network="No se pudo conectar con la sala. Revisa tu conexión e inténtalo otra vez." hidden>
-  <section data-pair-entry><p>Al continuar, aceptas jugar esta escena ficticia en compañía. Tus respuestas se quedan en tu dispositivo. Cualquiera puede salir y cerrar la sala en todo momento. Las salas caducan después de 45 minutos.</p><button type="button" data-pair-start>Acepto. Crear invitación</button></section>
-  <section data-pair-waiting hidden><label for="pair-invite">Enlace privado de invitación</label><input id="pair-invite" readonly><button type="button">Copiar invitación</button></section>
+  <section data-pair-entry><p>Al continuar, aceptas jugar esta escena ficticia en compañía. Tus respuestas se quedan en tu dispositivo. Cualquiera puede salir y cerrar la sala en todo momento. Las salas caducan después de 45 minutos.</p><p>Contamos las invitaciones creadas, las salas a las que se unen ambas personas y las escenas completadas. Estos conteos no incluyen tus respuestas.</p><button type="button" data-pair-start>Acepto. Crear invitación</button></section>
+  <section data-pair-waiting hidden><label for="pair-invite">Enlace privado de invitación</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Compartir en privado</button><button type="button" data-pair-copy>Copiar invitación</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Salir y cerrar la sala</button>
   <p><a data-pair-solo href="/es/jugar/">Jugar por mi cuenta</a></p>

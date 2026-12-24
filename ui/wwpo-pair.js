@@ -9,7 +9,9 @@
   const start = root.querySelector("[data-pair-start]");
   const waiting = root.querySelector("[data-pair-waiting]");
   const field = waiting.querySelector("input");
-  const copy = waiting.querySelector("button");
+  const copy = waiting.querySelector("[data-pair-copy]") || waiting.querySelector("button");
+  const share = waiting.querySelector("[data-pair-share]");
+  const fromSolo = new URLSearchParams(location.search).get("from") === "solo";
   const scene = document.querySelector("[data-pair-scene]");
   const turn = document.querySelector("[data-pair-turn]");
   const ready = turn.querySelector("button");
@@ -33,6 +35,7 @@
   let poll;
 
   if (incoming) locale.hash = location.hash;
+  else if (fromSolo) locale.search = "?from=solo";
   if (location.hash) history.replaceState(null, "", location.pathname);
   try {
     const saved = JSON.parse(sessionStorage.getItem(storage));
@@ -146,7 +149,7 @@
     start.disabled = true;
     try {
       const request = incoming ? {action: "join", consent: true, id: incoming[0], invite: incoming[1], guestKey}
-        : {action: "create", consent: true};
+        : {action: "create", consent: true, source: fromSolo ? "solo" : "direct"};
       const result = await api(request);
       member = {id: result.id, key: result.key, invite: result.invite};
       save(member);
@@ -159,6 +162,16 @@
     }
   });
 
+  if (share && typeof navigator.share === "function") {
+    share.hidden = false;
+    share.addEventListener("click", async () => {
+      try {
+        await navigator.share({url: field.value});
+      } catch (error) {
+        if (error.name !== "AbortError") copy.focus();
+      }
+    });
+  }
   copy.addEventListener("click", async () => {
     try {
       await navigator.clipboard.writeText(field.value);

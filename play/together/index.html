@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://ssr-play-together-staging.up.railway.app; form-action 'none'">
 <title>Play Together | Sacred Sovereign Rising</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/ui/wwpo-play.css">
-<script src="/ui/wwpo-play.js" defer></script>
-<script src="/ui/wwpo-pair.js" defer></script>
+<link rel="stylesheet" href="/ui/wwpo-play.css?v=invite-loop-1">
+<script src="/ui/wwpo-play.js?v=invite-loop-1" defer></script>
+<script src="/ui/wwpo-pair.js?v=invite-loop-1" defer></script>
 </head>
 <body class="pair-page">
 <header><a class="wordmark" href="/">Sacred Sovereign Rising</a><nav aria-label="Home"><a href="/resources/#support">Find support</a><a data-pair-language href="/es/jugar/juntos/" lang="es">Español</a></nav></header>
@@ -18,8 +18,8 @@
 <p>Invite someone you know to try the same scene with you. You’ll each play a different chair, then switch.</p>
 <noscript><p>Turn on JavaScript to join a room, or play solo.</p><p><a href="/play/">Play solo</a></p></noscript>
 <section data-pair data-endpoint="https://ssr-play-together-staging.up.railway.app" data-create="I agree. Create an invite" data-join="I agree. Join this room" data-status-waiting="Send the link to someone you trust. The scene starts when they agree to join." data-status-copied="Invitation copied." data-status-first="Round 1 of 2. You’re playing opposite chairs." data-status-second="Round 2 of 2. You’ve switched chairs." data-status-ready="You’re ready. The room will move on when the other person is ready." data-status-other-ready="The other person is ready. Take your time." data-status-finished="You’ve played both chairs. You can open the prompts or finish here." data-status-left="You left the room." data-status-left-offline="You left on this device. The room could not confirm closure and will expire on its own." data-error-ended="This room has ended or the invitation is no longer available." data-error-taken="Someone has already joined with this invitation." data-error-busy="Rooms are full right now. You can still play solo." data-error-network="The room couldn’t connect. Check your connection and try again." hidden>
-  <section data-pair-entry><p>By continuing, you agree to play this fictional scene together. Your replies stay on your device. Either of you can leave and end the room at any time. Rooms expire after 45 minutes.</p><button type="button" data-pair-start>I agree. Create an invite</button></section>
-  <section data-pair-waiting hidden><label for="pair-invite">Private invitation link</label><input id="pair-invite" readonly><button type="button">Copy invitation</button></section>
+  <section data-pair-entry><p>By continuing, you agree to play this fictional scene together. Your replies stay on your device. Either of you can leave and end the room at any time. Rooms expire after 45 minutes.</p><p>We count invitations created, rooms joined by both players, and scenes completed. Replies are never included in these counts.</p><button type="button" data-pair-start>I agree. Create an invite</button></section>
+  <section data-pair-waiting hidden><label for="pair-invite">Private invitation link</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Share privately</button><button type="button" data-pair-copy>Copy invitation</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Leave and end the room</button>
   <p><a data-pair-solo href="/play/">Play solo</a></p>
