@@ -25,16 +25,37 @@
 <h1>Play Both Sides</h1>
 <section aria-labelledby="scene-title" class="scene">
 <h2 id="scene-title">First scene</h2>
-<blockquote><p>“Can we talk about what happened?”</p><p>“I don’t want to do this again.”</p></blockquote>
-<p>Where do you recognize yourself? Start in either chair, then read the other side.</p>
-<div class="chairs">
+<p class="scene-setting">The dishes are still on the table. One of you wants to clear the air. The other has had enough for tonight.</p><blockquote><p>“Can we talk about what happened?”</p><p>“I don’t want to do this again.”</p></blockquote>
+<p data-chair-intro>Where do you recognize yourself? Start in either chair, then read the other side.</p>
+<div class="round-game" data-round-game hidden><div class="round-progress"><label for="chairs-played">Chairs played</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Pick a chair. Choose what to say. See what happens next.</p><div class="seat-menu">
+<button type="button" data-seat="quiet">I go quiet.</button>
+<button type="button" data-seat="push">I push harder.</button>
+</div></div>
+<section class="round" data-round="quiet" hidden><h3 tabindex="-1">I go quiet.</h3><p>You want a break, and you still care about the conversation. They ask, “Can we please talk about it?” What do you say?</p>
+<div class="move-menu">
+<button type="button" data-move aria-pressed="false" data-answer="“Okay. When is later?”" data-takeaway="You asked for space. The other person is still guessing when you’ll come back.">“Can we do this later?”</button>
+<button type="button" data-move aria-pressed="false" data-answer="“After dinner works. I can give you a minute.”" data-takeaway="You named a pause and gave both of you a time to try again.">“I need a minute. Can we try again after dinner?”</button>
+</div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Try another reply</button><button type="button" data-swap>Switch chairs</button></div>
+</div></section>
+<section class="round" data-round="push" hidden><h3 tabindex="-1">I push harder.</h3><p>You’ve let this go before. You’re worried it’ll get dropped again. They say, “I don’t want to do this again.” What do you say?</p>
+<div class="move-menu">
+<button type="button" data-move aria-pressed="false" data-answer="“Okay.”" data-takeaway="You got out of the conversation. What you wanted to talk about is still there.">“Forget it. I knew you wouldn’t talk about it.”</button>
+<button type="button" data-move aria-pressed="false" data-answer="“Tomorrow morning? I can give it my full attention then.”" data-takeaway="You asked for a time without pushing for an answer tonight.">“Okay. I can give you space. When can we talk?”</button>
+</div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Try another reply</button><button type="button" data-swap>Switch chairs</button></div>
+</div></section>
+</div>
+<div class="chairs" data-chair-fallback>
 <details data-chair><summary>I go quiet.</summary><div><p>Maybe you hear another round of a fight you can’t seem to get out of. You need a break. The other person may only hear that you’re done talking.</p><h3>Try saying it out loud</h3><p class="line">“I need a minute. I do want to finish this. Can we come back to it after dinner?”</p></div></details>
 <details data-chair><summary>I push harder.</summary><div><p>Maybe you’re worried it’ll get dropped again. You try harder to be heard. The other person may hear pressure when what you’re asking for is a time to reconnect.</p><h3>Try saying it out loud</h3><p class="line">“I can give you some space. Can we pick a time to talk so this doesn’t get lost?”</p></div></details>
 </div>
-<p role="status" data-progress data-step1="One side opened. Try the other chair when you’re ready." data-step2="You’ve opened both sides. Pick one sentence to rehearse."></p>
+<p role="status" data-progress data-step1="One chair played. Switch sides to see the same moment from the other chair." data-step2="Both chairs played. Try a line out loud or rehearse it in the chat below."></p>
 <button type="button" data-claim hidden>I practiced a line. Claim my badge</button>
 <section data-badge tabindex="-1" hidden>
-<h3>Both Sides Heard</h3><p>You read both sides and marked a rehearsal.</p>
+<h3>Both Sides Heard</h3><p>You played both chairs and marked a rehearsal.</p>
 <button type="button" data-save-badge data-unavailable="This browser couldn’t update your saved badge.">Save badge on this device</button>
 <button type="button" data-clear-badge data-unavailable="This browser couldn’t update your saved badge." hidden>Remove saved badge</button>
 <p data-badge-status role="status"></p>

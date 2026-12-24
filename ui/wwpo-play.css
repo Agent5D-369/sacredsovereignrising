@@ -32,3 +32,24 @@ a {color:#19513f; text-underline-offset:.15em}
 header :focus-visible {outline-color:#f0c184}
 [data-badge] {margin-top:12px; padding:12px; border:2px solid #8c5c25; border-radius:8px; background:#fae5be}
 .rehearsal [role="status"] {margin-top:8px; font-weight:650}
+
+.scene-setting {color:#4d594e; max-width:54ch}
+.round-game {margin:16px 0 12px}
+.round-progress {display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px; color:#214b3e; font-weight:650}
+.round-progress meter {width:64px; accent-color:#276d56}
+.round-progress meter::-webkit-meter-optimum-value {background:#276d56}
+.seat-menu,.move-menu {display:grid; gap:8px}
+.seat-menu button,.move-menu button {width:100%; min-height:48px; margin:0; text-align:left}
+.seat-menu button {background:var(--dark); color:var(--card); padding-inline:16px}
+.move-menu button {background:var(--paper)}
+.move-menu button[aria-pressed="true"] {background:var(--gold); border-color:#6f4e20}
+.round {border:1px solid var(--line); border-radius:12px; padding:clamp(12px,3vw,20px)}
+.round h3 {color:#234839}
+.round-outcome {margin-top:12px; padding:12px; border-left:4px solid #39715d; background:#e8eee3; border-radius:6px}
+.round-outcome dl {margin:0}
+.round-outcome dt {font-weight:750}
+.round-outcome dd {margin:0 0 10px}
+.round-actions {display:flex; flex-wrap:wrap; gap:8px}
+.round-actions button {margin:0}
+[data-progress] {font-size:.95rem; font-weight:650; color:#214b3e}
+@media(min-width:540px) {.seat-menu {grid-template-columns:repeat(2,minmax(0,1fr))}}

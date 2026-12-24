@@ -100,7 +100,7 @@
     if (isPlay) {
       if (sharedArrival) tag("event", "scene_shared_arrival", page);
       document.addEventListener("ssr-play-action", event => {
-        if (collecting && ["scene_start", "scene_rehearsal", "scene_badge", "scene_share"].includes(event.detail)) {
+        if (collecting && ["scene_start", "scene_rehearsal", "scene_badge", "scene_share", "scene_both_chairs"].includes(event.detail)) {
           tag("event", event.detail, page);
         }
       });

@@ -3,7 +3,6 @@
   const scene = document.querySelector("[data-play]");
   if (!scene) return;
 
-  const chairs = [...scene.querySelectorAll("[data-chair]")];
   const seen = new Set();
   const progress = scene.querySelector("[data-progress]");
   const claim = scene.querySelector("[data-claim]");
@@ -40,20 +39,78 @@
     save.hidden = true;
   }
 
-  for (const chair of chairs) {
-    chair.addEventListener("toggle", () => {
-      if (!chair.open || seen.has(chair)) return;
-      seen.add(chair);
-      progress.textContent = progress.dataset["step" + seen.size];
-      if (seen.size === 1) report("scene_start");
-      if (seen.size === chairs.length && !awarded) {
-        claim.hidden = false;
-      }
-      if (seen.size === chairs.length) rehearsal.hidden = false;
+  const game = scene.querySelector("[data-round-game]");
+  const seats = [...game.querySelectorAll("[data-seat]")];
+  const rounds = [...game.querySelectorAll("[data-round]")];
+  const ready = game.querySelector("[data-seat-menu]");
+  const meter = game.querySelector("meter");
+  const roundCount = game.querySelector("[data-round-count]");
+  let active = null;
+  let started = false;
+
+  function choose(seat) {
+    active = rounds.find(round => round.dataset.round === seat);
+    ready.hidden = true;
+    for (const round of rounds) {
+      round.hidden = round !== active;
+    }
+    resetMove(active);
+    active.querySelector("h3").focus();
+    if (!started) {
+      started = true;
+      report("scene_start");
+    }
+  }
+
+  function resetMove(round) {
+    round.querySelector("[data-outcome]").hidden = true;
+    for (const option of round.querySelectorAll("[data-move]")) {
+      option.setAttribute("aria-pressed", "false");
+    }
+  }
+
+  for (const seat of seats) {
+    seat.addEventListener("click", () => choose(seat.dataset.seat));
+  }
+
+  for (const round of rounds) {
+    const options = [...round.querySelectorAll("[data-move]")];
+    const outcome = round.querySelector("[data-outcome]");
+    for (const option of options) {
+      option.addEventListener("click", () => {
+        options.forEach(item => item.setAttribute("aria-pressed", String(item === option)));
+        outcome.querySelector("[data-said]").textContent = option.textContent.trim();
+        outcome.querySelector("[data-answer]").textContent = option.dataset.answer;
+        outcome.querySelector("[data-takeaway]").textContent = option.dataset.takeaway;
+        outcome.hidden = false;
+        outcome.focus();
+        const before = seen.size;
+        seen.add(round.dataset.round);
+        meter.value = seen.size;
+        roundCount.textContent = seen.size + " / " + rounds.length;
+        progress.textContent = progress.dataset["step" + seen.size];
+        if (before === 1 && seen.size === rounds.length) {
+          report("scene_both_chairs");
+          if (!awarded) claim.hidden = false;
+          rehearsal.hidden = false;
+        }
+      });
+    }
+    round.querySelector("[data-retry]").addEventListener("click", () => {
+      resetMove(round);
+      options[0].focus();
+    });
+    round.querySelector("[data-swap]").addEventListener("click", () => {
+      choose(rounds.find(other => other !== round).dataset.round);
     });
   }
+  const fallback = scene.querySelector("[data-chair-fallback]");
+  fallback.hidden = true;
+  scene.querySelector("[data-chair-intro]").hidden = true;
+  game.hidden = false;
+
   claim.addEventListener("click", () => {
-    if (awarded || seen.size !== chairs.length) return;
+    if (awarded || seen.size !== rounds.length) return;
     showBadge();
     badge.focus();
     report("scene_badge");
