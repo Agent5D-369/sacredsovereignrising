@@ -47,7 +47,7 @@
 .wounds-pair-links a:last-child {background:#2a241c}
 .wounds-pair-links a:hover {border-color:var(--edge-ink); text-decoration:underline}
 .wounds-pair-links a:focus-visible {outline:3px solid #fff1ca; outline-offset:2px}
-.wounds-connection .wounds-pair-links a:first-child {border-color:#ebc67e; background:#29372a}
+.wounds-care .wounds-pair-links a:first-child {border-color:#ebc67e; background:#29372a}
 .wounds-start {display:block; color:#f8d992; font-size:.72rem; line-height:1.22; font-weight:800}
 .wounds-reflection {position:relative; align-self:center; height:1px; background:var(--edge-ink)}
 .wounds-reflection::after {
