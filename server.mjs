@@ -7,6 +7,7 @@ const allowed = new Set(["https://sacredsovereignrising.com"]);
 if (process.env.SSR_TEST_ORIGIN) allowed.add(process.env.SSR_TEST_ORIGIN);
 const token = () => randomBytes(24).toString("base64url");
 const valid = value => typeof value === "string" && /^[A-Za-z0-9_-]{32}$/.test(value);
+const validPost = /^(?:fb-switch-(?:(?:launch|followup)-(?:en|es)|reel-en)|qa-switch)$/;
 let windowStart = 0;
 let creations = 0;
 const totals = {
@@ -17,7 +18,7 @@ const totals = {
 function milestone(room, stage) {
   totals[room.source][stage]++;
   console.log(JSON.stringify({
-    event: "ssr_pair_funnel", stage, source: room.source, cohort: room.cohort, totals,
+    event: "ssr_pair_funnel", stage, source: room.source, post: room.post, cohort: room.cohort, totals,
   }));
 }
 
@@ -52,6 +53,7 @@ function act(input) {
     const room = {invite: token(), keys: [token(), null], expires: Date.now() + lifetime,
                   phase: 0, ready: [false, false],
                   source: input.source === "solo" ? "solo" : "direct",
+                  post: typeof input.post === "string" && validPost.test(input.post) ? input.post : "unattributed",
                   cohort: new Date().toISOString().slice(0, 10)};
     rooms.set(id, room);
     creations++;
