@@ -1,0 +1,1 @@
+{"name":"ssr-play-together","private":true,"scripts":{"start":"node server.mjs"}}

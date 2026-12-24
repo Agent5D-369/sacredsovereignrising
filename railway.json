@@ -1,0 +1,1 @@
+{ "deploy": { "healthcheckPath": "/health", "healthcheckTimeout": 30, "numReplicas": 1, "restartPolicyType": "NEVER" } }
