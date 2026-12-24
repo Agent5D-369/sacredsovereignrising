@@ -9,6 +9,17 @@ const token = () => randomBytes(24).toString("base64url");
 const valid = value => typeof value === "string" && /^[A-Za-z0-9_-]{32}$/.test(value);
 let windowStart = 0;
 let creations = 0;
+const totals = {
+  solo: {invited: 0, joined: 0, finished: 0},
+  direct: {invited: 0, joined: 0, finished: 0},
+};
+
+function milestone(room, stage) {
+  totals[room.source][stage]++;
+  console.log(JSON.stringify({
+    event: "ssr_pair_funnel", stage, source: room.source, cohort: room.cohort, totals,
+  }));
+}
 
 function clean() {
   const now = Date.now();
@@ -39,9 +50,12 @@ function act(input) {
     if (rooms.size >= 128 || creations >= 30) return [429, {error: "busy"}];
     const id = token();
     const room = {invite: token(), keys: [token(), null], expires: Date.now() + lifetime,
-                  phase: 0, ready: [false, false]};
+                  phase: 0, ready: [false, false],
+                  source: input.source === "solo" ? "solo" : "direct",
+                  cohort: new Date().toISOString().slice(0, 10)};
     rooms.set(id, room);
     creations++;
+    milestone(room, "invited");
     return [201, {id, invite: room.invite, key: room.keys[0], ...state(room, 0)}];
   }
 
@@ -54,6 +68,7 @@ function act(input) {
     if (!room.keys[1]) {
       room.keys[1] = input.guestKey;
       room.phase = 1;
+      milestone(room, "joined");
     }
     return [200, {id: input.id, key: room.keys[1], ...state(room, 1)}];
   }
@@ -69,6 +84,7 @@ function act(input) {
         if (room.ready.every(Boolean)) {
           room.phase++;
           room.ready = [false, false];
+          if (room.phase === 3) milestone(room, "finished");
         }
       }
       return [200, state(room, who)];
