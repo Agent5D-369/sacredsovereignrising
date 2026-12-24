@@ -11,7 +11,10 @@
   const field = waiting.querySelector("input");
   const copy = waiting.querySelector("[data-pair-copy]") || waiting.querySelector("button");
   const share = waiting.querySelector("[data-pair-share]");
-  const fromSolo = new URLSearchParams(location.search).get("from") === "solo";
+  const entryParams = new URLSearchParams(location.search);
+  const fromSolo = entryParams.get("from") === "solo";
+  const post = entryParams.get("post");
+  const verifiedPost = /^(?:fb-switch-(?:(?:launch|followup)-(?:en|es)|reel-en)|qa-switch)$/.test(post) ? post : null;
   const scene = document.querySelector("[data-pair-scene]");
   const turn = document.querySelector("[data-pair-turn]");
   const ready = turn.querySelector("button");
@@ -35,7 +38,12 @@
   let poll;
 
   if (incoming) locale.hash = location.hash;
-  else if (fromSolo) locale.search = "?from=solo";
+  else {
+    const languageUrl = new URL(locale.href);
+    if (fromSolo) languageUrl.searchParams.set("from", "solo");
+    if (verifiedPost) languageUrl.searchParams.set("post", verifiedPost);
+    locale.href = languageUrl.href;
+  }
   if (location.hash) history.replaceState(null, "", location.pathname);
   try {
     const saved = JSON.parse(sessionStorage.getItem(storage));
@@ -149,7 +157,7 @@
     start.disabled = true;
     try {
       const request = incoming ? {action: "join", consent: true, id: incoming[0], invite: incoming[1], guestKey}
-        : {action: "create", consent: true, source: fromSolo ? "solo" : "direct"};
+        : {action: "create", consent: true, source: fromSolo ? "solo" : "direct", ...(verifiedPost ? {post: verifiedPost} : {})};
       const result = await api(request);
       member = {id: result.id, key: result.key, invite: result.invite};
       save(member);
