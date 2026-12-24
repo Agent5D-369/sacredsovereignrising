@@ -57,3 +57,5 @@
   .movement-home .wwpo-support a {font-size:.87rem}
   .movement-home .horizon.wwpo-fork-hero {min-height:clamp(370px,53vh,454px)}
 }
+
+.movement-journey h3 a{color:inherit;text-underline-offset:.23em}
