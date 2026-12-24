@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://ssr-play-together-staging.up.railway.app; form-action 'none'">
 <title>Play Together | Sacred Sovereign Rising</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/ui/wwpo-play.css?v=invite-loop-1">
-<script src="/ui/wwpo-play.js?v=invite-loop-1" defer></script>
-<script src="/ui/wwpo-pair.js?v=invite-loop-1" defer></script>
+<link rel="stylesheet" href="/ui/wwpo-play.css?v=avatar-room-1">
+<script src="/ui/wwpo-play.js?v=avatar-room-1" defer></script>
+<script src="/ui/wwpo-pair.js?v=avatar-room-1" defer></script>
 </head>
 <body class="pair-page">
 <header><a class="wordmark" href="/">Sacred Sovereign Rising</a><nav aria-label="Home"><a href="/resources/#support">Find support</a><a data-pair-language href="/es/jugar/juntos/" lang="es">Español</a></nav></header>
@@ -18,7 +18,7 @@
 <p>Invite someone you know to try the same scene with you. You’ll each play a different chair, then switch.</p>
 <noscript><p>Turn on JavaScript to join a room, or play solo.</p><p><a href="/play/">Play solo</a></p></noscript>
 <section data-pair data-endpoint="https://ssr-play-together-staging.up.railway.app" data-create="I agree. Create an invite" data-join="I agree. Join this room" data-status-waiting="Send the link to someone you trust. The scene starts when they agree to join." data-status-copied="Invitation copied." data-status-first="Round 1 of 2. You’re playing opposite chairs." data-status-second="Round 2 of 2. You’ve switched chairs." data-status-ready="You’re ready. The room will move on when the other person is ready." data-status-other-ready="The other person is ready. Take your time." data-status-finished="You’ve played both chairs. You can open the prompts or finish here." data-status-left="You left the room." data-status-left-offline="You left on this device. The room could not confirm closure and will expire on its own." data-error-ended="This room has ended or the invitation is no longer available." data-error-taken="Someone has already joined with this invitation." data-error-busy="Rooms are full right now. You can still play solo." data-error-network="The room couldn’t connect. Check your connection and try again." hidden>
-  <section data-pair-entry><p>By continuing, you agree to play this fictional scene together. Your replies stay on your device. Either of you can leave and end the room at any time. Rooms expire after 45 minutes.</p><p>We count invitations created, rooms joined by both players, and scenes completed. Replies are never included in these counts.</p><button type="button" data-pair-start>I agree. Create an invite</button></section>
+  <section data-pair-entry><p>By continuing, you agree to play this fictional scene together. Your replies stay on your device. Either of you can leave and end the room at any time. Rooms expire after 45 minutes.</p><p>We count invitations created, rooms joined by both players, and scenes completed. Replies are never included in these counts.</p><p><a href="/privacy/#play-together">Privacy</a> · <a href="/terms/#game">Terms</a></p><button type="button" data-pair-start>I agree. Create an invite</button></section>
   <section data-pair-waiting hidden><label for="pair-invite">Private invitation link</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Share privately</button><button type="button" data-pair-copy>Copy invitation</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Leave and end the room</button>
@@ -32,27 +32,38 @@
 </section>
 <section aria-labelledby="scene-title" class="scene" data-pair-scene hidden>
 <h2 id="scene-title">First scene</h2>
-<p class="scene-setting">The dishes are still on the table. One of you wants to clear the air. The other has had enough for tonight.</p><blockquote><p>“Can we talk about what happened?”</p><p>“I don’t want to do this again.”</p></blockquote>
+<p class="scene-setting">The dishes are still on the table. One of you wants to clear the air. The other has had enough for tonight.</p><blockquote data-room-fallback><p>“Can we talk about what happened?”</p><p>“I don’t want to do this again.”</p></blockquote>
 <p data-chair-intro>Where do you recognize yourself? Start in either chair, then read the other side.</p>
-<div class="round-game" data-round-game hidden><div class="round-progress"><label for="chairs-played">Chairs played</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Pick a chair. Choose what to say. See what happens next.</p><div class="seat-menu">
+<p class="pair-replay-hint">You can replay before marking yourself ready. Each person sees the scripted reactions to their own choices.</p><div class="round-game" data-round-game hidden><section class="avatar-room" data-avatar-room data-you="You" data-other="Other chair" aria-label="The kitchen table">
+  <div class="room-art" aria-hidden="true">
+    <div class="room-window"></div><div class="room-light"></div>
+    <div class="room-chair left"></div><div class="room-chair right"></div>
+    <div class="room-avatar self"><i></i><b></b></div>
+    <div class="room-avatar other"><i></i><b></b></div>
+    <div class="room-table"><i></i><b></b></div>
+  </div>
+  <div class="room-labels"><div><strong>Needs space</strong><span data-room-left></span></div><div><strong>Wants to talk</strong><span data-room-right></span></div></div>
+  <p class="room-badge" data-room-badge hidden><strong>New Angle badge earned</strong><span>You tried both replies from one chair.</span></p>
+  <div class="room-announcer" role="status" data-room-announcer></div>
+</section><div class="round-progress"><label for="chairs-played">Chairs played</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Two chairs. One conversation.</p><div class="seat-menu">
 <button type="button" data-seat="quiet">I go quiet.</button>
 <button type="button" data-seat="push">I push harder.</button>
 </div></div>
-<section class="round" data-round="quiet" hidden><h3 tabindex="-1">I go quiet.</h3><p>You want a break, and you still care about the conversation. They ask, “Can we please talk about it?” What do you say?</p>
+<section class="round" data-round="quiet" hidden><h3 tabindex="-1">I go quiet.</h3><div class="room-perspective" data-room-perspective hidden><strong>Last time, from this chair</strong><p></p></div><p>You want a break, and you still care about the conversation. They ask, “Can we please talk about it?” What do you say?</p>
 <div class="move-menu">
-<button type="button" data-move aria-pressed="false" data-answer="“Okay. When is later?”" data-takeaway="You asked for space. The other person is still guessing when you’ll come back.">“Can we do this later?”</button>
-<button type="button" data-move aria-pressed="false" data-answer="“After dinner works. I can give you a minute.”" data-takeaway="You named a pause and gave both of you a time to try again.">“I need a minute. Can we try again after dinner?”</button>
+<button type="button" data-move data-pose="uncertain" data-impact="I can give you space. I still wonder if we’ll come back to this." aria-pressed="false" data-answer="“Okay. When is later?”" data-takeaway="You asked for space. The other person is still guessing when you’ll come back.">“Can we do this later?”</button>
+<button type="button" data-move data-pose="settled" data-impact="Now I know when we can talk. I can give you that space." aria-pressed="false" data-answer="“After dinner works. I can give you a minute.”" data-takeaway="You named a pause and gave both of you a time to try again.">“I need a minute. Can we try again after dinner?”</button>
 </div>
-<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd></dl>
-<div class="round-actions"><button type="button" data-retry>Try another reply</button><button type="button" data-swap>Switch chairs</button></div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd><dt>How it might land</dt><dd data-room-impact></dd><dt data-room-previous-label hidden>Last time you heard</dt><dd data-room-previous hidden></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Replay with another reply</button><button type="button" data-swap>Switch chairs</button></div>
 </div></section>
-<section class="round" data-round="push" hidden><h3 tabindex="-1">I push harder.</h3><p>You’ve let this go before. You’re worried it’ll get dropped again. They say, “I don’t want to do this again.” What do you say?</p>
+<section class="round" data-round="push" hidden><h3 tabindex="-1">I push harder.</h3><div class="room-perspective" data-room-perspective hidden><strong>Last time, from this chair</strong><p></p></div><p>You’ve let this go before. You’re worried it’ll get dropped again. They say, “I don’t want to do this again.” What do you say?</p>
 <div class="move-menu">
-<button type="button" data-move aria-pressed="false" data-answer="“Okay.”" data-takeaway="You got out of the conversation. What you wanted to talk about is still there.">“Forget it. I knew you wouldn’t talk about it.”</button>
-<button type="button" data-move aria-pressed="false" data-answer="“Tomorrow morning? I can give it my full attention then.”" data-takeaway="You asked for a time without pushing for an answer tonight.">“Okay. I can give you space. When can we talk?”</button>
+<button type="button" data-move data-pose="away" data-impact="I was already overwhelmed. Now I want to pull away." aria-pressed="false" data-answer="“Okay.”" data-takeaway="You got out of the conversation. What you wanted to talk about is still there.">“Forget it. I knew you wouldn’t talk about it.”</button>
+<button type="button" data-move data-pose="settled" data-impact="I can take a break and know we’ll make time for this." aria-pressed="false" data-answer="“Tomorrow morning? I can give it my full attention then.”" data-takeaway="You asked for a time without pushing for an answer tonight.">“Okay. I can give you space. When can we talk?”</button>
 </div>
-<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd></dl>
-<div class="round-actions"><button type="button" data-retry>Try another reply</button><button type="button" data-swap>Switch chairs</button></div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>You said</dt><dd data-said></dd><dt>They say</dt><dd data-answer></dd><dt>What changed</dt><dd data-takeaway></dd><dt>How it might land</dt><dd data-room-impact></dd><dt data-room-previous-label hidden>Last time you heard</dt><dd data-room-previous hidden></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Replay with another reply</button><button type="button" data-swap>Switch chairs</button></div>
 </div></section>
 </div>
 <div class="chairs" data-chair-fallback>
@@ -88,5 +99,6 @@
 </section>
 <p><a href="/#practice-sequence">Explore the Six Wounds map</a></p>
 
+<nav class="play-notices" aria-label="Privacy"><a href="/privacy/#play-together">Privacy</a> · <a href="/terms/#game">Terms</a></nav>
 </main>
 </body></html>

@@ -7,9 +7,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://ssr-play-together-staging.up.railway.app; form-action 'none'">
 <title>Jugar en compañía | Sacred Sovereign Rising</title>
 <meta name="robots" content="noindex, nofollow">
-<link rel="stylesheet" href="/ui/wwpo-play.css?v=invite-loop-1">
-<script src="/ui/wwpo-play.js?v=invite-loop-1" defer></script>
-<script src="/ui/wwpo-pair.js?v=invite-loop-1" defer></script>
+<link rel="stylesheet" href="/ui/wwpo-play.css?v=avatar-room-1">
+<script src="/ui/wwpo-play.js?v=avatar-room-1" defer></script>
+<script src="/ui/wwpo-pair.js?v=avatar-room-1" defer></script>
 </head>
 <body class="pair-page">
 <header><a class="wordmark" href="/es/">Sacred Sovereign Rising</a><nav aria-label="Inicio"><a href="/resources/es/#support">Busca apoyo</a><a data-pair-language href="/play/together/" lang="en">English</a></nav></header>
@@ -18,7 +18,7 @@
 <p>Invita a alguien que conozcas a jugar la misma escena contigo. Cada persona empieza desde un lado diferente y luego cambian de lugar.</p>
 <noscript><p>Activa JavaScript para entrar a una sala o juega por tu cuenta.</p><p><a href="/es/jugar/">Jugar por mi cuenta</a></p></noscript>
 <section data-pair data-endpoint="https://ssr-play-together-staging.up.railway.app" data-create="Acepto. Crear invitación" data-join="Acepto. Entrar a la sala" data-status-waiting="Envía el enlace a alguien de confianza. La escena empieza cuando esa persona acepta entrar." data-status-copied="Invitación copiada." data-status-first="Ronda 1 de 2. Cada persona juega desde un lado distinto." data-status-second="Ronda 2 de 2. Cambiaron de lugar." data-status-ready="Ya puedes continuar. La sala avanzará cuando la otra persona también pueda." data-status-other-ready="La otra persona ya puede continuar. Tómate tu tiempo." data-status-finished="Ya jugaron ambos lados. Pueden ver las preguntas o terminar aquí." data-status-left="Saliste de la sala." data-status-left-offline="Saliste en este dispositivo. La sala no pudo confirmar el cierre y caducará por su cuenta." data-error-ended="La sala se cerró o la invitación ya no está disponible." data-error-taken="Alguien ya entró con esta invitación." data-error-busy="Las salas están llenas. Aún puedes jugar por tu cuenta." data-error-network="No se pudo conectar con la sala. Revisa tu conexión e inténtalo otra vez." hidden>
-  <section data-pair-entry><p>Al continuar, aceptas jugar esta escena ficticia en compañía. Tus respuestas se quedan en tu dispositivo. Cualquiera puede salir y cerrar la sala en todo momento. Las salas caducan después de 45 minutos.</p><p>Contamos las invitaciones creadas, las salas a las que se unen ambas personas y las escenas completadas. Estos conteos no incluyen tus respuestas.</p><button type="button" data-pair-start>Acepto. Crear invitación</button></section>
+  <section data-pair-entry><p>Al continuar, aceptas jugar esta escena ficticia en compañía. Tus respuestas se quedan en tu dispositivo. Cualquiera puede salir y cerrar la sala en todo momento. Las salas caducan después de 45 minutos.</p><p>Contamos las invitaciones creadas, las salas a las que se unen ambas personas y las escenas completadas. Estos conteos no incluyen tus respuestas.</p><p><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></p><button type="button" data-pair-start>Acepto. Crear invitación</button></section>
   <section data-pair-waiting hidden><label for="pair-invite">Enlace privado de invitación</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Compartir en privado</button><button type="button" data-pair-copy>Copiar invitación</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Salir y cerrar la sala</button>
@@ -32,27 +32,38 @@
 </section>
 <section aria-labelledby="scene-title" class="scene" data-pair-scene hidden>
 <h2 id="scene-title">Primera escena</h2>
-<p class="scene-setting">Los platos siguen en la mesa. Una persona quiere aclarar las cosas. La otra ya tuvo suficiente por hoy.</p><blockquote><p>“¿Podemos hablar de lo que pasó?”</p><p>“No quiero volver a lo mismo.”</p></blockquote>
+<p class="scene-setting">Los platos siguen en la mesa. Una persona quiere aclarar las cosas. La otra ya tuvo suficiente por hoy.</p><blockquote data-room-fallback><p>“¿Podemos hablar de lo que pasó?”</p><p>“No quiero volver a lo mismo.”</p></blockquote>
 <p data-chair-intro>¿Dónde te reconoces? Empieza por cualquiera de los dos lados y luego lee el otro.</p>
-<div class="round-game" data-round-game hidden><div class="round-progress"><label for="chairs-played">Lados jugados</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Elige un lado. Decide qué decir. Mira qué pasa después.</p><div class="seat-menu">
+<p class="pair-replay-hint">Puedes probar otra respuesta antes de continuar. Cada quien ve las reacciones ficticias a sus propias respuestas.</p><div class="round-game" data-round-game hidden><section class="avatar-room" data-avatar-room data-you="Tú" data-other="El otro lado" aria-label="La mesa de la cocina">
+  <div class="room-art" aria-hidden="true">
+    <div class="room-window"></div><div class="room-light"></div>
+    <div class="room-chair left"></div><div class="room-chair right"></div>
+    <div class="room-avatar self"><i></i><b></b></div>
+    <div class="room-avatar other"><i></i><b></b></div>
+    <div class="room-table"><i></i><b></b></div>
+  </div>
+  <div class="room-labels"><div><strong>Necesita espacio</strong><span data-room-left></span></div><div><strong>Quiere hablar</strong><span data-room-right></span></div></div>
+  <p class="room-badge" data-room-badge hidden><strong>Ganaste la insignia Nueva perspectiva</strong><span>Probaste las dos respuestas desde el mismo lado.</span></p>
+  <div class="room-announcer" role="status" data-room-announcer></div>
+</section><div class="round-progress"><label for="chairs-played">Lados jugados</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Dos sillas. Una conversación.</p><div class="seat-menu">
 <button type="button" data-seat="quiet">Me quedo en silencio.</button>
 <button type="button" data-seat="push">Insisto más.</button>
 </div></div>
-<section class="round" data-round="quiet" hidden><h3 tabindex="-1">Me quedo en silencio.</h3><p>Necesitas una pausa y te importa hablarlo. La otra persona pregunta: «¿Podemos hablar de esto, por favor?». ¿Qué dices?</p>
+<section class="round" data-round="quiet" hidden><h3 tabindex="-1">Me quedo en silencio.</h3><div class="room-perspective" data-room-perspective hidden><strong>La vez anterior, desde este lado</strong><p></p></div><p>Necesitas una pausa y te importa hablarlo. La otra persona pregunta: «¿Podemos hablar de esto, por favor?». ¿Qué dices?</p>
 <div class="move-menu">
-<button type="button" data-move aria-pressed="false" data-answer="«Está bien. ¿Cuándo?»" data-takeaway="Pediste espacio. La otra persona todavía no sabe cuándo van a retomar la conversación.">«¿Podemos hablar después?»</button>
-<button type="button" data-move aria-pressed="false" data-answer="«Después de cenar me queda bien. Tómate un momento»." data-takeaway="Pediste una pausa y propusiste un momento para hablar de nuevo.">«Necesito un momento. ¿Lo retomamos después de cenar?»</button>
+<button type="button" data-move data-pose="uncertain" data-impact="Puedo darte espacio. Todavía me pregunto si vamos a retomar la conversación." aria-pressed="false" data-answer="«Está bien. ¿Cuándo?»" data-takeaway="Pediste espacio. La otra persona todavía no sabe cuándo van a retomar la conversación.">«¿Podemos hablar después?»</button>
+<button type="button" data-move data-pose="settled" data-impact="Ahora sé cuándo podemos hablar. Puedo darte ese espacio." aria-pressed="false" data-answer="«Después de cenar me queda bien. Tómate un momento»." data-takeaway="Pediste una pausa y propusiste un momento para hablar de nuevo.">«Necesito un momento. ¿Lo retomamos después de cenar?»</button>
 </div>
-<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>Tú dices</dt><dd data-said></dd><dt>La otra persona dice</dt><dd data-answer></dd><dt>Qué cambió</dt><dd data-takeaway></dd></dl>
-<div class="round-actions"><button type="button" data-retry>Probar otra respuesta</button><button type="button" data-swap>Cambiar de lado</button></div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>Tú dices</dt><dd data-said></dd><dt>La otra persona dice</dt><dd data-answer></dd><dt>Qué cambió</dt><dd data-takeaway></dd><dt>Cómo podría recibirlo</dt><dd data-room-impact></dd><dt data-room-previous-label hidden>La vez anterior escuchaste</dt><dd data-room-previous hidden></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Volver a jugar con otra respuesta</button><button type="button" data-swap>Cambiar de silla</button></div>
 </div></section>
-<section class="round" data-round="push" hidden><h3 tabindex="-1">Insisto más.</h3><p>Ya has dejado pasar esto antes. Te preocupa que vuelva a quedar en el aire. La otra persona dice: «No quiero volver a lo mismo». ¿Qué dices?</p>
+<section class="round" data-round="push" hidden><h3 tabindex="-1">Insisto más.</h3><div class="room-perspective" data-room-perspective hidden><strong>La vez anterior, desde este lado</strong><p></p></div><p>Ya has dejado pasar esto antes. Te preocupa que vuelva a quedar en el aire. La otra persona dice: «No quiero volver a lo mismo». ¿Qué dices?</p>
 <div class="move-menu">
-<button type="button" data-move aria-pressed="false" data-answer="«Está bien»." data-takeaway="Saliste de la conversación. Lo que querías hablar sigue pendiente.">«Olvídalo. Ya sabía que no ibas a hablar de esto».</button>
-<button type="button" data-move aria-pressed="false" data-answer="«¿Mañana por la mañana? Entonces puedo prestarte toda mi atención»." data-takeaway="Pediste un momento para hablar sin presionar para resolverlo esta noche.">«Está bien. Puedo darte espacio. ¿Cuándo podemos hablar?»</button>
+<button type="button" data-move data-pose="away" data-impact="Ya sentía que esto me superaba. Ahora tengo ganas de alejarme." aria-pressed="false" data-answer="«Está bien»." data-takeaway="Saliste de la conversación. Lo que querías hablar sigue pendiente.">«Olvídalo. Ya sabía que no ibas a hablar de esto».</button>
+<button type="button" data-move data-pose="settled" data-impact="Puedo tomarme un tiempo sabiendo que habrá un momento para hablar." aria-pressed="false" data-answer="«¿Mañana por la mañana? Entonces puedo prestarte toda mi atención»." data-takeaway="Pediste un momento para hablar sin presionar para resolverlo esta noche.">«Está bien. Puedo darte espacio. ¿Cuándo podemos hablar?»</button>
 </div>
-<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>Tú dices</dt><dd data-said></dd><dt>La otra persona dice</dt><dd data-answer></dd><dt>Qué cambió</dt><dd data-takeaway></dd></dl>
-<div class="round-actions"><button type="button" data-retry>Probar otra respuesta</button><button type="button" data-swap>Cambiar de lado</button></div>
+<div class="round-outcome" data-outcome tabindex="-1" hidden><dl><dt>Tú dices</dt><dd data-said></dd><dt>La otra persona dice</dt><dd data-answer></dd><dt>Qué cambió</dt><dd data-takeaway></dd><dt>Cómo podría recibirlo</dt><dd data-room-impact></dd><dt data-room-previous-label hidden>La vez anterior escuchaste</dt><dd data-room-previous hidden></dd></dl>
+<div class="round-actions"><button type="button" data-retry>Volver a jugar con otra respuesta</button><button type="button" data-swap>Cambiar de silla</button></div>
 </div></section>
 </div>
 <div class="chairs" data-chair-fallback>
@@ -88,5 +99,6 @@
 </section>
 <p><a href="/es/#practice-sequence">Explora el mapa de las seis heridas</a></p>
 
+<nav class="play-notices" aria-label="Privacidad"><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></nav>
 </main>
 </body></html>

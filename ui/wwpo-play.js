@@ -48,6 +48,42 @@
   let active = null;
   let started = false;
 
+  const room = game.querySelector("[data-avatar-room]");
+  const lastChoice = new Map();
+
+  function enterChair(round) {
+    if (!room) return;
+    const side = round.dataset.round;
+    const previousSide = room.dataset.side;
+    const received = previousSide !== side && lastChoice.get(previousSide);
+    room.dataset.side = side;
+    delete room.dataset.pose;
+    room.querySelector("[data-room-left]").textContent = room.dataset[side === "quiet" ? "you" : "other"];
+    room.querySelector("[data-room-right]").textContent = room.dataset[side === "push" ? "you" : "other"];
+    const perspective = round.querySelector("[data-room-perspective]");
+    perspective.hidden = !received;
+    perspective.querySelector("p").textContent = received?.dataset.impact || "";
+  }
+
+  function showLanding(round, option, outcome) {
+    if (!room) return;
+    const side = round.dataset.round;
+    const previous = lastChoice.get(side);
+    const changed = previous && previous !== option;
+    outcome.querySelector("[data-room-impact]").textContent = option.dataset.impact;
+    const comparison = outcome.querySelector("[data-room-previous]");
+    comparison.textContent = changed ? previous.dataset.answer : "";
+    comparison.hidden = !changed;
+    outcome.querySelector("[data-room-previous-label]").hidden = !changed;
+    const replayBadge = room.querySelector("[data-room-badge]");
+    if (changed && replayBadge.hidden) {
+      replayBadge.hidden = false;
+      room.querySelector("[data-room-announcer]").textContent = replayBadge.textContent;
+    }
+    lastChoice.set(side, option);
+    room.dataset.pose = option.dataset.pose;
+  }
+
   function choose(seat) {
     active = rounds.find(round => round.dataset.round === seat);
     ready.hidden = true;
@@ -55,6 +91,7 @@
       round.hidden = round !== active;
     }
     resetMove(active);
+    enterChair(active);
     active.querySelector("h3").focus();
     if (!started) {
       started = true;
@@ -79,6 +116,7 @@
     for (const option of options) {
       option.addEventListener("click", () => {
         options.forEach(item => item.setAttribute("aria-pressed", String(item === option)));
+        showLanding(round, option, outcome);
         outcome.querySelector("[data-said]").textContent = option.textContent.trim();
         outcome.querySelector("[data-answer]").textContent = option.dataset.answer;
         outcome.querySelector("[data-takeaway]").textContent = option.dataset.takeaway;
@@ -100,6 +138,7 @@
     }
     round.querySelector("[data-retry]").addEventListener("click", () => {
       resetMove(round);
+      if (room) delete room.dataset.pose;
       options[0].focus();
     });
     round.querySelector("[data-swap]").addEventListener("click", () => {
@@ -110,6 +149,7 @@
   fallback.hidden = true;
   scene.querySelector("[data-chair-intro]").hidden = true;
   game.hidden = false;
+  if (room) scene.querySelector("[data-room-fallback]").hidden = true;
   document.addEventListener("ssr-pair-seat", event => {
     if (document.querySelector("[data-pair]") && rounds.some(round => round.dataset.round === event.detail)) {
       choose(event.detail);
