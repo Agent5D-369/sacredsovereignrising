@@ -84,6 +84,7 @@
         outcome.querySelector("[data-takeaway]").textContent = option.dataset.takeaway;
         outcome.hidden = false;
         outcome.focus();
+        document.dispatchEvent(new Event("ssr-pair-move"));
         const before = seen.size;
         seen.add(round.dataset.round);
         meter.value = seen.size;
@@ -108,6 +109,11 @@
   fallback.hidden = true;
   scene.querySelector("[data-chair-intro]").hidden = true;
   game.hidden = false;
+  document.addEventListener("ssr-pair-seat", event => {
+    if (document.querySelector("[data-pair]") && rounds.some(round => round.dataset.round === event.detail)) {
+      choose(event.detail);
+    }
+  });
 
   claim.addEventListener("click", () => {
     if (awarded || seen.size !== rounds.length) return;

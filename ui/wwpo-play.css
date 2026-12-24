@@ -53,3 +53,10 @@ header :focus-visible {outline-color:#f0c184}
 .round-actions button {margin:0}
 [data-progress] {font-size:.95rem; font-weight:650; color:#214b3e}
 @media(min-width:540px) {.seat-menu {grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pair-page [data-seat-menu],.pair-page [data-swap],.pair-page [data-claim],.pair-page [data-badge],
+.pair-page [data-rehearsal],.pair-page .share,.pair-page [data-progress],.pair-page .round-progress {display:none}
+.pair-page [data-pair-turn] {position:sticky; bottom:0; padding:8px 0; background:var(--paper)}
+.pair-page [data-pair-turn] button {width:100%}
+.pair-page [data-pair-status] {min-height:1.5em; margin-block:8px; font-weight:650}
+.pair-page [data-pair-prompt] {margin-top:12px}
