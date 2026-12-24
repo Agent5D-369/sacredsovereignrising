@@ -14,18 +14,20 @@
 <meta property="og:title" content="Ponte en los dos lugares | Sacred Sovereign Rising">
 <meta property="og:description" content="Mira los dos lados de una conversación difícil y llévate una frase para la próxima vez que dejen de hablar.">
 <meta property="og:url" content="https://sacredsovereignrising.com/es/jugar/">
-<meta property="og:image" content="https://sacredsovereignrising.com/assets/share/home-es-v1.jpg">
+<meta property="og:image" content="https://sacredsovereignrising.com/assets/share/play-es-v1.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="La mesa de la cocina">
 <link rel="stylesheet" href="/ui/wwpo-play.css?v=avatar-room-1">
 <script src="/ui/wwpo-analytics.js" defer></script>
 <script src="/ui/wwpo-play.js?v=avatar-room-1" defer></script>
-</head>
-<body>
+<link rel="stylesheet" href="/ui/movement-flow.css?v=1"></head>
+<body class="movement-play">
 <header><a class="wordmark" href="/es/">Sacred Sovereign Rising</a><nav aria-label="Inicio"><a href="/resources/es/#support">Busca apoyo</a><a href="/play/" lang="en" hreflang="en">English</a></nav></header>
 <main data-play>
 <h1>Ponte en los dos lugares</h1>
-<p><a href="/es/jugar/juntos/">Jugar en compañía</a></p>
 <section aria-labelledby="scene-title" class="scene">
-<h2 id="scene-title">Primera escena</h2>
+<h2 id="scene-title">La mesa de la cocina</h2>
 <p class="scene-setting">Los platos siguen en la mesa. Una persona quiere aclarar las cosas. La otra ya tuvo suficiente por hoy.</p><blockquote data-room-fallback><p>“¿Podemos hablar de lo que pasó?”</p><p>“No quiero volver a lo mismo.”</p></blockquote>
 <p data-chair-intro>¿Dónde te reconoces? Empieza por cualquiera de los dos lados y luego lee el otro.</p>
 <div class="round-game" data-round-game hidden><section class="avatar-room" data-avatar-room data-you="Tú" data-other="El otro lado" aria-label="La mesa de la cocina">
@@ -39,7 +41,7 @@
   <div class="room-labels"><div><strong>Necesita espacio</strong><span data-room-left></span></div><div><strong>Quiere hablar</strong><span data-room-right></span></div></div>
   <p class="room-badge" data-room-badge hidden><strong>Ganaste la insignia Nueva perspectiva</strong><span>Probaste las dos respuestas desde el mismo lado.</span></p>
   <div class="room-announcer" role="status" data-room-announcer></div>
-</section><div class="round-progress"><label for="chairs-played">Lados jugados</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Dos sillas. Una conversación.</p><div class="seat-menu">
+</section><div class="round-progress"><label for="chairs-played">Lados jugados</label><meter id="chairs-played" min="0" max="2" value="0"></meter><span data-round-count aria-hidden="true">0 / 2</span></div><div data-seat-menu><p>Elige el lado que te resulte familiar. Tendrás un turno en cada silla.</p><div class="seat-menu">
 <button type="button" data-seat="quiet">Me quedo en silencio.</button>
 <button type="button" data-seat="push">Insisto más.</button>
 </div></div>
@@ -74,13 +76,13 @@
 </section>
 </section>
 <section class="rehearsal" aria-labelledby="rehearsal-title" data-rehearsal hidden>
-<h2 id="rehearsal-title">Ensaya una respuesta</h2>
+<h2 id="rehearsal-title">Llévalo a tu próxima conversación</h2>
 <p>La otra persona dice: «No quiero pelear. Tampoco quiero dejar esto en el aire». ¿Cómo responderías?</p>
 <div>
 <button type="button" data-reply="«Después de cenar me queda bien. Gracias por decirme cuándo lo retomamos».">Necesito una pausa. ¿Hablamos después de cenar?</button>
 <button type="button" data-reply="«¿Podemos hablar mañana en la mañana? Prefiero que tengamos tiempo para terminar».">¿Cuándo te vendría bien retomar esto?</button>
 </div>
-<p data-rehearsal-response role="status"></p>
+<p data-rehearsal-response role="status"></p><p class="movement-transfer">Prueba la frase que ensayaste o haz una práctica breve para pedir apoyo. <a href="/es/#receive">Practica cómo recibir apoyo</a></p>
 </section>
 <section class="share">
 <h2>Comparte la escena con alguien</h2>
@@ -90,14 +92,14 @@
 <button type="button" data-share hidden data-shared="Terminaste de usar el menú para compartir." data-copied="Enlace de la escena copiado." data-manual="Copia el enlace seleccionado para compartir la escena.">Compartir o copiar la escena</button>
 <p data-share-status role="status"></p>
 </section>
-<p><a href="/es/#practice-sequence">Explora el mapa de las seis heridas</a></p>
-<details data-analytics hidden open id="analytics-preference">
+<p class="movement-direct"><a href="/es/jugar/juntos/">¿Ya pensaste en alguien? Jueguen en compañía</a></p>
+<details data-analytics hidden id="analytics-preference">
 <summary>Medición opcional</summary>
 <p>Si das permiso, Google Analytics puede contar las aperturas de la escena, los ensayos marcados y el uso del botón para compartir. No recibe el lado que elegiste. <a href="/es/privacidad/#play-analytics">Detalles de privacidad</a></p>
 <button type="button" data-analytics-accept>Permitir medición</button>
 <button type="button" data-analytics-decline>Dejar la medición apagada</button>
 <p role="status" data-analytics-status data-on="La medición está activada." data-off="La medición está desactivada."></p>
 </details>
-<nav class="play-notices" aria-label="Privacidad"><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></nav>
+<p class="movement-back"><a href="/es/#practice-sequence">Explora el movimiento</a></p><nav class="play-notices" aria-label="Privacidad"><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></nav>
 </main>
 </body></html>

@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="/ui/wwpo-play.css?v=avatar-room-1">
 <script src="/ui/wwpo-play.js?v=avatar-room-1" defer></script>
 <script src="/ui/wwpo-pair.js?v=avatar-room-1" defer></script>
-</head>
-<body class="pair-page">
+<link rel="stylesheet" href="/ui/movement-flow.css?v=1"></head>
+<body class="movement-play pair-page">
 <header><a class="wordmark" href="/es/">Sacred Sovereign Rising</a><nav aria-label="Inicio"><a href="/resources/es/#support">Busca apoyo</a><a data-pair-language href="/play/together/" lang="en">English</a></nav></header>
 <main data-play>
 <h1>Jugar en compañía</h1>
@@ -22,16 +22,16 @@
   <section data-pair-waiting hidden><label for="pair-invite">Enlace privado de invitación</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Compartir en privado</button><button type="button" data-pair-copy>Copiar invitación</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Salir y cerrar la sala</button>
-  <p><a data-pair-solo href="/es/jugar/">Jugar por mi cuenta</a></p>
+  <p class="movement-pair-links"><a data-pair-solo href="/es/jugar/">Jugar por mi cuenta</a></p>
   <section class="scene" data-pair-end hidden>
     <h2 tabindex="-1">Lleva lo aprendido a tu vida</h2>
     <button type="button">Ver las preguntas opcionales</button>
     <button type="button" data-pair-skip>Omitir y cerrar la sala</button>
-    <div data-pair-prompt tabindex="-1" hidden><p>¿Qué notaste al cambiar de lugar?</p><p>Si ambas personas quieren hablar, tomen turnos para nombrar algo que podrían hacer de otra manera. También pueden reflexionar por su cuenta.</p></div>
+    <div data-pair-prompt tabindex="-1" hidden><p><strong>Lleva la práctica a tu vida</strong> Prueba una frase en una conversación real cuando te sientas listo.</p><p>¿Qué notaste al cambiar de lugar?</p><p>Si ambas personas quieren hablar, tomen turnos para nombrar algo que podrían hacer de otra manera. También pueden reflexionar por su cuenta.</p></div>
   </section>
 </section>
 <section aria-labelledby="scene-title" class="scene" data-pair-scene hidden>
-<h2 id="scene-title">Primera escena</h2>
+<h2 id="scene-title">La mesa de la cocina</h2>
 <p class="scene-setting">Los platos siguen en la mesa. Una persona quiere aclarar las cosas. La otra ya tuvo suficiente por hoy.</p><blockquote data-room-fallback><p>“¿Podemos hablar de lo que pasó?”</p><p>“No quiero volver a lo mismo.”</p></blockquote>
 <p data-chair-intro>¿Dónde te reconoces? Empieza por cualquiera de los dos lados y luego lee el otro.</p>
 <p class="pair-replay-hint">Puedes probar otra respuesta antes de continuar. Cada quien ve las reacciones ficticias a sus propias respuestas.</p><div class="round-game" data-round-game hidden><section class="avatar-room" data-avatar-room data-you="Tú" data-other="El otro lado" aria-label="La mesa de la cocina">
@@ -99,6 +99,6 @@
 </section>
 <p><a href="/es/#practice-sequence">Explora el mapa de las seis heridas</a></p>
 
-<nav class="play-notices" aria-label="Privacidad"><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></nav>
+<p class="movement-back"><a href="/es/#practice-sequence">Explora el movimiento</a></p><nav class="play-notices" aria-label="Privacidad"><a href="/es/privacidad/#play-together">Privacidad</a> · <a href="/es/terminos/#game">Términos</a></nav>
 </main>
 </body></html>

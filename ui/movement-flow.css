@@ -1,0 +1,59 @@
+/* Shared movement palette for the homepage and game. */
+.movement-home .movement-intro {margin:1.2rem 0 .8rem}
+.movement-home .movement-hook {margin:.8rem 0 1.15rem;color:#fff0d7}
+.movement-home .horizon-inner {max-width:43rem}
+.movement-home .horizon .movement-start {display:block;margin:0}
+.movement-home .horizon .movement-button {
+  display:inline-flex;align-items:center;justify-content:center;min-height:50px;
+  padding:11px 24px;border-radius:8px;background:#efbf7b;color:#10231d;
+  font-weight:800;text-decoration:none;box-shadow:0 3px 0 #9d6e38;
+}
+.movement-home .horizon .movement-button:hover {background:#ffd69a;color:#10231d}
+.movement-home .horizon .movement-button:focus-visible {outline:3px solid #fff0d7;outline-offset:4px}
+.movement-home .horizon .small {margin-top:.95rem}
+.movement-home #main :target {scroll-margin-top:7.5rem}
+.movement-journey {background:#102923;color:#fff0d7}
+.movement-journey h2,.movement-journey h3 {color:#fff0d7}
+.movement-journey h2 {font:normal clamp(2rem,5vw,3.7rem)/1.08 var(--display);margin:0 0 10px}
+.movement-journey > p {margin:0;max-width:54ch;color:#e2dbcd}
+.movement-journey ol {display:grid;gap:12px;list-style:none;counter-reset:movement-step;margin:24px 0 10px;padding:0}
+.movement-journey li {counter-increment:movement-step;position:relative;border-top:1px solid #84664a;padding:14px 10px 0 44px}
+.movement-journey li::before {content:counter(movement-step,decimal-leading-zero);position:absolute;left:0;top:15px;color:#edbf81;font-variant-numeric:tabular-nums;font-weight:700}
+.movement-journey h3 {margin:0 0 5px;font-size:1.16rem}
+.movement-journey li p {margin:0;max-width:36ch;color:#e2dbcd}
+.movement-links {display:flex;flex-wrap:wrap;gap:0 24px;margin-top:16px}
+.movement-links a {display:inline-flex;align-items:center;min-height:44px;color:#f3c58a;font-weight:650}
+.movement-links a:focus-visible {outline-color:#f3c58a}
+.movement-library {margin:0;background:#f9f3e8}
+.movement-library > summary {display:list-item;padding:18px var(--edge);min-height:52px;color:#173e31;font-weight:750;border-bottom:1px solid #cdbba7;cursor:pointer}
+.movement-home .movement-preferences {padding-block:12px 22px;font-size:.9rem}
+.movement-home .movement-preferences summary,.movement-play [data-analytics] summary {min-height:44px;cursor:pointer;padding:9px 0}
+.movement-play {--dark:#0e2923;--paper:#f4ecdd;--card:#fff8eb}
+.movement-play header {box-shadow:inset 0 -1px 0 #715437}
+.movement-play h1 {font-family:var(--display,Georgia,serif);font-weight:500;font-size:clamp(2.2rem,8.6vw,4rem)}
+.movement-play h2 {font-family:var(--display,Georgia,serif);font-weight:600}
+.movement-play .scene {border-color:#c5af92;border-radius:16px}
+.movement-play .scene-setting {margin-bottom:14px}
+.movement-play .seat-menu button {border-color:#315748;background:#16392f}
+.movement-play .seat-menu button:hover {background:#224c3e}
+.movement-play .movement-direct,.movement-play .movement-back,.movement-play .movement-pair-links,.movement-play .movement-transfer {margin-block:12px}
+.movement-play .movement-back a,.movement-play .movement-direct a,.movement-play .movement-transfer a {display:inline-flex;align-items:center;min-height:44px}
+.movement-play .play-notices {margin-top:0}
+.movement-play .room-announcer[role="status"]:empty {display:block}
+@media(min-width:760px) {.movement-journey ol {grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}}
+@media(max-width:710px) {.movement-home .horizon.wwpo-fork-hero {padding-top:52px}
+.movement-home .horizon p {margin-block:.72rem}
+.movement-home .horizon .small {margin:.95rem 0 0}
+.movement-home .horizon::before {background:linear-gradient(0deg,#071614 0%,#071614e8 43%,#071614a6 79%,#07161455 100%)}
+.movement-home #main :target {scroll-margin-top:6.2rem}}
+.movement-founder-quote {margin:1rem 0;padding:0 0 0 14px;border-left:3px solid #9f6d3d}
+.movement-founder-quote p {margin-block:.5rem}
+@media(max-width:710px) {.movement-home .mast nav {max-width:100%;flex-wrap:wrap;gap:0 1rem}}
+@media(max-width:710px) {
+  .movement-home .mast .wordmark {flex:0 1 auto;margin-right:0}
+  .movement-home .mast nav {gap:0 .56rem;flex:0 0 auto}
+  .movement-home .mast nav a {font-size:.86rem}
+  .movement-home .wwpo-support {display:flex;flex-wrap:wrap;gap:0 14px;justify-content:flex-start;padding-block:0}
+  .movement-home .wwpo-support a {font-size:.87rem}
+  .movement-home .horizon.wwpo-fork-hero {min-height:clamp(370px,53vh,454px)}
+}

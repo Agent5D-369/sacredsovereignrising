@@ -10,8 +10,8 @@
 <link rel="stylesheet" href="/ui/wwpo-play.css?v=avatar-room-1">
 <script src="/ui/wwpo-play.js?v=avatar-room-1" defer></script>
 <script src="/ui/wwpo-pair.js?v=avatar-room-1" defer></script>
-</head>
-<body class="pair-page">
+<link rel="stylesheet" href="/ui/movement-flow.css?v=1"></head>
+<body class="movement-play pair-page">
 <header><a class="wordmark" href="/">Sacred Sovereign Rising</a><nav aria-label="Home"><a href="/resources/#support">Find support</a><a data-pair-language href="/es/jugar/juntos/" lang="es">Español</a></nav></header>
 <main data-play>
 <h1>Play Together</h1>
@@ -22,16 +22,16 @@
   <section data-pair-waiting hidden><label for="pair-invite">Private invitation link</label><input id="pair-invite" readonly><button type="button" data-pair-share hidden>Share privately</button><button type="button" data-pair-copy>Copy invitation</button></section>
   <p data-pair-status role="status"></p>
   <button type="button" data-pair-leave hidden>Leave and end the room</button>
-  <p><a data-pair-solo href="/play/">Play solo</a></p>
+  <p class="movement-pair-links"><a data-pair-solo href="/play/">Play solo</a></p>
   <section class="scene" data-pair-end hidden>
     <h2 tabindex="-1">Take it into real life</h2>
     <button type="button">Open the optional prompts</button>
     <button type="button" data-pair-skip>Skip and end the room</button>
-    <div data-pair-prompt tabindex="-1" hidden><p>What did you notice when you switched chairs?</p><p>If you both want to talk about it, take turns naming one thing you could try differently. You can also reflect on your own.</p></div>
+    <div data-pair-prompt tabindex="-1" hidden><p><strong>Carry the practice forward</strong> Take one line into a real conversation when you’re ready.</p><p>What did you notice when you switched chairs?</p><p>If you both want to talk about it, take turns naming one thing you could try differently. You can also reflect on your own.</p></div>
   </section>
 </section>
 <section aria-labelledby="scene-title" class="scene" data-pair-scene hidden>
-<h2 id="scene-title">First scene</h2>
+<h2 id="scene-title">The kitchen table</h2>
 <p class="scene-setting">The dishes are still on the table. One of you wants to clear the air. The other has had enough for tonight.</p><blockquote data-room-fallback><p>“Can we talk about what happened?”</p><p>“I don’t want to do this again.”</p></blockquote>
 <p data-chair-intro>Where do you recognize yourself? Start in either chair, then read the other side.</p>
 <p class="pair-replay-hint">You can replay before marking yourself ready. Each person sees the scripted reactions to their own choices.</p><div class="round-game" data-round-game hidden><section class="avatar-room" data-avatar-room data-you="You" data-other="Other chair" aria-label="The kitchen table">
@@ -99,6 +99,6 @@
 </section>
 <p><a href="/#practice-sequence">Explore the Six Wounds map</a></p>
 
-<nav class="play-notices" aria-label="Privacy"><a href="/privacy/#play-together">Privacy</a> · <a href="/terms/#game">Terms</a></nav>
+<p class="movement-back"><a href="/#practice-sequence">Explore the movement</a></p><nav class="play-notices" aria-label="Privacy"><a href="/privacy/#play-together">Privacy</a> · <a href="/terms/#game">Terms</a></nav>
 </main>
 </body></html>
