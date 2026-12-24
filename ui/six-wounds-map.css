@@ -1,0 +1,63 @@
+/* The mirror map uses live text and links in both languages. */
+.wounds-layout {
+  display:grid; gap:clamp(1.5rem, 3vw, 4.5rem); align-items:start; margin-top:1.25rem;
+}
+.wounds-map {
+  --seam:#bf9d64; --map-ink:#fff2dc;
+  isolation:isolate; position:relative; overflow:hidden; margin:0; min-width:0;
+  color:var(--map-ink); padding:clamp(12px,2.1vw,30px);
+  border:1px solid #957959; border-radius:20px;
+  background:
+    radial-gradient(ellipse at 12% 8%,#305849 0%,transparent 55%),
+    radial-gradient(ellipse at 88% 68%,#584236 0%,transparent 55%), #132b24;
+  box-shadow:0 12px 32px #1f2d241c;
+}
+.wounds-map::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:repeating-radial-gradient(ellipse at 50% -44%,transparent 0 23px,#e9c69318 24px,transparent 25px 30px);
+}
+.wounds-map figcaption {
+  font:normal clamp(1.35rem,2.15vw,2.2rem)/1.12 var(--display,Georgia,serif);
+  text-align:center; margin:0 0 .8rem; text-wrap:balance;
+}
+.wounds-map ul {list-style:none; margin:0; padding:0}
+.wounds-map-legend {display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:.2rem}
+.wounds-map-legend span {
+  color:#f1d8b2; text-align:center; font-size:clamp(.76rem,1.16vw,.94rem); line-height:1.25; font-weight:750;
+}
+.wounds-pair {
+  --row-ink:#eed6a8; --edge-ink:#c09e6c;
+  margin:0; padding:.48rem 0 .62rem; border-top:1px solid #dfbd8440;
+}
+.wounds-pair + .wounds-pair {margin-top:.2rem}
+.wounds-connection {--row-ink:#f7da9a;--edge-ink:#daba75}
+.wounds-care {--row-ink:#cff0d9;--edge-ink:#89b7a1}
+.wounds-creation {--row-ink:#ffddcb;--edge-ink:#d1a18b}
+.wounds-pair h3 {
+  text-align:center; color:var(--row-ink); margin:0 0 .4rem;
+  font:700 .8rem/1.25 system-ui,sans-serif; letter-spacing:.08em; text-transform:uppercase;
+}
+.wounds-pair-links {display:grid; grid-template-columns:minmax(0,1fr) clamp(19px,3.1vw,54px) minmax(0,1fr); align-items:stretch}
+.wounds-pair-links a {
+  display:flex; flex-direction:column; justify-content:center; align-items:center; gap:4px;
+  min-height:58px; padding:7px 6px; border:1px solid #e4d7b04d; border-radius:10px;
+  background:#0c201c; color:var(--map-ink); text-align:center; text-decoration:none;
+  font-weight:680; font-size:clamp(.83rem,1.19vw,1.02rem); line-height:1.25; overflow-wrap:anywhere;
+}
+.wounds-pair-links a:last-child {background:#2a241c}
+.wounds-pair-links a:hover {border-color:var(--edge-ink); text-decoration:underline}
+.wounds-pair-links a:focus-visible {outline:3px solid #fff1ca; outline-offset:2px}
+.wounds-connection .wounds-pair-links a:first-child {border-color:#ebc67e; background:#29372a}
+.wounds-start {display:block; color:#f8d992; font-size:.72rem; line-height:1.22; font-weight:800}
+.wounds-reflection {position:relative; align-self:center; height:1px; background:var(--edge-ink)}
+.wounds-reflection::after {
+  content:""; position:absolute; top:50%; left:50%; width:8px; height:8px;
+  background:#1c2d23; border:1px solid var(--edge-ink); transform:translate(-50%,-50%) rotate(45deg);
+}
+.wounds-care .wounds-reflection::after {transform:translate(-50%,-50%); border-radius:50%}
+.wounds-creation .wounds-reflection::after {transform:translate(-50%,-50%); border-radius:2px}
+@media(min-width:990px) {
+  .wounds-layout {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center}
+  .wounds-map {grid-column:2;grid-row:1}
+  .wounds-copy {grid-column:1;grid-row:1}
+}
