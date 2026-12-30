@@ -11,6 +11,16 @@
   const decline = panel.querySelector("[data-analytics-decline]");
   const status = panel.querySelector("[data-analytics-status]");
   let collecting = false;
+  const privacySignal = navigator.globalPrivacyControl === true || ["1", "yes"].includes(navigator.doNotTrack) || window.doNotTrack === "1";
+
+  function clearAnalyticsCookies() {
+    for (const key of document.cookie.split(";").map(cookie => cookie.trim().split("=")[0])) {
+      if (key === "_ga" || key.startsWith("_ga_")) {
+        document.cookie = key + "=; Max-Age=0; Path=/";
+        document.cookie = key + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
+      }
+    }
+  }
 
   function save(choice) {
     try {
@@ -21,14 +31,14 @@
   }
 
   function update(choice) {
-    const enabled = choice === "on";
-    accept.disabled = enabled;
-    decline.disabled = choice === "off";
-    status.textContent = enabled ? status.dataset.on : status.dataset.off;
+    const enabled = choice === "on" && !privacySignal;
+    accept.disabled = enabled || privacySignal;
+    decline.disabled = choice === "off" || privacySignal;
+    status.textContent = privacySignal ? (document.documentElement.lang === "es" ? "La medición está desactivada por la preferencia de privacidad de tu navegador." : "Analytics is off because of your browser privacy preference.") : enabled ? status.dataset.on : status.dataset.off;
   }
 
   function start() {
-    if (collecting) return;
+    if (collecting || privacySignal) return;
     collecting = true;
 
     const incoming = new URLSearchParams(location.search);
@@ -114,6 +124,7 @@
   }
 
   accept.addEventListener("click", () => {
+    if (privacySignal) return;
     save("on");
     update("on");
     start();
@@ -124,12 +135,7 @@
     if (collecting) {
       collecting = false;
       window["ga-disable-" + measurementId] = true;
-      for (const key of document.cookie.split(";").map(cookie => cookie.trim().split("=")[0])) {
-        if (key === "_ga" || key === "_ga_V94KRR3SY9") {
-          document.cookie = key + "=; Max-Age=0; Path=/";
-          document.cookie = key + "=; Max-Age=0; Path=/; Domain=" + location.hostname;
-        }
-      }
+      clearAnalyticsCookies();
       location.reload();
     }
   });
@@ -140,8 +146,15 @@
   } catch {
     // Keep measurement off if there is no stored opt-in.
   }
+  if (privacySignal) {
+    choice = "off";
+    save("off");
+    window["ga-disable-" + measurementId] = true;
+    clearAnalyticsCookies();
+  }
   panel.hidden = false;
   update(choice);
-  if (choice && location.hash !== "#analytics-preference") panel.open = false;
+  if (choice && !privacySignal && location.hash !== "#analytics-preference") panel.open = false;
+  if (privacySignal) panel.open = true;
   if (choice === "on") start();
 })();
